@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UEH Exam Hub - Ôn Thi KTHP Kinh Tế Học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            ueh: {
+              teal: '#005F69',
+              tealDark: '#00464E',
+              tealLight: '#E6F2F3',
+              orange: '#F26F21',
+              orangeDark: '#D95B12',
+              orangeLight: '#FEF0E8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tùy chỉnh thanh cuộn mượt mà */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 95, 105, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 95, 105, 0.6);
+    }
+    @keyframes pulseWarning {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .timer-danger {
+      animation: pulseWarning 1s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- HEADER CỐ ĐỊNH -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Logo & Tên hệ thống -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="handleLogoClick()">
+        <div class="w-10 h-10 rounded-xl bg-ueh-teal flex items-center justify-center text-white font-extrabold text-base shadow-md shadow-ueh-teal/20 shrink-0">
+          UEH
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight flex items-center gap-1.5">
+            <span>UEH Exam Hub</span>
+            <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-ueh-orangeLight text-ueh-orange dark:bg-ueh-orange/20">KTHP</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate max-w-[180px] sm:max-w-xs" id="headerSubtitle">
+            Hệ thống Ôn thi Kết thúc học phần Kinh tế học
+          </p>
+        </div>
+      </div>
+
+      <!-- Khu vực thông tin phòng thi (hiển thị khi đang thi) -->
+      <div id="examHeaderControls" class="hidden items-center gap-2 sm:gap-4">
+        <span id="modeBadge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold"></span>
+        
+        <!-- Đồng hồ đếm ngược 60:00 -->
+        <div id="timerBox" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ueh-tealLight dark:bg-slate-800 text-ueh-teal dark:text-teal-300 font-bold text-sm sm:text-base border border-ueh-teal/20 dark:border-slate-700 transition-colors">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay" class="tabular-nums tracking-wider">60:00</span>
+        </div>
+
+        <button onclick="confirmExitExam()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">
+          Thoát
+        </button>
+      </div>
+
+      <!-- Nút chuyển chế độ Sáng / Tối -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" onclick="toggleTheme()" title="Chuyển đổi giao diện Sáng / Tối" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
+          <!-- Icon Mặt trời (hiện ở Dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Icon Mặt trăng (hiện ở Light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- 1. MÀN HÌNH CHỌN ĐỀ & CHẾ ĐỘ (DASHBOARD) -->
+    <section id="dashboardView" class="space-y-8">
+      <!-- Banner Chào mừng UEH -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ueh-teal via-[#004c54] to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold text-amber-200 border border-white/20">
+            <span>🎓 Đại học Kinh tế TP. Hồ Chí Minh (UEH)</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Cổng Luyện Thi Kết Thúc Học Phần <span class="text-ueh-orange">Kinh Tế Học</span>
+          </h1>
+          <p class="text-sm sm:text-base text-teal-100 leading-relaxed">
+            Hệ thống ngân hàng <strong>300 câu hỏi trắc nghiệm chuẩn UEH</strong> bao gồm Đề thi KTHP chính thức năm 2024 (giữ nguyên cấu trúc 50 câu) và 05 Bộ đề tham khảo ôn luyện chuyên sâu. Hỗ trợ chế độ xem đáp án tức thì hoặc thi thử tính điểm thang 10.
+          </p>
+        </div>
+        <!-- Họa tiết trang trí -->
+        <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-ueh-orange/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-10 top-6 w-32 h-32 rounded-full bg-teal-400/10 blur-xl pointer-events-none"></div>
+      </div>
+
+      <!-- Bước 1: Chọn Chế Độ Làm Bài -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-ueh-teal text-white text-xs font-bold flex items-center justify-center">1</span>
+            <span>Chọn chế độ làm bài (Mặc định đếm ngược 60 phút)</span>
+          </h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Áp dụng cho tất cả các đề thi bên dưới</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Thẻ Chế độ Ôn thi -->
+          <div id="modeCardPractice" onclick="selectMode('practice')" class="cursor-pointer rounded-2xl p-5 border-2 border-ueh-teal bg-ueh-tealLight/50 dark:bg-ueh-teal/15 transition-all relative">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-ueh-teal text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 dark:text-white text-base">Chế độ Ôn thi (Luyện tập)</h3>
+                  <p class="text-xs font-medium text-ueh-teal dark:text-teal-300 mt-0.5">Xem đáp án ngay lập tức sau khi chọn</p>
+                </div>
+              </div>
+              <span id="practiceCheck" class="w-6 h-6 rounded-full bg-ueh-teal text-white flex items-center justify-center text-xs font-bold">✓</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+              Vừa làm vừa học: Hệ thống hiển thị ngay màu xanh (đúng) hoặc đỏ (sai) kèm lời giải thích chi tiết ngay khi bạn chọn phương án. Đồng hồ đếm ngược 60 phút.
+            </p>
+          </div>
+
+          <!-- Thẻ Chế độ Thi thật -->
+          <div id="modeCardExam" onclick="selectMode('exam')" class="cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 hover:border-ueh-orange/60 bg-white dark:bg-slate-900 transition-all relative">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-ueh-orange text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 dark:text-white text-base">Chế độ Thi thật (Mô phỏng KTHP)</h3>
+                  <p class="text-xs font-medium text-ueh-orange mt-0.5">Hoàn thành 50/50 câu mới được nộp bài</p>
+                </div>
+              </div>
+              <span id="examCheck" class="w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-transparent">✓</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+              Áp lực phòng thi thực tế: Ẩn toàn bộ đáp án trong lúc làm bài. Bắt buộc hoàn thành đủ <strong>50/50 câu</strong> mới mở khóa nút Nộp bài để chấm điểm thang 10 UEH.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bước 2: Phân khu 1 - ĐỀ THI KTHP NĂM 2024 (NỔI BẬT / RIÊNG BIỆT) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-ueh-orange text-white text-xs font-bold flex items-center justify-center">2</span>
+            <span>ĐỀ THI KTHP NĂM 2024 (ĐỀ CHÍNH THỨC - GIỮ NGUYÊN CẤU TRÚC)</span>
+          </h2>
+        </div>
+
+        <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-r from-ueh-orangeLight via-white to-ueh-tealLight/60 dark:from-slate-900 dark:via-slate-900 dark:to-ueh-teal/20 border-2 border-ueh-orange shadow-md hover:shadow-lg transition-all">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2.5 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-ueh-orange text-white text-xs font-bold uppercase tracking-wide shadow-sm">
+                  ★ Đề Thi KTHP Năm 2024
+                </span>
+                <span class="px-3 py-1 rounded-full bg-ueh-teal/15 text-ueh-teal dark:bg-teal-900/50 dark:text-teal-300 text-xs font-semibold">
+                  Kinh Tế Vĩ Mô UEH
+                </span>
+                <span class="px-3 py-1 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">
+                  50 câu • 60 phút
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                Đề thi KTHP Kinh tế Vĩ mô UEH - Năm 2024
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                Giữ nguyên 100% nội dung, cấu trúc và thứ tự 50 câu hỏi từ đề thi Kết thúc học phần năm 2024 (Tỷ giá hối đoái, Chính sách thương mại, GDP, Lạm phát, Tiết kiệm & Đầu tư, Tổng cung - Tổng cầu).
+              </p>
+            </div>
+
+            <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
+              <button onclick="startExam('exam_2024')" class="px-7 py-4 rounded-2xl bg-ueh-orange hover:bg-ueh-orangeDark text-white font-bold text-sm sm:text-base shadow-lg shadow-ueh-orange/30 transition-all flex items-center justify-center gap-2">
+                <span>Bắt đầu làm Đề 2024</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bước 3: Phân khu 2 - BỘ ĐỀ THAM KHẢO UEH (5 ĐỀ x 50 CÂU) -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-ueh-teal text-white text-xs font-bold flex items-center justify-center">3</span>
+            <span>BỘ ĐỀ THAM KHẢO ÔN THI UEH (KINH TẾ VI MÔ - 5 ĐỀ CHUẨN)</span>
+          </h2>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Mỗi đề gồm 50 câu trắc nghiệm có đáp án chuẩn</span>
+        </div>
+
+        <div id="referenceExamsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Render bằng JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GIAO DIỆN PHÒNG THI (EXAM WORKSPACE) -->
+    <section id="examWorkspaceView" class="hidden">
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+        
+        <!-- CỘT TRÁI (70%): DANH SÁCH CÂU HỎI -->
+        <div class="w-full lg:w-[70%] space-y-5">
+          <!-- Thanh công cụ lọc & chế độ hiển thị câu hỏi -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button id="viewAllBtn" onclick="setDisplayMode('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-ueh-teal text-white transition">
+                Hiển thị tất cả (50 câu)
+              </button>
+              <button id="viewSingleBtn" onclick="setDisplayMode('single')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                Xem từng câu
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span>Tiến độ:</span>
+              <strong id="topProgressText" class="text-ueh-teal dark:text-teal-300 font-bold text-sm">0/50 câu</strong>
+            </div>
+          </div>
+
+          <!-- Vùng chứa các thẻ câu hỏi -->
+          <div id="questionsContainer" class="space-y-5">
+            <!-- Render bằng JavaScript -->
+          </div>
+
+          <!-- Điều hướng chuyển câu khi ở chế độ "Xem từng câu" -->
+          <div id="singleNavControls" class="hidden items-center justify-between bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <button id="prevQuestionBtn" onclick="navigateSingle(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              <span>Câu trước</span>
+            </button>
+            <span id="singlePageIndicator" class="text-sm font-bold text-slate-700 dark:text-slate-200">Câu 1 / 50</span>
+            <button id="nextQuestionBtn" onclick="navigateSingle(1)" class="px-4 py-2.5 rounded-xl bg-ueh-teal hover:bg-ueh-tealDark text-white font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40">
+              <span>Câu tiếp theo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI (30% - STICKY SIDEBAR): BẢNG THEO DÕI 50 CÂU HỎI -->
+        <aside class="w-full lg:w-[30%] lg:sticky lg:top-20 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Danh sách câu hỏi</h3>
+              <span id="sidebarProgressBadge" class="px-2.5 py-1 rounded-lg bg-ueh-tealLight dark:bg-teal-950 text-ueh-teal dark:text-teal-300 font-bold text-xs">
+                0/50 câu
+              </span>
+            </div>
+
+            <!-- Chú thích màu sắc -->
+            <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 inline-block"></span>
+                <span>Chưa làm</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-ueh-teal inline-block"></span>
+                <span>Đã chọn</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+                <span>Đúng</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+                <span>Sai</span>
+              </div>
+              <div class="flex items-center gap-1.5 col-span-2">
+                <span class="w-3 h-3 rounded border-2 border-ueh-orange inline-block"></span>
+                <span>Đang gắn cờ xem lại</span>
+              </div>
+            </div>
+
+            <!-- Lưới 50 ô câu hỏi -->
+            <div id="questionPaletteGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1">
+              <!-- Render bằng JavaScript -->
+            </div>
+
+            <!-- Cảnh báo số câu còn thiếu ở chế độ Thi thật -->
+            <div id="examWarningBox" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+              Bạn còn thiếu <strong id="missingCountText">50</strong> câu chưa chọn. Vui lòng hoàn thành đủ <strong>50/50 câu</strong> để mở khóa nút Nộp bài.
+            </div>
+
+            <!-- Nút Nộp bài -->
+            <button id="submitExamBtn" onclick="handleSubmitClick()" class="w-full py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-ueh-orange hover:bg-ueh-orangeDark shadow-md transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="submitBtnLabel">Nộp bài & Xem kết quả</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- 3. MÀN HÌNH KẾT QUẢ & XEM LẠI BÀI THI -->
+    <section id="resultView" class="hidden space-y-6">
+      <!-- Bảng điểm tổng hợp thang 10 UEH -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center lg:text-left">
+            <span id="resultModeTag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ueh-tealLight text-ueh-teal dark:bg-teal-900/50 dark:text-teal-300">
+              Kết quả bài thi
+            </span>
+            <h2 id="resultExamTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              Đề thi KTHP Kinh tế Vĩ mô UEH - Năm 2024
+            </h2>
+            <p id="resultEvaluationText" class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              Chúc mừng bạn đã hoàn thành bài thi!
+            </p>
+          </div>
+
+          <!-- Khối Điểm Hệ 10 -->
+          <div class="flex items-center gap-6 bg-slate-50 dark:bg-slate-800/80 px-6 py-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div class="text-center">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Điểm hệ 10 UEH</div>
+              <div id="finalScore10" class="text-4xl sm:text-5xl font-black text-ueh-orange mt-1">8.4</div>
+            </div>
+            <div class="h-12 w-px bg-slate-200 dark:bg-slate-700"></div>
+            <div class="space-y-1.5 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-500 dark:text-slate-400">Số câu đúng:</span>
+                <strong id="finalCorrectCount" class="text-emerald-600 dark:text-emerald-400 font-bold">42/50</strong>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-500 dark:text-slate-400">Số câu sai:</span>
+                <strong id="finalWrongCount" class="text-rose-600 dark:text-rose-400 font-bold">8/50</strong>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-500 dark:text-slate-400">Thời gian làm:</span>
+                <strong id="finalTimeSpent" class="text-slate-800 dark:text-slate-200 font-bold">24:15</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh lọc xem lại & Hành động -->
+        <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="filterReview('all')" id="filterAllBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ueh-teal text-white transition">
+              Tất cả (50)
+            </button>
+            <button onclick="filterReview('wrong')" id="filterWrongBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition">
+              Câu sai (<span id="filterWrongNum">0</span>)
+            </button>
+            <button onclick="filterReview('correct')" id="filterCorrectBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition">
+              Câu đúng (<span id="filterCorrectNum">0</span>)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="retryCurrentExam()" class="px-5 py-2.5 rounded-xl bg-ueh-orange hover:bg-ueh-orangeDark text-white font-bold text-xs sm:text-sm shadow transition">
+              ↻ Làm lại đề này
+            </button>
+            <button onclick="returnToDashboard()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm transition">
+              Về trang chủ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh sách chi tiết đáp án từng câu sau khi nộp -->
+      <div id="reviewContainer" class="space-y-4">
+        <!-- Render bằng JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <strong class="text-ueh-teal dark:text-teal-400">UEH Exam Hub</strong> — Cổng ôn thi Kết thúc học phần Kinh tế học dành cho sinh viên UEH.
+      </div>
+      <div>Dữ liệu chuẩn hóa 300 câu hỏi (Đề KTHP 2024 & 05 Bộ đề tham khảo).</div>
+    </div>
+  </footer>
+
+  <!-- HỘP THOẠI THÔNG BÁO / XÁC NHẬN TÙY CHỈNH (KHÔNG DÙNG ALERT/CONFIRM) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 transform transition-all">
+      <div class="flex items-center gap-3">
+        <div id="modalIconBox" class="w-10 h-10 rounded-xl bg-ueh-orangeLight text-ueh-orange flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Thông báo</h3>
+      </div>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div id="modalActions" class="flex items-center justify-end gap-3 pt-2">
+        <!-- Nút bấm render động -->
+      </div>
+    </div>
+  </div>
+
+  <!-- DỮ LIỆU & LOGIC ỨNG DỤNG -->
+  <script>
+    // =========================================================================
+    // 1. NGÂN HÀNG DỮ LIỆU 300 CÂU HỎI (ĐỀ 2024 + 5 ĐỀ THAM KHẢO x 50 CÂU)
+    // =========================================================================
+    const EXAM_DATA = [
+      {
+        id: 'exam_2024',
+        title: 'Đề thi KTHP Năm 2024 - Kinh tế Vĩ mô UEH',
+        shortTitle: 'Đề KTHP Năm 2024',
+        category: 'official_2024',
+        subject: 'Kinh tế Vĩ mô',
+        description: 'Đề thi Kết thúc học phần chính thức năm 2024 (50 câu - Giữ nguyên cấu trúc và thứ tự gốc).',
+        questions: [
+          {
+            q: 'Nếu tỷ giá hối đoái được định nghĩa là số đơn vị ngoại tệ tương ứng với 1 đơn vị nội tệ; trong nền kinh tế mở, khi thâm hụt ngân sách của quốc gia tăng lên:',
+            options: [
+              'tỷ giá hối đoái thực của đồng tiền & xuất khẩu ròng của quốc gia đó tăng',
+              'tỷ giá hối đoái thực của đồng tiền quốc gia đó giảm nhưng xuất khẩu ròng của quốc gia đó tăng',
+              'tỷ giá hối đoái thực của đồng tiền & xuất khẩu ròng của quốc gia đó giảm',
+              'tỷ giá hối đoái thực của đồng tiền quốc gia đó tăng nhưng xuất khẩu ròng của quốc gia đó giảm'
+            ],
+            answer: 3,
+            explanation: 'Thâm hụt ngân sách tăng làm tiết kiệm quốc gia giảm -> lãi suất thực tăng -> dòng vốn ra ròng giảm -> nội tệ lên giá thực -> xuất khẩu ròng giảm.'
+          },
+          {
+            q: 'Khi tỷ giá hối đoái giữa đồng USD & VND thay đổi từ 1 USD = 24000 VND xuống 1 USD = 23000 VND:',
+            options: [
+              'USD giảm giá; VND tăng giá; khuyến khích xuất khẩu của Việt Nam',
+              'USD giảm giá; VND tăng giá; khuyến khích nhập khẩu của Việt Nam',
+              'USD tăng giá; VND giảm giá; khuyến khích xuất khẩu của Việt Nam',
+              'USD tăng giá; VND giảm giá; khuyến khích nhập khẩu của Việt Nam'
+            ],
+            answer: 1,
+            explanation: '1 USD đổi được ít VND hơn nên USD giảm giá, VND tăng giá -> hàng ngoại rẻ hơn, khuyến khích nhập khẩu của Việt Nam.'
+          },
+          {
+            q: 'Tỷ giá hối đoái danh nghĩa bằng:',
+            options: [
+              'lãi suất danh nghĩa của một nước chia cho lãi suất danh nghĩa của một nước khác',
+              'tỷ giá hối đoái thực trừ tỷ lệ lạm phát',
+              'tỷ lệ trao đổi đồng tiền của 1 nước với đồng tiền của 1 nước khác',
+              'tỷ lệ lãi suất nước ngoài chia cho lãi suất trong nước'
+            ],
+            answer: 2,
+            explanation: 'Tỷ giá hối đoái danh nghĩa là mức giá mà tại đó đồng tiền của một quốc gia có thể trao đổi lấy đồng tiền của quốc gia khác.'
+          },
+          {
+            q: 'Mục đích xây dựng các kho dự trữ quốc tế về thực phẩm thiết yếu & nguyên vật liệu căn bản là:',
+            options: [
+              'bình ổn giá cả',
+              'bình ổn giá cả, ổn định nguồn cung',
+              'ổn định nguồn cung',
+              'đầu cơ'
+            ],
+            answer: 1,
+            explanation: 'Kho dự trữ quốc tế giúp điều tiết lượng cung hàng hóa thiết yếu khi biến động, qua đó bình ổn giá cả và ổn định nguồn cung.'
+          },
+          {
+            q: 'Khi áp dụng chiến lược định hướng xuất khẩu phải chú ý đến những chính sách sau:',
+            options: [
+              'tất cả các đáp án đều đúng',
+              'trợ cấp cho xuất khẩu',
+              'phá giá nội tệ',
+              'giảm thuế quan'
+            ],
+            answer: 0,
+            explanation: 'Chiến lược hướng về xuất khẩu sử dụng đồng bộ trợ cấp xuất khẩu, duy trì tỷ giá cạnh tranh (phá giá nội tệ) và giảm hàng rào thuế quan.'
+          },
+          {
+            q: 'Trong cơ chế tỷ giá cố định, nếu cung ngoại tệ tăng, NHTW sẽ:',
+            options: [
+              'hoàn toàn không can thiệp',
+              'mua ngoại tệ & bán nội tệ',
+              'không thể kết luận',
+              'mua nội tệ & bán ngoại tệ'
+            ],
+            answer: 1,
+            explanation: 'Cung ngoại tệ tăng gây áp lực làm ngoại tệ giảm giá (nội tệ tăng giá). Để giữ tỷ giá cố định, NHTW mua vào ngoại tệ và bán ra nội tệ.'
+          },
+          {
+            q: 'Tác động của thuế quan là:',
+            options: [
+              'giảm thặng dư sản xuất',
+              'giảm thu ngân sách',
+              'tăng thặng dư sản xuất, giảm thặng dư tiêu dùng; tăng thu ngân sách',
+              'tăng thặng dư tiêu dùng, giảm thặng dư sản xuất'
+            ],
+            answer: 2,
+            explanation: 'Thuế quan làm tăng giá nội địa -> người sản xuất trong nước hưởng lợi (tăng PS), người tiêu dùng thiệt (giảm CS) và chính phủ tăng thu ngân sách.'
+          },
+          {
+            q: 'Khi tỷ giá thay đổi từ 1 USD = 23000 VND lên 1 USD = 24000 VND:',
+            options: [
+              'không khuyến khích nhập khẩu',
+              'khuyến khích xuất khẩu, không khuyến khích nhập khẩu',
+              'khuyến khích nhập khẩu',
+              'khuyến khích xuất khẩu'
+            ],
+            answer: 1,
+            explanation: 'VND giảm giá làm hàng Việt Nam rẻ hơn đối với nước ngoài (khuyến khích xuất khẩu) và hàng ngoại đắt hơn (hạn chế nhập khẩu).'
+          },
+          {
+            q: 'Chính sách then chốt trong chiến lược xuất khẩu thô là:',
+            options: [
+              'không có chính sách nào',
+              'thuế quan & hạn ngạch',
+              'trợ cấp & kho dự trữ',
+              'tỷ giá hối đoái'
+            ],
+            answer: 0,
+            explanation: 'Chiến lược xuất khẩu sản phẩm thô dựa vào lợi thế tài nguyên sẵn có tự nhiên, không đòi hỏi các chính sách bảo hộ hay can thiệp đặc thù.'
+          },
+          {
+            q: 'Chính sách then chốt trong chiến lược định hướng xuất khẩu là:',
+            options: [
+              'tỷ giá hối đoái & trợ cấp',
+              'kho dự trữ & trợ cấp',
+              'không có chính sách nào',
+              'thuế quan & hạn ngạch'
+            ],
+            answer: 0,
+            explanation: 'Tỷ giá hối đoái (duy trì nội tệ yếu tương đối) và trợ cấp xuất khẩu là hai công cụ cốt lõi thúc đẩy xuất khẩu.'
+          },
+          {
+            q: 'Thành phần nào chiếm tỷ trọng lớn nhất trong GDP ?',
+            options: [
+              'Tiêu dùng',
+              'Đầu tư',
+              'Chi tiêu mua hàng hóa và dịch vụ của chính phủ',
+              'Xuất khẩu ròng'
+            ],
+            answer: 0,
+            explanation: 'Trong công thức GDP = C + I + G + NX, tiêu dùng của hộ gia đình (C) luôn chiếm tỷ trọng lớn nhất.'
+          },
+          {
+            q: 'Lạm phát ở Mỹ làm cho đồng USD:',
+            options: [
+              'lên giá so với đồng tiền ở nước có lạm phát thấp hơn nước Mỹ',
+              'giảm giá so với đồng tiền ở nước có lạm phát thấp hơn nước Mỹ',
+              'giảm giá so với tất cả các đồng tiền ở các nước khác',
+              'tăng giá so với tất cả các đồng tiền ở các nước khác'
+            ],
+            answer: 1,
+            explanation: 'Theo lý thuyết ngang bằng sức mua (PPP), nước nào có tỷ lệ lạm phát cao hơn thì đồng tiền nước đó sẽ mất giá tương đối.'
+          },
+          {
+            q: 'Khi đồng Euro trở nên mạnh hơn đồng USD:',
+            options: [
+              'thâm hụt thương mại của Mỹ đối với EU sẽ không đổi',
+              'thâm hụt thương mại của Mỹ đối với EU sẽ giảm',
+              'thâm hụt thương mại của Mỹ đối với EU sẽ tăng',
+              'tất cả sai'
+            ],
+            answer: 1,
+            explanation: 'EUR mạnh hơn tức USD yếu đi -> hàng Mỹ xuất sang EU rẻ hơn, Mỹ giảm nhập từ EU -> thâm hụt thương mại của Mỹ với EU giảm.'
+          },
+          {
+            q: 'Tỷ giá ngang bằng sức mua:',
+            options: [
+              'so sánh giá hàng hóa giữa 2 nước',
+              'so sánh giá trị đồng tiền giữa 2 nước',
+              '2 đáp án đều đúng',
+              '2 đáp án đều sai'
+            ],
+            answer: 2,
+            explanation: 'Tỷ giá ngang bằng sức mua (PPP) phản ánh tỷ lệ trao đổi tiền tệ sao cho một giỏ hàng hóa có giá trị tương đương ở cả hai quốc gia.'
+          },
+          {
+            q: 'Tỷ giá hối đoái thực:',
+            options: [
+              'tỷ lệ thuận với tỷ giá hối đoái danh nghĩa',
+              'tỷ lệ thuận với chỉ số giá của hàng hóa trao đổi qua biên giới',
+              'tỷ lệ nghịch với chỉ số giá của hàng hóa trong nước',
+              'tất cả các đáp án đều đúng'
+            ],
+            answer: 3,
+            explanation: 'Công thức e_r = (e * P*) / P (nếu e định nghĩa nội tệ/ngoại tệ) hoặc e_r = (e * P) / P* — trong các lựa chọn đề bài, cả 3 mệnh đề đều phù hợp theo quy ước chuẩn của giáo trình.'
+          },
+          {
+            q: 'Trong trường hợp nào sau đây, tiết kiệm quốc gia phải tăng ?',
+            options: [
+              'đầu tư nội địa & dòng vốn ra ròng giảm',
+              'đầu tư nội địa giảm & dòng vốn ra ròng tăng',
+              'đầu tư nội địa tăng & dòng vốn ra ròng giảm',
+              'đầu tư nội địa & dòng vốn ra ròng tăng'
+            ],
+            answer: 3,
+            explanation: 'Theo đồng nhất thức kinh tế mở: S = I + NCO. Khi cả đầu tư nội địa (I) và dòng vốn ra ròng (NCO) đều tăng thì tiết kiệm quốc gia (S) chắc chắn tăng.'
+          },
+          {
+            q: 'Khi NHTW của 1 nước giảm cung tiền:',
+            options: [
+              'một đơn vị tiền của nước này sẽ mua được nhiều hàng hóa & dịch vụ hơn, cũng như đổi được nhiều đơn vị ngoại tệ hơn',
+              'một đơn vị tiền của nước này sẽ mua được ít hàng hóa & dịch vụ hơn, cũng như đổi được ít đơn vị ngoại tệ hơn',
+              'một đơn vị tiền của nước này sẽ mua được nhiều hàng hóa & dịch vụ hơn, nhưng đổi được ít đơn vị ngoại tệ hơn',
+              'một đơn vị tiền của nước này sẽ mua được ít hàng hóa & dịch vụ hơn, nhưng đổi được nhiều đơn vị ngoại tệ hơn'
+            ],
+            answer: 0,
+            explanation: 'Giảm cung tiền làm mức giá giảm (tiền có giá trị cao hơn, mua được nhiều hàng hơn) và nội tệ lên giá (đổi được nhiều ngoại tệ hơn).'
+          },
+          {
+            q: 'Khi NHTW của một nước tăng cung tiền thì một đơn vị tiền tệ nước này sẽ:',
+            options: [
+              'mua được ít hàng hóa, dịch vụ hơn, nhưng đổi được nhiều đơn vị ngoại tệ hơn',
+              'mua được ít hàng hóa, dịch vụ hơn, cũng như đổi được ít đơn vị ngoại tệ hơn',
+              'mua được nhiều hàng hóa, dịch vụ hơn, nhưng đổi được ít đơn vị ngoại tệ hơn',
+              'mua được nhiều hàng hóa, dịch vụ hơn, cũng như đổi được nhiều đơn vị ngoại tệ hơn'
+            ],
+            answer: 1,
+            explanation: 'Tăng cung tiền gây lạm phát làm giảm sức mua hàng hóa trong nước và làm đồng nội tệ mất giá so với ngoại tệ.'
+          },
+          {
+            q: 'Yếu tố nào sau đây giải thích cho việc đường tổng cung ngắn hạn dốc lên:',
+            options: [
+              'cung tiền tăng làm giảm lãi suất',
+              'lãi suất tăng làm tăng chi đầu tư',
+              'tiền lương danh nghĩa chậm điều chỉnh trước những thay đổi của hoàn cảnh kinh tế',
+              'khi mức giá chung giảm, tỷ giá hối đoái giảm'
+            ],
+            answer: 2,
+            explanation: 'Lý thuyết tiền lương cứng nhắc: tiền lương danh nghĩa chậm điều chỉnh khi giá cả thay đổi khiến doanh nghiệp thay đổi sản lượng cung ứng trong ngắn hạn.'
+          },
+          {
+            q: 'Một sự gia tăng thặng dư ngân sách quốc gia sẽ làm:',
+            options: [
+              'đường cầu vốn vay dịch sang phải & làm giảm vốn chi đầu tư',
+              'đường cung vốn vay dịch sang phải & làm tăng vốn chi đầu tư',
+              'đường cung vốn vay dịch sang trái & làm giảm vốn chi đầu tư',
+              'tất cả các đáp án sai'
+            ],
+            answer: 1,
+            explanation: 'Thặng dư ngân sách tăng làm tăng tiết kiệm quốc gia -> đường cung vốn vay dịch sang phải -> lãi suất giảm -> kích thích tăng đầu tư.'
+          },
+          {
+            q: 'Tiền lương có xu hướng kết dính:',
+            options: [
+              'bởi các hợp đồng chứ không phải do những quy phạm hay quan điểm về xã hội & sự công bằng',
+              'không phải do các hợp đồng mà do những quy phạm hay quan điểm về xã hội & sự công bằng',
+              'bởi các hợp đồng; những quy phạm hay quan điểm về xã hội & sự công bằng',
+              'tất cả các đáp án đều sai'
+            ],
+            answer: 2,
+            explanation: 'Tiền lương danh nghĩa cứng nhắc (kết dính) do hợp đồng lao động dài hạn cũng như các chuẩn mực xã hội và quan niệm về sự công bằng.'
+          },
+          {
+            q: 'Chính sách nào sau đây biện hộ cho những ai muốn chính phủ theo đuổi chính sách bình ổn chủ động khi nền kinh tế đang có thất nghiệp cao:',
+            options: [
+              'tăng chi tiêu chính phủ',
+              'tất cả đều đúng',
+              'giảm cung tiền',
+              'tăng thuế'
+            ],
+            answer: 0,
+            explanation: 'Khi thất nghiệp cao (suy thoái), chính sách tài khóa mở rộng thông qua tăng chi tiêu chính phủ giúp kích thích tổng cầu và tạo việc làm.'
+          },
+          {
+            q: 'Khi chính phủ tăng thuế & tăng chi tiêu chính phủ một lượng bằng nhau:',
+            options: [
+              'ngân sách thâm hụt',
+              'sản lượng cân bằng không đổi',
+              'sản lượng cân bằng giảm',
+              'sản lượng cân bằng tăng'
+            ],
+            answer: 3,
+            explanation: 'Theo số nhân ngân sách cân bằng, số nhân chi tiêu chính phủ luôn lớn hơn số nhân thuế về trị tuyệt đối nên sản lượng cân bằng sẽ tăng.'
+          },
+          {
+            q: 'Hộ gia đình quyết định tăng tỷ lệ tiết kiệm từ thu nhập sẽ làm:',
+            options: [
+              'đường tổng cầu dịch chuyển',
+              'đường tổng cung ngắn hạn dịch chuyển',
+              'làm cả 2 đường dịch chuyển',
+              'không làm đường nào dịch chuyển'
+            ],
+            answer: 0,
+            explanation: 'Tăng tiết kiệm đồng nghĩa với giảm tiêu dùng (C) tại mọi mức giá, làm đường tổng cầu (AD) dịch chuyển sang trái.'
+          },
+          {
+            q: 'GDP là một thước đo không hoàn hảo về hạnh phúc bởi vì nó:',
+            options: [
+              'bao gồm hàng hóa vật chất được sản xuất nhưng không bao gồm các dịch vụ vô hình.',
+              'loại trừ hàng hóa và dịch vụ được cung cấp bởi chính quyền.',
+              'bỏ qua sự suy thoái môi trường từ hoạt động kinh tế.',
+              'không có mối quan hệ với các thước đo khác về chất lượng cuộc sống.'
+            ],
+            answer: 2,
+            explanation: 'GDP không tính đến các ngoại tác tiêu cực như ô nhiễm hay suy thoái môi trường phát sinh trong quá trình sản xuất.'
+          },
+          {
+            q: 'Nếu ông Đạt từ bỏ công việc dạy học ở trường để dành thời gian dạy cho con của mình ở nhà thì GDP:',
+            options: [
+              'giữ nguyên bởi vì ông Đạt đã tham gia vào cùng một hoạt động dạy học.',
+              'tăng lên bởi vì ông Đạt giờ đây không phải trả thuế thu nhập cá nhân.',
+              'giảm vì thu nhập của ông Đạt giảm.',
+              'có thể tăng hoặc giảm, tùy thuộc vào giá trị của việc học tại nhà.'
+            ],
+            answer: 2,
+            explanation: 'Hoạt động tự phục vụ trong gia đình không được giao dịch trên thị trường nên không tính vào GDP, do đó GDP giảm.'
+          },
+          {
+            q: 'Nếu các doanh nghiệp tăng số lượng sản phẩm được sản xuất 5% và mức giá giảm 5%, điều nào sau đây mô tả đúng nhất hiện tượng xảy ra ?',
+            options: [
+              'GDP thực tăng 5%, trong khi GDP danh nghĩa giảm 5%.',
+              'GDP thực tăng 5%, trong khi GDP danh nghĩa không đổi.',
+              'GDP thực không đổi, trong khi GDP danh nghĩa tăng 5%.',
+              'GDP thực không đổi, trong khí GDP danh nghĩa giảm 5%.'
+            ],
+            answer: 1,
+            explanation: 'GDP thực phản ánh sản lượng nên tăng 5%; GDP danh nghĩa = Giá x Lượng (+5% và -5%) nên xấp xỉ không đổi.'
+          },
+          {
+            q: 'Cổ phiếu đại diện cho:',
+            options: [
+              'vốn chủ sở hữu.',
+              'yêu cầu về lợi nhuận của một công ty.',
+              'quyền sở hữu trong một công ty.',
+              'Tất cả đều đúng'
+            ],
+            answer: 3,
+            explanation: 'Cổ phiếu là chứng khoán vốn, xác nhận quyền sở hữu cổ phần và quyền được hưởng lợi nhuận (cổ tức) của cổ đông.'
+          },
+          {
+            q: 'Điều nào sau đây không phải lúc nào cũng đúng trong nền kinh tế đóng:',
+            options: [
+              'Tiết kiệm quốc gia bằng tiết kiệm tư nhân cộng với tiết kiệm chính phủ.',
+              'xuất khẩu ròng bằng không.',
+              'Tiết kiệm tư nhân bằng đầu tư.',
+              'GDP thực đo lường cả thu nhập và chi tiêu.'
+            ],
+            answer: 2,
+            explanation: 'Trong nền kinh tế đóng, Đầu tư bằng Tiết kiệm quốc gia (I = S = Sp + Sg), chứ không nhất thiết bằng riêng tiết kiệm tư nhân (Sp).'
+          },
+          {
+            q: 'Lãi suất cao hơn khuyến khích mọi người:',
+            options: [
+              'đầu tư ít hơn, vì vậy đường cung vốn vay dốc xuống.',
+              'đầu tư nhiều hơn, vì vậy đường cung vốn vay dốc lên.',
+              'tiết kiệm nhiều hơn, vì vậy đường cung vốn vay dốc lên.',
+              'tiết kiệm ít hơn, vì vậy đường cung vốn vay dốc xuống.'
+            ],
+            answer: 2,
+            explanation: 'Lãi suất là phần thưởng cho việc tiết kiệm, nên lãi suất cao khuyến khích hộ gia đình tiết kiệm nhiều hơn -> đường cung vốn vay dốc lên.'
+          },
+          {
+            q: 'Quốc gia Thịnh Vượng không có trao đổi ngoại thương với bất kỳ quốc gia nào khác. GDP của Thịnh Vượng là 20 tỷ đô-la. Chính phủ Thịnh Vượng mua 3 tỷ đô-la hàng hóa và dịch vụ mỗi năm, thu thuế 3 tỷ đô-la và thanh toán chuyển khoản (trợ cấp) 2 tỷ đô-la cho các hộ gia đình. Tiết kiệm tư nhân là 4 tỷ đô-la. Đầu tư ở Thịnh Vượng là bao nhiêu ?',
+            options: [
+              '3 tỷ đô-la',
+              'Không có đủ thông tin để trả lời câu hỏi.',
+              '4 tỷ đô-la',
+              '2 tỷ đô-la'
+            ],
+            answer: 3,
+            explanation: 'Thuế ròng T = 3 - 2 = 1 tỷ; Tiết kiệm chính phủ Sg = T - G = 1 - 3 = -2 tỷ; Đầu tư I = S = Sp + Sg = 4 + (-2) = 2 tỷ đô-la.'
+          },
+          {
+            q: 'Khi một quốc gia tiết kiệm được một phần lớn GDP của mình, quốc gia đó sẽ:',
+            options: [
+              'đầu tư ít hơn, do đó có nhiều vốn hơn và năng suất cao hơn.',
+              'đầu tư nhiều hơn, do đó có ít vốn hơn và năng suất cao hơn.',
+              'đầu tư nhiều hơn, do đó có nhiều vốn hơn và năng suất cao hơn.',
+              'đầu tư ít hơn, do đó có ít vốn hơn và năng suất cao hơn.'
+            ],
+            answer: 2,
+            explanation: 'Tỷ lệ tiết kiệm cao tạo nguồn vốn dồi dào cho đầu tư -> gia tăng trữ lượng tư bản (vốn) -> nâng cao năng suất lao động.'
+          },
+          {
+            q: 'Điều nào sau đây là đúng ?',
+            options: [
+              'Các ngân hàng chủ yếu cho vay các công ty lớn và thân quen hơn là các công ty nhỏ ở địa phương.',
+              'Không có câu nào đúng.',
+              'Các ngân hàng tính lãi suất cho người đi vay thấp hơn một chút so với lãi suất mà họ phải trả cho người gửi tiền.',
+              'Cổ phiếu, trái phiếu và tiền gửi đều giống nhau ở chỗ mỗi loại đều cung cấp một phương tiện trao đổi'
+            ],
+            answer: 1,
+            explanation: 'Ngân hàng thu lãi cho vay cao hơn lãi huy động, phục vụ cả doanh nghiệp vừa/nhỏ, và cổ phiếu/trái phiếu không phải là phương tiện trao đổi.'
+          },
+          {
+            q: 'Một công ty của Đức sản xuất ô-tô tại Việt Nam, một số trong số đó được xuất khẩu sang các quốc gia khác. Nếu giá của những chiếc xe này tăng lên, chỉ số giảm phát GDP (GDP deflator) của Việt Nam:',
+            options: [
+              'không đổi và CPI của Việt Nam tăng.',
+              'và CPI của Việt Nam sẽ tăng.',
+              'sẽ tăng và CPI của Việt Nam sẽ không đổi.',
+              'và CPI của Việt Nam sẽ không đổi.'
+            ],
+            answer: 1,
+            explanation: 'Xe sản xuất tại Việt Nam nằm trong GDP Việt Nam và cũng được người tiêu dùng Việt Nam mua (nằm trong rổ CPI) nên cả hai chỉ số đều tăng.'
+          },
+          {
+            q: 'Chính sách then chốt trong chiến lược thay thế nhập khẩu là:',
+            options: [
+              'kho dự trữ',
+              'tỷ giá hối đoái & trợ cấp',
+              'thuế quan & hạn ngạch',
+              'không có chính sách nào'
+            ],
+            answer: 2,
+            explanation: 'Chiến lược thay thế nhập khẩu bảo hộ sản xuất trong nước bằng cách dựng hàng rào thuế quan và hạn ngạch nhập khẩu.'
+          },
+          {
+            q: 'Chính sách hạn chế nhập khẩu ngày nay..',
+            options: [
+              'bằng cách tăng thuế là hiệu quả nhất vì tăng nguồn thu cho ngân sách',
+              'tinh vi và khéo léo hơn',
+              'luôn dễ dàng bị trả đũa',
+              'đã bị xóa bỏ hoàn toàn do xu thế toàn cầu hóa'
+            ],
+            answer: 1,
+            explanation: 'Do các cam kết WTO/FTA cắt giảm thuế quan, các nước chuyển sang hàng rào kỹ thuật, tiêu chuẩn chất lượng, chống bán phá giá tinh vi hơn.'
+          },
+          {
+            q: 'Khi tỷ giá Euro & USD thay đổi từ 1 EUR = 1,4 USD thành 1 EUR = 1,3 USD; có nghĩa là:',
+            options: [
+              'EUR giảm giá',
+              'EUR đang giảm giá, USD đang tăng giá',
+              'EUR đang tăng giá, USD đang giảm giá',
+              'không thể kết luận'
+            ],
+            answer: 1,
+            explanation: '1 EUR đổi được ít USD hơn trước (từ 1,4 xuống 1,3 USD), nghĩa là đồng EUR giảm giá và đồng USD tăng giá.'
+          },
+          {
+            q: 'Tỷ giá ngang bằng sức mua:',
+            options: [
+              'so sánh giá hàng hóa giữa 2 nước',
+              'so sánh giá trị đồng tiền giữa 2 nước',
+              '2 đáp án đều đúng',
+              '2 đáp án đều sai'
+            ],
+            answer: 2,
+            explanation: 'PPP dựa trên quy luật một giá, phản ánh tương quan sức mua của hai đồng tiền thông qua mức giá giỏ hàng hóa tại hai nước.'
+          },
+          {
+            q: 'Lý thuyết ngang bằng sức mua cho rằng lạm phát cao hơn ở một quốc gia làm cho đồng tiền của quốc gia đó ..., khiến tỷ giá hối đoái ... thay đổi:',
+            options: [
+              'Tăng giá ; danh nghĩa',
+              'Tăng giá; thực',
+              'Giảm giá; danh nghĩa',
+              'Giảm giá; thực'
+            ],
+            answer: 2,
+            explanation: 'Lạm phát cao làm đồng nội tệ mất sức mua -> giảm giá danh nghĩa, qua đó điều chỉnh tỷ giá hối đoái danh nghĩa.'
+          },
+          {
+            q: 'Nếu mức giá ở Mỹ tăng 3%/năm và mức giá ở Thụy Sỹ tăng 5%/năm thì đồng USD phải thay đổi bao nhiêu % so với đồng franc Thụy Sỹ để đảm bảo lý thuyết ngang bằng sức mua giữa hai quốc gia là đúng:',
+            options: [
+              'Tăng 5%',
+              'Tăng 2%',
+              'Giảm 5%',
+              'Giảm 2%'
+            ],
+            answer: 1,
+            explanation: 'Chênh lệch lạm phát giữa Thụy Sỹ và Mỹ là 5% - 3% = 2%. Đồng USD có lạm phát thấp hơn nên phải tăng giá 2% so với CHF.'
+          },
+          {
+            q: 'Khi một quốc gia có lạm phát thấp hơn các quốc gia khác:',
+            options: [
+              'Đồng tiền của quốc gia đó có xu hướng tăng giá',
+              'Lãi suất thực của quốc gia đó sẽ cao hơn các quốc gia khác',
+              'Lãi suất danh nghĩa của quốc gia đó sẽ cao hơn các quốc gia khác',
+              'Đồng tiền của quốc gia đó có xu hướng giảm giá'
+            ],
+            answer: 0,
+            explanation: 'Theo PPP, quốc gia kiểm soát lạm phát thấp hơn sẽ duy trì sức mua tốt hơn nên đồng tiền có xu hướng lên giá.'
+          },
+          {
+            q: 'Thương mại quốc tế về tài sản tài chính:',
+            options: [
+              'Làm giảm rủi ro bằng việc đa dạng hóa đầu tư',
+              'Làm tăng rủi ro vì mặc định rủi ro ở nước ngoài là cao',
+              'Làm tăng rủi ro vì có rất ít người biết về doanh nghiệp ở nước ngoài',
+              'Làm tăng rủi ro vì biến động tiền tệ'
+            ],
+            answer: 0,
+            explanation: 'Đầu tư tài chính xuyên biên giới cho phép nhà đầu tư đa dạng hóa danh mục quốc tế, giúp phân tán và giảm thiểu rủi ro.'
+          },
+          {
+            q: 'Cái nào được tính vào thành phần tiêu dùng của GDP:',
+            options: [
+              'Chi trả bảo hiểm xã hội',
+              'Mua hàng hóa và dịch vụ nước ngoài',
+              'Mua nhà mới xây dựng',
+              'Tất cả đều đúng'
+            ],
+            answer: 1,
+            explanation: 'Chi tiêu của hộ gia đình cho hàng hóa/dịch vụ (kể cả hàng nhập khẩu) được ghi nhận vào C (sau đó hàng nhập khẩu sẽ được trừ ở NX). Mua nhà mới tính vào Đầu tư (I).'
+          },
+          {
+            q: 'Một cuộc nội chiến ở nước ngoài khiến các nhà đầu tư nước ngoài chuyển tiền của họ đến nơi an toàn là Hoa Kỳ, dẫn đến lãi suất thực ở Hoa Kỳ ... và đô la Mỹ ...',
+            options: [
+              'Cao hơn ; yếu hơn',
+              'Cao hơn ; mạnh hơn',
+              'Thấp hơn ; yếu hơn',
+              'Thấp hơn ; mạnh hơn'
+            ],
+            answer: 3,
+            explanation: 'Dòng vốn chảy vào Mỹ tăng làm tăng cung vốn vay (lãi suất thực thấp hơn) và tăng cầu đồng USD trên thị trường ngoại hối (USD mạnh hơn).'
+          },
+          {
+            q: 'Nếu các nhà lãnh đạo doanh nghiệp ở Anh tự tin hơn về nền kinh tế của mình, họ sẽ tăng đầu tư, làm cho đồng bảng Anh ... và đẩy cán cân thương mại của Anh về mức ...',
+            options: [
+              'Tăng giá; thâm hụt',
+              'Tăng giá; thặng dư',
+              'Giảm giá; thâm hụt',
+              'Giảm giá; thặng dư'
+            ],
+            answer: 0,
+            explanation: 'Cầu đầu tư tăng làm tăng cầu vốn vay -> lãi suất tăng -> dòng vốn ra ròng giảm -> đồng bảng Anh tăng giá -> xuất khẩu ròng giảm (cán cân thương mại thâm hụt).'
+          },
+          {
+            q: 'Chính phủ trong nền kinh tế mở cắt giảm chi tiêu để giảm thâm hụt ngân sách. Kết quả là lãi suất ..., dẫn đến dòng vốn có xu hướng ... và đồng nội tệ ...',
+            options: [
+              'Giảm; chuyển ra; tăng giá',
+              'Giảm; chuyển ra; giảm giá',
+              'Giảm; chuyển vào; tăng giá',
+              'Tăng; chuyển vào; tăng giá'
+            ],
+            answer: 1,
+            explanation: 'Giảm thâm hụt ngân sách làm tăng tiết kiệm quốc gia -> lãi suất thực giảm -> vốn chuyển ra nước ngoài nhiều hơn -> đồng nội tệ giảm giá.'
+          },
+          {
+            q: 'Các yếu tố khác không đổi, việc tăng giá đồng nội tệ của một quốc gia sẽ làm:',
+            options: [
+              'Tăng xuất khẩu và làm giảm nhập khẩu',
+              'Giảm xuất khẩu và làm tăng nhập khẩu',
+              'Cả xuất khẩu và nhập khẩu đều tăng',
+              'Cả xuất khẩu và nhập khẩu đều giảm'
+            ],
+            answer: 1,
+            explanation: 'Đồng nội tệ lên giá làm hàng hóa nội địa đắt hơn đối với người nước ngoài (giảm xuất khẩu) và hàng ngoại rẻ hơn (tăng nhập khẩu).'
+          },
+          {
+            q: 'Nền kinh tế chỉ sản xuất gạo. Năm 1 (gốc) lượng sản xuất 6 tấn, giá 7đ/tấn. Năm 2, lượng 8 tấn, giá 10đ/tấn. Năm 3, lượng 12 tấn, giá 9đ/tấn. Tỷ lệ lạm phát năm 3?',
+            options: [
+              '33%',
+              '46%',
+              '70%',
+              'Số khác'
+            ],
+            answer: 3,
+            explanation: 'Chỉ số giá (Deflator/CPI) năm 2 = 10/7 * 100; năm 3 = 9/7 * 100. Tỷ lệ lạm phát năm 3 = (9 - 10)/10 = -10% (Số khác).'
+          },
+          {
+            q: 'Giá của 1 lít sữa tăng từ $1 lên $1,25 và giá của áo thun tăng từ $8 lên $10. Nếu CPI tăng từ 150 lên 175, người ta sẽ mua:',
+            options: [
+              'Nhiều sữa và áo hơn',
+              'Nhiều sữa và ít áo hơn',
+              'Ít sữa và nhiều áo hơn',
+              'Ít sữa và áo hơn'
+            ],
+            answer: 3,
+            explanation: 'Giá sữa và áo đều tăng 25%, trong khi CPI chung chỉ tăng (175-150)/150 = 16,67%. Giá tương đối của sữa và áo đều tăng nên người dân mua ít hơn.'
+          },
+          {
+            q: 'Trước năm 1994, GDP thực tế lớn hơn GDP danh nghĩa, sau 1994, GDP thực tế nhỏ hơn GDP danh nghĩa. Có nghĩa là :',
+            options: [
+              'Năng suất lao động tăng từ 1994',
+              'Năm 1994 là năm cơ sở',
+              'Lạm phát đã tăng từ năm 1994',
+              'Lạm phát đã giảm từ năm 1994'
+            ],
+            answer: 1,
+            explanation: 'Tại năm cơ sở, mức giá gốc bằng mức giá hiện hành nên GDP thực tế = GDP danh nghĩa (điểm chuyển giao năm 1994).'
+          }
+        ]
+      },
+      {
+        id: 'ref_01',
+        title: 'Đề Tham Khảo 01 - Kinh tế Vi mô UEH',
+        shortTitle: 'Đề Tham Khảo 01',
+        category: 'reference',
+        subject: 'Kinh tế Vi mô',
+        description: 'Bộ đề ôn thi Kinh tế Vi mô UEH - Đề số 01 (Đầy đủ 50 câu trắc nghiệm kèm đáp án chuẩn).',
+        questions: [
+          { q: 'Khái niệm nào sau đây không thể lí giải bằng đường giới hạn khả năng sản xuất (PPF)', options: ['Cung cầu.', 'Quy luật chi phí cơ hội tăng dần.', 'Sự khan hiếm.', 'Chi phí cơ hội'], answer: 0 },
+          { q: 'Chính phủ các nước hiện nay có các giải pháp kinh tế khác nhau trước tình hình suy thoái kinh tế hiện nay, vấn đề này thuộc về', options: ['Kinh tế vi mô, chuẩn tắc', 'Kinh tế vĩ mô, chuẩn tắc', 'Kinh tế vĩ mô, thực chứng', 'Kinh tế vi mô, thực chứng'], answer: 1 },
+          { q: 'Qui luật nào sau đây quyết định dạng của đường giới hạn khả năng sản xuất ?', options: ['Qui luật năng suất biên giảm dần', 'Qui luật cung', 'Qui luật cầu', 'Qui luật cung - cầu'], answer: 0 },
+          { q: 'Các hệ thống kinh tế giải quyết các vấn đề cơ bản: sản xuất cái gì? số lượng bao nhiêu? sản xuất như thế nào? sản xuất cho ai? xuất phát từ đặc điểm:', options: ['Nguồn cung của nền kinh tế.', 'Đặc điểm tự nhiên', 'Tài nguyên có giới hạn.', 'Nhu cầu của xã hội'], answer: 2 },
+          { q: 'Doanh nghiệp trong ngành cạnh tranh độc quyền, cạnh tranh với nhau bằng việc:', options: ['Bán ra các sản phẩm riêng biệt, nhưng có thể thay thế nhau', 'Bán ra sản phẩm hoàn toàn không có sản phẩm khác thay thế được', 'Bán ra các sản phẩm có thể thay thế nhau một cách hoàn toàn', 'Cả ba câu đều sai'], answer: 0 },
+          { q: 'Đường cầu của doanh nghiệp trong ngành cạnh tranh độc quyền:', options: ['Là đường cầu dốc xuống từ trái sang phải', 'Là đường cầu thẳng đứng song song trục giá', 'Là đường cầu của toàn bộ thị trường', 'Là đường cầu nằm ngang song song trục sản lượng'], answer: 0 },
+          { q: 'Trong “mô hình đường cầu gãy” (The kinked demand curve model), tại điểm gãy của đường cầu, khi doanh nghiệp có chi phí biên MC thay đổi thì:', options: ['Giá P tăng, sản lượng Q giảm', 'Giá P tăng, sản lượng Q không đổi', 'Giá P không đổi, sản lượng Q giảm', 'Giá P và sản lượng Q không đổi'], answer: 3 },
+          { q: 'Trong “mô hình đường cầu gãy” (The kinked demand curve model) khi một doanh nghiệp giảm giá thì các doanh nghiệp còn lại sẽ:', options: ['Giảm giá', 'Không thay đổi giá', 'Không biết được', 'Tăng giá'], answer: 0 },
+          { q: 'Hiện nay chiến lược cạnh tranh chủ yếu của các xí nghiệp độc quyền nhóm là:', options: ['Cạnh tranh về quảng cáo và các dịch vụ hậu mãi', 'Cạnh tranh về sản lượng', 'Cạnh tranh về giá cả', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Đặc điểm cơ bản của ngành cạnh tranh độc quyền là:', options: ['Mỗi doanh nghiệp chỉ có khả năng hạn chế ảnh hưởng tới giá cả sản phẩm của mình', 'Có nhiều doanh nghiệp sản xuất ra những sản phẩm có thể dễ thay thế cho nhau', 'Cả hai câu đều sai', 'Cả hai câu đều đúng'], answer: 3 },
+          { q: 'Hàm số cầu & hàm số cung sản phẩm X lần lượt là: P = 70 - 2Q; P = 10 + 4Q. Thặng dư của người tiêu thụ (CS) & thặng dư của nhà sản xuất (PS) là:', options: ['CS = 150 & PS = 200', 'CS = 100 & PS = 200', 'CS = 200 & PS = 100', 'CS = 150 & PS = 150'], answer: 1 },
+          { q: 'Giả sử sản phẩm X có hàm số cung và cầu như sau: Qd = 180 - 3P; Qs = 30 + 2P, nếu chính phủ đánh thuế vào sản phẩm làm cho lượng cân bằng giảm xuống còn 78, thì số tiền thuế chính phủ đánh vào sản phẩm là:', options: ['10', '3', '12', '5'], answer: 0 },
+          { q: 'Chính phủ đánh thuế mặt hàng bia chai là 500đ/chai đã làm cho giá tăng từ 2500đ/chai lên 2700đ/chai. Vậy mặt hàng trên có cầu co giãn:', options: ['Nhiều', 'Ít', 'Co giãn hoàn toàn', 'Hoàn toàn không co giãn'], answer: 0 },
+          { q: 'Một sản phẩm có hàm số cầu thị trường và hàm số cung thị trường lần lượt QD = -2P + 200 và QS = 2P - 40. Nếu chính phủ tăng thuế là 10$/sản phẩm, tổn thất vô ích (thiệt hại mà xã hội phải chịu) do việc đánh thuế của chính phủ trên sản phẩm này là:', options: ['40$', '60$', '70$', '50$'], answer: 3 },
+          { q: 'Mặt hàng X có độ co giãn cầu theo giá là Ed = -2, khi giá của X tăng lên trong điều kiện các yếu tố khác không đổi, thì lượng cầu của mặt hàng Y (bổ sung/thay thế) sẽ:', options: ['Tăng lên', 'Giảm xuống', 'Không thay đổi', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Khi giá của Y tăng làm cho lượng cầu của X giảm trong điều kiện các yếu tố khác không đổi. Vậy 2 sản phẩm X và Y có mối quan hệ:', options: ['Thay thế cho nhau', 'Độc lập với nhau', 'Bổ sung cho nhau', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Giả sử hàm số cầu thị trường của một loại nông sản: Qd = -2P + 80, và lượng cung nông sản trong mùa vụ là 50 sp. Nếu chính phủ trợ cấp cho người sản xuất là 2 đvt/sp thì tổng doanh thu của họ trong mùa vụ này là:', options: ['850', '950', '750', 'Không có câu nào đúng'], answer: 0 },
+          { q: 'Hàm số cầu cà phê vùng Tây Nguyên hằng năm được xác định là: Qd = 480.000 - 0,1P [đvt: P($/tấn), Q(tấn)]. Sản lượng cà phê năm trước Qs1 = 270.000 tấn. Sản lượng cà phê năm nay Qs2 = 280.000 tấn. Giá cà phê năm trước (P1) & năm nay (P2) trên thị trường là:', options: ['P1 = 2.100.000 & P2 = 2.000.000', 'P1 = 2.100.000 & P2 = 1.950.000', 'P1 = 2.000.000 & P2 = 2.100.000', 'Các câu kia đều sai'], answer: 0 },
+          { q: 'Trong thị trường độc quyền hoàn toàn, chính phủ đánh thuế không theo sản lượng sẽ ảnh hưởng:', options: ['Người tiêu dùng và người sản xuất cùng gánh', 'P tăng', 'Q giảm', 'Tất cả các câu trên đều sai'], answer: 3 },
+          { q: 'Thị trường độc quyền hoàn toàn với đường cầu P = -Q/10 + 2000, để đạt lợi nhuận tối đa doanh nghiệp cung ứng tại mức sản lượng:', options: ['Q < 10.000', 'Q với điều kiện MR = MC = P', 'Q = 20.000', 'Q = 10.000'], answer: 0 },
+          { q: 'Giải pháp can thiệp nào của Chính phủ đối với doanh nghiệp trong thị trường độc quyền hoàn toàn buộc doanh nghiệp phải gia tăng sản lượng cao nhất:', options: ['Đánh thuế không theo sản lượng', 'Quy định giá trần bằng với giao điểm giữa đường cầu và đường MC', 'Đánh thuế theo sản lượng', 'Quy định giá trần bằng với MR'], answer: 1 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí biên MC = Q, bán hàng trên hai thị trường có hàm số cầu như sau: P1 = -Q/10 + 120; P2 = -Q/10 + 180. Nếu doanh nghiệp phân biệt giá trên hai thị trường thì giá thích hợp trên hai thị trường là:', options: ['109,09 và 163,63', '136,37 và 165', '110 và 165', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm số cầu thị trường có dạng: P = -Q + 2400. Ở mức sản lượng tối đa hóa lợi nhuận có hệ số co giãn của cầu theo giá là -3, chi phí biên là 10. Vậy giá bán ở mức sản lượng tối đa hóa lợi nhuận:', options: ['10', '15', '20', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q² - 5Q + 100, hàm số cầu thị trường có dạng: P = -2Q + 55. Ở mức sản lượng 13,75 sp thì doanh nghiệp:', options: ['Tối đa hóa sản lượng mà không bị lỗ', 'Tối đa hóa doanh thu', 'Tối đa hóa lợi nhuận', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Trong ngắn hạn của thị trường độc quyền hoàn toàn, câu nào sau đây chưa thể khẳng định:', options: ['Doanh thu cực đại khi MR = 0', 'Để có lợi nhuận tối đa luôn cung ứng tại mức sản lượng có cầu co giãn nhiều', 'Doanh nghiệp kinh doanh luôn có lợi nhuận', 'Đường MC luôn luôn cắt AC tại AC min'], answer: 2 },
+          { q: 'Doanh nghiệp độc quyền bán phân chia khách hàng thành 2 nhóm, phương trình đường cầu 2 nhóm: Q1 = 100 - (2/3)P1; Q2 = 160 - (4/3)P2; tổng chi phí sản xuất TC = 30Q + 100. Để đạt mục tiêu tối đa hoá lợi nhuận và không thực hiện chính sách phân biệt giá, mức giá và sản lượng (P và Q) chung trên 2 thị trường là:', options: ['P = 75; Q = 60', 'P = 80; Q = 100', 'P = 90; Q = 40', 'Tất cả đều sai'], answer: 1 },
+          { q: 'Tỷ lệ thay thế biên giữa 2 sản phẩm X và Y (MRSxy) thể hiện:', options: ['Tỷ lệ đánh đổi giữa 2 sản phẩm trong tiêu dùng khi tổng hữu dụng không đổi', 'Tỷ lệ đánh đổi giữa 2 sản phẩm trên thị trường', 'Tỷ giá giữa 2 sản phẩm', 'Độ dốc của đường ngân sách'], answer: 0 },
+          { q: 'Đường đẳng ích biểu thị tất cả những phối hợp tiêu dùng giữa hai loại sản phẩm mà người tiêu dùng:', options: ['Đạt được mức hữu dụng như nhau', 'Đạt được mức hữu dụng giảm dần', 'Đạt được mức hữu dụng tăng dần', 'Sử dụng hết số tiền mà mình có'], answer: 0 },
+          { q: 'Giả sử người tiêu dùng dành hết thu nhập I để mua 2 loại hàng hoá X, Y với đơn giá là Px, Py và số lượng là x, y và đạt được lợi ích tối đa có:', options: ['MUx/Px = MUy/Py', 'MRSxy = Px/Py', 'MUx/MUy = Px/Py', 'Các câu trên đều đúng'], answer: 3 },
+          { q: 'Trong giới hạn ngân sách và sở thích, để tối đa hóa hữu dụng người tiêu thụ mua số lượng sản phẩm theo nguyên tắc:', options: ['Hữu dụng biên của các sản phẩm phải bằng nhau', 'Số tiền chi tiêu cho các sản phẩm phải bằng nhau', 'Hữu dụng biên trên mỗi đơn vị tiền của các sản phẩm phải bằng nhau', 'Ưu tiên mua các sản phẩm có mức giá rẻ hơn'], answer: 2 },
+          { q: 'Nếu Lộc mua 10 sản phẩm X và 20 sản phẩm Y, với giá Px = 100$/sp; Py = 200$/sp. Hữu dụng biên của chúng là MUx = 20 đvhd; MUy = 50 đvhd. Để đạt tổng hữu dụng tối đa Lộc nên:', options: ['Tăng lượng Y, giảm lượng X', 'Giữ nguyên lượng X, giảm lượng Y', 'Giữ nguyên số lượng hai sản phẩm', 'Tăng lượng X, giảm lượng Y'], answer: 0 },
+          { q: 'X và Y là hai mặt hàng thay thế hoàn toàn và tỷ lệ thay thế biên MRSxy = -ΔY/ΔX = -2. Nếu Px = 3Py thì rổ hàng người tiêu dùng mua:', options: ['Chỉ có hàng X', 'Có cả X và Y', 'Chỉ có hàng Y', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Tỷ lệ thay thế biên của 2 sản phẩm X và Y giảm dần, điều đó chứng tỏ rằng đường cong bàng quan (đẳng ích) của 2 sản phẩm có dạng:', options: ['Là đường thẳng dốc xuống dưới từ trái sang phải', 'Mặt lồi hướng về gốc tọa độ', 'Mặt lõm hướng về gốc tọa độ', 'Không có câu nào đúng'], answer: 1 },
+          { q: 'Một người tiêu thụ dành một số tiền là 2 triệu đồng/tháng để chi tiêu cho 2 sản phẩm X và Y với giá của X là 20.000 đồng và của Y là 50.000 đồng. Đường ngân sách của người này là:', options: ['X = 5Y/2 + 100', 'Y = 2X/5 + 40', 'Cả a và b đều sai', 'Cả a và b đều đúng'], answer: 2 },
+          { q: 'Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn: LTC = Q² + 64, mức giá cân bằng dài hạn:', options: ['8', '16', '64', '32'], answer: 1 },
+          { q: 'Cho biết số liệu về chi phí sản xuất của một doanh nghiệp cạnh tranh hoàn toàn: Q = (0, 10, 12, 14, 16, 18, 20) tương ứng TC = (80, 115, 130, 146, 168, 200, 250). Điểm hòa vốn và điểm đóng cửa sản xuất của doanh nghiệp tương ứng với các mức sản lượng:', options: ['Q = 10 và Q = 14', 'Q = 10 và Q = 12', 'Q = 12 và Q = 14', 'Không có câu nào đúng'], answer: 0 },
+          { q: 'Một doanh nghiệp cạnh tranh hoàn toàn có hàm tổng chi phí: TC = Q² + 300Q + 100.000. Nếu giá thị trường là 1100 thì thặng dư sản xuất của doanh nghiệp:', options: ['160.000', '320.000', '400.000', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Đối với doanh nghiệp, khi tăng sản lượng tổng lợi nhuận bị giảm, cho biết:', options: ['Doanh thu biên lớn hơn chi phí biên', 'Doanh thu biên bằng chi phí biên', 'Doanh thu biên nhỏ hơn chi phí biên', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Thị trường cạnh tranh hoàn toàn có 200 doanh nghiệp, mỗi doanh nghiệp có hàm chi phí sản xuất ngắn hạn: TC = 10q² + 10q + 450. Vậy hàm cung ngắn hạn của thị trường:', options: ['P = 2000 + 4.000Q', 'Q = 100P - 10', 'P = (Q/10) + 10', 'Không có câu nào đúng'], answer: 2 },
+          { q: 'Đường cung ngắn hạn của doanh nghiệp cạnh tranh hoàn toàn là:', options: ['Phần đường SMC từ AVC min trở lên', 'Phần đường SMC từ AC min trở lên', 'Là nhánh bên phải của đường SMC', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Đường cung của ngành cạnh tranh hoàn toàn trong dài hạn co giãn nhiều hơn trong ngắn hạn là do:', options: ['Sự gia nhập và rời khỏi ngành của các xí nghiệp', 'Các xí nghiệp trong ngành tăng giảm sản lượng bằng cách thay đổi số lượng các yếu tố sản xuất sử dụng', 'Cả a và b đều đúng', 'Cả a và b đều sai'], answer: 0 },
+          { q: 'Trong dài hạn của thị trường cạnh tranh hoàn toàn, khi các xí nghiệp gia nhập hoặc rời bỏ ngành sẽ dẫn đến tác động:', options: ['Giá cả sản phẩm trên thị trường thay đổi', 'Chi phí sản xuất của xí nghiệp sẽ thay đổi', 'Cả a và b đều sai', 'Cả a và b đều đúng'], answer: 3 },
+          { q: 'Năng suất trung bình của 2 người lao động là 20, năng suất biên của người lao động thứ 3 là 17, vậy năng suất trung bình của 3 người lao động là:', options: ['12,33', '18,5', '19', '14'], answer: 2 },
+          { q: 'Hàm tổng chi phí sản xuất của một doanh nghiệp như sau: TC = Q² + 40Q + 10.000, chi phí trung bình ở mức sản lượng 1000 sp là:', options: ['1050', '2040', '1.040', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Sản lượng tối ưu của 1 quy mô sản xuất có hiệu quả là sản lượng có:', options: ['AFC min', 'AVC min', 'MC min', 'Các câu trên sai'], answer: 3 },
+          { q: 'Cho hàm sản xuất Q = aX - bX² với X là yếu tố sản xuất biến đổi:', options: ['Đường MPx dốc hơn đường APx', 'Đường APx dốc hơn đường MPx', 'Đường MPx có dạng parabol', 'Đường APx có dạng parabol'], answer: 0 },
+          { q: 'Độ dốc của đường đẳng lượng là:', options: ['Tỷ số năng suất biên của 2 yếu tố sản xuất', 'Tỷ lệ thay thế kỹ thuật biên của 2 yếu tố sản xuất', 'Cả a và b đều sai', 'Cả a và b đều đúng'], answer: 3 },
+          { q: 'Qui luật năng suất biên giảm dần là cách giải thích tốt nhất cho hình dạng của đường:', options: ['Chi phí trung bình dài hạn', 'Chi phí biên ngắn hạn và dài hạn', 'Chi phí trung bình ngắn hạn', 'Tất cả các câu trên đều sai'], answer: 2 },
+          { q: 'Hàm sản xuất của một doanh nghiệp có dạng Q = √(L + 5K). Trong dài hạn, nếu chủ doanh nghiệp sử dụng các yếu tố đầu vào gấp đôi thì sản lượng Q sẽ:', options: ['Chưa đủ thông tin để kết luận', 'Tăng lên đúng 2 lần', 'Tăng lên nhiều hơn 2 lần', 'Tăng lên ít hơn 2 lần'], answer: 3 },
+          { q: 'Nếu đường đẳng lượng là đường thẳng thì:', options: ['Tỷ lệ thay thế kỹ thuật biên của 2 yếu tố sản xuất không đổi', 'Năng suất biên của các yếu tố sản xuất bằng nhau', 'Tỷ số giá cả của các yếu tố sản xuất không đổi', 'Chỉ có một cách kết hợp các yếu tố đầu vào'], answer: 0 }
+        ]
+      },
+      {
+        id: 'ref_02',
+        title: 'Đề Tham Khảo 02 - Kinh tế Vi mô UEH',
+        shortTitle: 'Đề Tham Khảo 02',
+        category: 'reference',
+        subject: 'Kinh tế Vi mô',
+        description: 'Bộ đề ôn thi Kinh tế Vi mô UEH - Đề số 02 (Đầy đủ 50 câu trắc nghiệm kèm đáp án chuẩn).',
+        questions: [
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q² - 5Q + 100, hàm số cầu thị trường có dạng: P = -2Q + 55. Ở mức sản lượng 13,75 sp thì doanh nghiệp:', options: ['Tối đa hóa doanh thu', 'Tối đa hóa sản lượng mà không bị lỗ', 'Tối đa hóa lợi nhuận', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Doanh nghiệp độc quyền bán phân chia khách hàng thành 2 nhóm, phương trình đường cầu 2 nhóm: Q1 = 100 - (2/3)P1; Q2 = 160 - (4/3)P2; tổng chi phí sản xuất TC = 30Q + 100. Để đạt mục tiêu tối đa hoá lợi nhuận và không thực hiện chính sách phân biệt giá, mức giá và sản lượng (P và Q) chung trên 2 thị trường là:', options: ['P = 75; Q = 60', 'P = 90; Q = 40', 'P = 80; Q = 100', 'Tất cả đều sai'], answer: 2 },
+          { q: 'Trong thị trường độc quyền hoàn toàn, mức sản lượng tối đa hóa lợi nhuận nằm ở phần đường cầu:', options: ['Không co giãn', 'Co giãn ít', 'Co giãn đơn vị', 'Co giãn nhiều'], answer: 3 },
+          { q: 'Trong ngắn hạn của thị trường độc quyền hoàn toàn, câu nào sau đây chưa thể khẳng định:', options: ['Đường MC luôn luôn cắt AC tại AC min', 'Để có lợi nhuận tối đa luôn cung ứng tại mức sản lượng có cầu co giãn nhiều', 'Doanh nghiệp kinh doanh luôn có lợi nhuận', 'Doanh thu cực đại khi MR = 0'], answer: 2 },
+          { q: 'Giải pháp can thiệp nào của Chính phủ đối với doanh nghiệp trong thị trường độc quyền hoàn toàn buộc doanh nghiệp phải gia tăng sản lượng cao nhất:', options: ['Đánh thuế theo sản lượng', 'Quy định giá trần bằng với MR', 'Đánh thuế không theo sản lượng', 'Quy định giá trần bằng với giao điểm giữa đường cầu và đường MC'], answer: 3 },
+          { q: 'Phát biểu nào sau đây không đúng:', options: ['Hệ số góc của đường doanh thu biên gấp đôi hệ số góc của đường cầu', 'Chính phủ đánh thuế lợi tức đối với doanh nghiệp độc quyền hoàn toàn sẽ làm cho giá và sản lượng không đổi', 'Đường tổng doanh thu của độc quyền hoàn toàn là một hàm bậc 2', 'Mức sản lượng tối đa hóa lợi nhuận của doanh nghiệp độc quyền hoàn toàn tại đó P = MC'], answer: 3 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q²/10 + 400Q + 3.000.000; hàm số cầu thị trường có dạng: P = -Q/20 + 2200. Nếu chính phủ đánh thuế là 150đ/sp thì lợi nhuận tối đa của doanh nghiệp này đạt được là:', options: ['1.537.500', '2.400.000', '2.362.500', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm số cầu thị trường có dạng: P = -Q + 2400. Ở mức sản lượng tối đa hóa lợi nhuận có hệ số co giãn của cầu theo giá là -3, chi phí biên là 10. Vậy giá bán ở mức sản lượng tối đa hóa lợi nhuận:', options: ['20', '10', '15', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Tỷ lệ thay thế biên giữa 2 sản phẩm X và Y (MRSxy) thể hiện:', options: ['Tỷ lệ đánh đổi giữa 2 sản phẩm trên thị trường', 'Độ dốc của đường ngân sách', 'Tỷ giá giữa 2 sản phẩm', 'Tỷ lệ đánh đổi giữa 2 sản phẩm trong tiêu dùng khi tổng hữu dụng không đổi'], answer: 3 },
+          { q: 'Trên hệ trục 2 chiều thông thường, số lượng mặt hàng X biểu diễn ở trục hoành, số lượng mặt hàng Y biểu diễn ở trục tung. Khi thu nhập thay đổi, các yếu tố khác không đổi, đường thu nhập-tiêu dùng là một đường dốc lên, ta có thể kết luận gì về hai hàng hoá này đối với người tiêu dùng:', options: ['X là hàng hoá thông thường, Y là hàng hoá cấp thấp', 'X và Y đều là hàng hoá thông thường', 'X và Y đều là hàng hoá cấp thấp', 'X là hàng hoá cấp thấp, Y là hàng hoá thông thường'], answer: 1 },
+          { q: 'Đối với sản phẩm cấp thấp, tác động thay thế và tác động thu nhập:', options: ['Có thể cùng chiều hay ngược chiều', 'Ngược chiều nhau', 'Cùng chiều với nhau', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Tỷ lệ thay thế biên giữa hai mặt hàng X và Y được thể hiện là:', options: ['Độ dốc của đường đẳng ích', 'Tỷ giá giữa hai hàng hóa X và Y', 'Độ dốc của đường tổng hữu dụng', 'Độ dốc của đường ngân sách'], answer: 0 },
+          { q: 'Giả sử người tiêu dùng dành hết thu nhập I để mua 2 loại hàng hoá X, Y với đơn giá là Px, Py và số lượng là x, y và đạt được lợi ích tối đa có:', options: ['MUx/MUy = Px/Py', 'MRSxy = Px/Py', 'MUx/Px = MUy/Py', 'Các câu trên đều đúng'], answer: 3 },
+          { q: 'Một người dành một khoản thu nhập I = 600 ngàn đồng, chi tiêu hết cho 2 loại sản phẩm X và Y với Px = 10 ngàn đồng/sp; Py = 30 ngàn đồng/sp, hàm tổng lợi ích (hữu dụng) của người này phụ thuộc vào số lượng X và Y tiêu dùng TU(x,y) = 2xy. Tại phương án tiêu dùng tối ưu, số lượng x và y người này mua là:', options: ['x = 20 và y = 60', 'x = 10 và y = 30', 'x = 30 và y = 10', 'x = 60 và y = 20'], answer: 2 },
+          { q: 'Hàm số cầu cá nhân có dạng: P = -q/2 + 40, trên thị trường của sản phẩm X có 50 người tiêu thụ có hàm số cầu giống nhau hoàn toàn. Vậy hàm số cầu thị trường có dạng:', options: ['P = -Q/100 + 2', 'P = -25Q + 40', 'P = -25Q + 800', 'P = -Q/100 + 40'], answer: 3 },
+          { q: 'Tỷ lệ thay thế biên của 2 sản phẩm X và Y giảm dần, điều đó chứng tỏ rằng đường cong bàng quan (đẳng ích) của 2 sản phẩm có dạng:', options: ['Mặt lõm hướng về gốc tọa độ', 'Là đường thẳng dốc xuống dưới từ trái sang phải', 'Mặt lồi hướng về gốc tọa độ', 'Không có câu nào đúng'], answer: 2 },
+          { q: 'Một doanh nghiệp cạnh tranh hoàn toàn có hàm tổng chi phí: TC = Q² + 300Q + 100.000. Nếu giá thị trường là 1100 thì thặng dư sản xuất của doanh nghiệp:', options: ['160.000', '320.000', '400.000', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Trong ngắn hạn của thị trường cạnh tranh hoàn toàn, khi giá các yếu tố sản xuất biến đổi tăng lên, sản lượng của xí nghiệp sẽ:', options: ['Giảm', 'Không thay đổi', 'Tăng', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Khi giá bán nhỏ hơn chi phí trung bình, doanh nghiệp cạnh tranh hoàn toàn nên:', options: ['Sản xuất ở mức sản lượng tại đó: P = MC', 'Sản xuất ở mức sản lượng tại đó: MR = MC', 'Ngừng sản xuất', 'Các câu trên đều có thể xảy ra'], answer: 3 },
+          { q: 'Cho biết số liệu về chi phí sản xuất của một doanh nghiệp cạnh tranh hoàn toàn: Q = (0, 10, 12, 14, 16, 18, 20) tương ứng TC = (80, 115, 130, 146, 168, 200, 250). Điểm hòa vốn và điểm đóng cửa sản xuất của doanh nghiệp tương ứng với các mức sản lượng:', options: ['Q = 10 và Q = 14', 'Q = 10 và Q = 12', 'Q = 12 và Q = 14', 'Không có câu nào đúng'], answer: 0 },
+          { q: 'Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn: LTC = Q² + 64, mức giá cân bằng dài hạn:', options: ['8', '32', '16', '64'], answer: 2 },
+          { q: 'Một doanh nghiệp cạnh tranh hoàn toàn có hàm tổng chi phí TC = 10Q² + 10Q + 450, nếu giá trên thị trường là 210đ/sp tổng lợi nhuận tối đa là:', options: ['1550', '1000', '550', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Điều nào sau đây không phải là điều kiện cho tình trạng cân bằng dài hạn của doanh nghiệp cạnh tranh hoàn toàn:', options: ['Lượng cung và lượng cầu thị trường bằng nhau', 'Lợi nhuận kinh tế bằng 0', 'Các doanh nghiệp ở trạng thái tối đa hóa lợi nhuận', 'Thặng dư sản xuất bằng 0'], answer: 3 },
+          { q: 'Trong thị trường cạnh tranh hoàn toàn nếu các doanh nghiệp mới gia nhập làm cho lượng cầu yếu tố sản xuất tăng nhưng giá các yếu tố sản xuất không đổi thì đường cung dài hạn của ngành sẽ:', options: ['Nằm ngang', 'Dốc lên trên', 'Thẳng đứng', 'Dốc xuống dưới'], answer: 0 },
+          { q: 'Đặc điểm cơ bản của ngành cạnh tranh độc quyền là:', options: ['Mỗi doanh nghiệp chỉ có khả năng hạn chế ảnh hưởng tới giá cả sản phẩm của mình', 'Có nhiều doanh nghiệp sản xuất ra những sản phẩm có thể dễ thay thế cho nhau', 'Cả hai câu đều sai', 'Cả hai câu đều đúng'], answer: 3 },
+          { q: 'Đường cầu của doanh nghiệp trong ngành cạnh tranh độc quyền:', options: ['Là đường cầu của toàn bộ thị trường', 'Là đường cầu dốc xuống từ trái sang phải', 'Là đường cầu thẳng đứng song song trục giá', 'Là đường cầu nằm ngang song song trục sản lượng'], answer: 1 },
+          { q: 'Trong thị trường cạnh tranh độc quyền, tại điểm cân bằng dài hạn có:', options: ['Đường cầu mỗi doanh nghiệp là tiếp tuyến đường AC của nó ở mức sản lượng mà tại đó có MR = MC', 'Mỗi doanh nghiệp đều tối đa hóa lợi nhuận nhưng chỉ hòa vốn', 'Sẽ không có thêm sự nhập ngành hoặc xuất ngành nào nữa', 'Cả ba câu đều đúng'], answer: 3 },
+          { q: 'Trong “mô hình đường cầu gãy” (The kinked demand curve model) khi một doanh nghiệp giảm giá thì các doanh nghiệp còn lại sẽ:', options: ['Không biết được', 'Tăng giá', 'Giảm giá', 'Không thay đổi giá'], answer: 2 },
+          { q: 'Trong mô hình doanh nghiệp độc quyền nhóm có ưu thế về quy mô sản xuất, doanh nghiệp có ưu thế có thể quyết định sản lượng theo cách:', options: ['Cạnh tranh hoàn toàn', 'Độc quyền hoàn toàn', 'Cả a và b đều đúng', 'Cả a và b đều sai'], answer: 2 },
+          { q: 'Trong dài hạn, doanh nghiệp trong thị trường cạnh tranh độc quyền sẽ sản xuất tại sản lượng có:', options: ['LMC = SMC = MR = LAC = SAC', 'Chi phí trung bình AC là thấp nhất (cực tiểu)', 'Chi phí trung bình AC chưa là thấp nhất (cực tiểu)', 'MR = LMC = LAC'], answer: 2 },
+          { q: 'Khái niệm nào sau đây không thể lí giải bằng đường giới hạn khả năng sản xuất (PPF):', options: ['Quy luật chi phí cơ hội tăng dần', 'Sự khan hiếm', 'Cung cầu', 'Chi phí cơ hội'], answer: 2 },
+          { q: 'Chính phủ các nước hiện nay có các giải pháp kinh tế khác nhau trước tình hình suy thoái kinh tế hiện nay, vấn đề này thuộc về:', options: ['Kinh tế vi mô, chuẩn tắc', 'Kinh tế vĩ mô, thực chứng', 'Kinh tế vĩ mô, chuẩn tắc', 'Kinh tế vi mô, thực chứng'], answer: 2 },
+          { q: 'Chọn lựa tại một điểm không nằm trên đường giới hạn khả năng sản xuất là:', options: ['Không thể thực hiện được', 'Không thể thực hiện được hoặc thực hiện được nhưng nền kinh tế hoạt động không hiệu quả', 'Thực hiện được nhưng nền kinh tế hoạt động không hiệu quả', 'Thực hiện được và nền kinh tế hoạt động hiệu quả'], answer: 1 },
+          { q: 'Điểm khác biệt căn bản giữa mô hình kinh tế hỗn hợp và mô hình kinh tế thị trường là:', options: ['Nhà nước tham gia quản lí kinh tế', 'Nhà nước quản lí ngân sách', 'Nhà nước quản lí các quỹ phúc lợi', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Độ dốc của đường đẳng phí phản ánh:', options: ['Chi phí cơ hội của việc mua thêm một đơn vị đầu vào với mức tổng chi phí và giá cả của các đầu vào đã cho', 'Tập hợp tất cả các kết hợp giữa vốn và lao động mà doanh nghiệp có thể mua với mức tổng chi phí và giá cả của các đầu vào đã cho', 'Năng suất biên giảm dần', 'Tỷ lệ thay thế kỹ thuật biên của hai đầu vào'], answer: 0 },
+          { q: 'Sản lượng tối ưu của 1 quy mô sản xuất có hiệu quả là sản lượng có:', options: ['AVC min', 'MC min', 'AFC min', 'Các câu trên sai'], answer: 3 },
+          { q: 'Một xí nghiệp sản xuất một loại sản phẩm X có hàm sản xuất có dạng: Q = 2K(L - 2), trong đó K và L là hai yếu tố sản xuất có giá tương ứng Pk = 600 đvt, Pl = 300 đvt, tổng chi phí sản xuất là 15.000 đvt. Vậy sản lượng tối đa đạt được:', options: ['576', '560', '480', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Nếu đường đẳng lượng là đường thẳng thì:', options: ['Chỉ có một cách kết hợp các yếu tố đầu vào', 'Tỷ lệ thay thế kỹ thuật biên của 2 yếu tố sản xuất không đổi', 'Tỷ số giá cả của các yếu tố sản xuất không đổi', 'Năng suất biên của các yếu tố sản xuất bằng nhau'], answer: 1 },
+          { q: 'Độ dốc của đường đẳng lượng là:', options: ['Tỷ lệ thay thế kỹ thuật biên của 2 yếu tố sản xuất', 'Tỷ số năng suất biên của 2 yếu tố sản xuất', 'Cả a và b đều sai', 'Cả a và b đều đúng'], answer: 3 },
+          { q: 'Phát biểu nào sau đây đúng với khái niệm ngắn hạn trong kinh tế học:', options: ['Doanh nghiệp có thể thay đổi quy mô sản xuất', 'Doanh nghiệp có thể thay đổi sản lượng', 'Thời gian ngắn hơn 1 năm', 'Tất cả các yếu tố sản xuất đều thay đổi'], answer: 1 },
+          { q: 'Một xí nghiệp sử dụng hai yếu tố sản xuất vốn (K), lao động (L), để sản xuất một loại sản phẩm X, phối hợp tối ưu của hai yếu tố sản xuất phải thỏa mãn:', options: ['MPk/Pk = MPl/Pl', 'MPk/Pl = MPl/Pk', 'K = L', 'MPk = MPl'], answer: 0 },
+          { q: 'Độ dốc của đường đẳng phí là:', options: ['Tỷ số giá cả của 2 yếu tố sản xuất', 'Tỷ số năng suất biên của 2 yếu tố sản xuất', 'Tỷ lệ thay thế kỹ thuật biên của 2 yếu tố sản xuất', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Một người tiêu thụ có thu nhập là 1000 đvt, lượng cầu sản phẩm X là 10 sp, khi thu nhập tăng lên là 1200 đvt, lượng cầu của sản phẩm X tăng lên là 13 sp, vậy sản phẩm X thuộc hàng:', options: ['Hàng thông thường', 'Hàng cấp thấp', 'Hàng xa xỉ', 'Hàng thiết yếu'], answer: 2 },
+          { q: 'Suy thoái kinh tế toàn cầu đã làm giảm mức cầu dầu mỏ nên giá dầu mỏ giảm mạnh. Có thể minh hoạ sự kiện này trên đồ thị (trục tung ghi giá, trục hoành ghi lượng cầu) bằng cách:', options: ['Vẽ đường cầu dịch chuyển sang phải', 'Vẽ đường cầu dịch chuyển sang trái', 'Vẽ một đường cầu có độ dốc âm', 'Vẽ một đường cầu thẳng đứng'], answer: 1 },
+          { q: 'Câu phát biểu nào sau đây đúng trong các câu sau đây:', options: ['Hệ số co giãn cầu theo thu nhập đối với hàng xa xỉ lớn hơn 1', 'Hệ số co giãn cầu theo thu nhập của hàng thông thường là âm', 'Hệ số co giãn tại 1 điểm trên đường cầu luôn luôn lớn hơn 1', 'Hệ số co giãn chéo của 2 sản phẩm thay thế là âm'], answer: 0 },
+          { q: 'Hàm số cung sản phẩm Y dạng tuyến tính nào dưới đây theo bạn là thích hợp nhất:', options: ['Py = -10 + 2Qy', 'Py = 10 + 2Qy', 'Py = 2Qy', 'Các hàm số kia đều không thích hợp'], answer: 1 },
+          { q: 'Hàm số cầu thị trường của một sản phẩm có dạng P = -Q/2 + 40. Ở mức giá P = 30, hệ số co giãn cầu theo giá sẽ là:', options: ['Ed = -3/4', 'Ed = -3', 'Ed = -4/3', 'Không có câu nào đúng'], answer: 1 },
+          { q: 'Khi giá của Y là 400đ/sp thì lượng cầu của X là 5000 sp, khi giá của Y tăng lên là 600đ/sp thì lượng cầu của X tăng lên là 6000 sp, với các yếu tố khác không đổi, có thể kết luận X và Y là 2 sản phẩm:', options: ['Thay thế nhau có Exy = 0,45', 'Bổ sung nhau có Exy = 0,25', 'Thay thế nhau có Exy = 2,5', 'Bổ sung nhau có Exy = 0,45'], answer: 0 },
+          { q: 'Giá của đường tăng và lượng đường mua bán giảm. Nguyên nhân gây ra hiện tượng này là do:', options: ['Mía năm nay bị mất mùa', 'Thu nhập của dân chúng tăng lên', 'Y học khuyến cáo ăn nhiều đường có hại sức khỏe', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Hàm số cầu thị trường của một sản phẩm có dạng: P = -Q/4 + 280, từ mức giá P = 200 nếu giá thị trường giảm xuống thì tổng chi tiêu của người tiêu thụ sẽ:', options: ['Không thay đổi', 'Tăng lên', 'Giảm xuống', 'Các câu trên đều sai'], answer: 1 }
+        ]
+      },
+      {
+        id: 'ref_03',
+        title: 'Đề Tham Khảo 03 - Kinh tế Vi mô UEH',
+        shortTitle: 'Đề Tham Khảo 03',
+        category: 'reference',
+        subject: 'Kinh tế Vi mô',
+        description: 'Bộ đề ôn thi Kinh tế Vi mô UEH - Đề số 03 (Đầy đủ 50 câu trắc nghiệm kèm đáp án chuẩn).',
+        questions: [
+          { q: 'Trong lý thuyết trò chơi, khi một trong các doanh nghiệp độc quyền nhóm tham gia thị trường, âm thầm gia tăng sản lượng để đạt lợi nhuận cao hơn sẽ dẫn đến:', options: ['Các doanh nghiệp khác sẽ gia tăng sản lượng', 'Giá sản phẩm sẽ giảm', 'Lợi nhuận của các doanh nghiệp sẽ giảm', 'Cả 3 câu trên đều đúng'], answer: 3 },
+          { q: 'Doanh nghiệp trong ngành cạnh tranh độc quyền:', options: ['Chỉ được nhập ngành, nhưng không được xuất ngành', 'Hoàn toàn không thể nhập và xuất ngành', 'Chỉ được xuất ngành, nhưng không được nhập ngành', 'Có sự tự do nhập và xuất ngành'], answer: 3 },
+          { q: 'Trong thị trường cạnh tranh độc quyền, tại điểm cân bằng dài hạn có:', options: ['Đường cầu mỗi doanh nghiệp là tiếp tuyến đường AC của nó ở mức sản lượng mà tại đó có MR = MC', 'Sẽ không có thêm sự nhập ngành hoặc xuất ngành nào nữa', 'Mỗi doanh nghiệp đều tối đa hóa lợi nhuận nhưng chỉ hòa vốn', 'Cả ba câu đều đúng'], answer: 3 },
+          { q: 'Doanh nghiệp trong ngành cạnh tranh độc quyền, cạnh tranh với nhau bằng việc:', options: ['Bán ra sản phẩm hoàn toàn không có sản phẩm khác thay thế được', 'Bán ra các sản phẩm có thể thay thế nhau một cách hoàn toàn', 'Bán ra các sản phẩm riêng biệt, nhưng có thể thay thế nhau', 'Cả ba câu đều sai'], answer: 2 },
+          { q: 'Doanh nghiệp trong ngành cạnh tranh độc quyền theo đuổi mục tiêu tối đa hóa lợi nhuận sẽ sản xuất tại sản lượng:', options: ['AC = MC', 'P = MC', 'MR = MC', 'AR = MC'], answer: 2 },
+          { q: 'Đặc điểm cơ bản của ngành cạnh tranh độc quyền là:', options: ['Có nhiều doanh nghiệp sản xuất ra những sản phẩm có thể dễ thay thế cho nhau', 'Mỗi doanh nghiệp chỉ có khả năng hạn chế ảnh hưởng tới giá cả sản phẩm của mình', 'Cả hai câu đều sai', 'Cả hai câu đều đúng'], answer: 3 },
+          { q: 'Một người dành một khoản thu nhập I = 600 ngàn đồng, chi tiêu hết cho 2 loại sản phẩm X và Y với Px = 10 ngàn đồng/sp; Py = 30 ngàn đồng/sp, hàm tổng lợi ích (hữu dụng) của người này phụ thuộc vào số lượng X và Y tiêu dùng TU(x,y) = 2xy. Tại phương án tiêu dùng tối ưu, tổng hữu dụng là:', options: ['TU(x,y) = 2400', 'TU(x,y) = 1200', 'TU(x,y) = 600', 'TU(x,y) = 300'], answer: 2 },
+          { q: 'Đường tiêu dùng theo giá là tập hợp các phương án tiêu dùng tối ưu giữa hai sản phẩm khi:', options: ['Thu nhập và giá sản phẩm đều thay đổi', 'Chỉ có giá 1 sản phẩm thay đổi', 'Chỉ có thu nhập thay đổi', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Tìm câu sai trong các câu dưới đây:', options: ['Đường đẳng ích (đường cong bàng quan) thể hiện các phối hợp khác nhau về 2 loại hàng hoá cùng mang lại một mức thoả mãn cho người tiêu dùng', 'Các đường đẳng ích thường lồi về phía gốc O', 'Đường đẳng ích luôn có độ dốc bằng tỷ giá của 2 hàng hoá', 'Tỷ lệ thay thế biên thể hiện sự đánh đổi giữa 2 sản phẩm sao cho tổng mức thoả mãn không đổi'], answer: 2 },
+          { q: 'Ông A đã chi hết thu nhập để mua hai sản phẩm X và Y với số lượng tương ứng là x và y. Với phương án tiêu dùng hiện tại thì: MUx/Px < MUy/Py. Để đạt tổng lợi ích lớn hơn Ông A sẽ điều chỉnh phương án tiêu dùng hiện tại theo hướng:', options: ['Mua sản phẩm Y nhiều hơn và mua sản phẩm X với số lượng như cũ', 'Mua sản phẩm X ít hơn và mua sản phẩm Y nhiều hơn', 'Mua sản phẩm X nhiều hơn và mua sản phẩm Y ít hơn', 'Mua sản phẩm X ít hơn và mua sản phẩm Y với số lượng như cũ'], answer: 1 },
+          { q: 'Trong giới hạn ngân sách và sở thích, để tối đa hóa hữu dụng người tiêu thụ mua số lượng sản phẩm theo nguyên tắc:', options: ['Ưu tiên mua các sản phẩm có mức giá rẻ hơn', 'Hữu dụng biên của các sản phẩm phải bằng nhau', 'Hữu dụng biên trên mỗi đơn vị tiền của các sản phẩm phải bằng nhau', 'Số tiền chi tiêu cho các sản phẩm phải bằng nhau'], answer: 2 },
+          { q: 'Đường đẳng ích biểu thị tất cả những phối hợp tiêu dùng giữa hai loại sản phẩm mà người tiêu dùng:', options: ['Đạt được mức hữu dụng tăng dần', 'Đạt được mức hữu dụng giảm dần', 'Sử dụng hết số tiền mà mình có', 'Đạt được mức hữu dụng như nhau'], answer: 3 },
+          { q: 'Trên hệ trục 2 chiều thông thường, số lượng mặt hàng X biểu diễn ở trục hoành, số lượng mặt hàng Y biểu diễn ở trục tung. Khi thu nhập thay đổi, các yếu tố khác không đổi, đường thu nhập-tiêu dùng là một đường dốc lên, ta có thể kết luận gì về hai hàng hoá này đối với người tiêu dùng:', options: ['X và Y đều là hàng hoá cấp thấp', 'X và Y đều là hàng hoá thông thường', 'X là hàng hoá cấp thấp, Y là hàng hoá thông thường', 'X là hàng hoá thông thường, Y là hàng hoá cấp thấp'], answer: 1 },
+          { q: 'Tìm câu đúng trong các câu sau đây:', options: ['Thặng dư tiêu dùng trên thị trường là phần diện tích nằm bên dưới giá thị trường và bên trên đường cung thị trường', 'Đường tiêu thụ giá cả là một đường tập hợp những phối hợp tối đa hóa hữu dụng khi thu nhập thay đổi trong điều kiện các yếu tố khác không đổi', 'Đường tiêu thụ thu nhập là một đường tập hợp những phối hợp tối đa hóa hữu dụng khi giá cả thay đổi trong điều kiện các yếu tố khác không đổi', 'Các câu trên đều sai'], answer: 3 },
+          { q: 'Các hệ thống kinh tế giải quyết các vấn đề cơ bản: sản xuất cái gì? số lượng bao nhiêu? sản xuất như thế nào? sản xuất cho ai? xuất phát từ đặc điểm:', options: ['Nguồn cung của nền kinh tế', 'Nhu cầu của xã hội', 'Đặc điểm tự nhiên', 'Tài nguyên có giới hạn'], answer: 3 },
+          { q: 'Khái niệm nào sau đây không thể lí giải bằng đường giới hạn khả năng sản xuất (PPF):', options: ['Sự khan hiếm', 'Cung cầu', 'Chi phí cơ hội', 'Quy luật chi phí cơ hội tăng dần'], answer: 1 },
+          { q: 'Chính phủ các nước hiện nay có các giải pháp kinh tế khác nhau trước tình hình suy thoái kinh tế hiện nay, vấn đề này thuộc về:', options: ['Kinh tế vi mô, chuẩn tắc', 'Kinh tế vĩ mô, thực chứng', 'Kinh tế vi mô, thực chứng', 'Kinh tế vĩ mô, chuẩn tắc'], answer: 3 },
+          { q: 'Điểm khác biệt căn bản giữa mô hình kinh tế hỗn hợp và mô hình kinh tế thị trường là:', options: ['Nhà nước quản lí ngân sách', 'Nhà nước tham gia quản lí kinh tế', 'Nhà nước quản lí các quỹ phúc lợi', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí biên MC = Q, bán hàng trên hai thị trường có hàm số cầu như sau: P1 = -Q/10 + 120; P2 = -Q/10 + 180. Nếu doanh nghiệp phân biệt giá trên hai thị trường thì giá thích hợp trên hai thị trường là:', options: ['109,09 và 163,63', '110 và 165', '136,37 và 165', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Mục tiêu doanh thu tối đa của doanh nghiệp độc quyền hoàn toàn phải thỏa mãn điều kiện:', options: ['MR = MC', 'P = MC', 'TR = TC', 'MR = 0'], answer: 3 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q² - 5Q + 100, hàm số cầu thị trường có dạng: P = -2Q + 55. Ở mức sản lượng 13,75 sp thì doanh nghiệp:', options: ['Tối đa hóa lợi nhuận', 'Tối đa hóa sản lượng mà không bị lỗ', 'Tối đa hóa doanh thu', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q² + 60Q + 15.000, hàm số cầu thị trường có dạng: P = -2Q + 180. Mức giá bán để đạt được lợi nhuận tối đa:', options: ['140', '100', '120', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Trong thị trường độc quyền hoàn toàn, chính phủ quy định giá trần sẽ có lợi cho:', options: ['Người tiêu dùng', 'Người tiêu dùng và chính phủ', 'Người tiêu dùng và doanh nghiệp', 'Chính phủ'], answer: 0 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm số cầu thị trường có dạng: P = -Q + 2400. Tổng doanh thu tối đa của doanh nghiệp là:', options: ['14.400.000', '1.440.000', '144.000', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Một doanh nghiệp độc quyền bán hàng trên nhiều thị trường tách biệt nhau, để đạt lợi nhuận tối đa doanh nghiệp nên phân phối sản lượng bán trên các thị trường theo nguyên tắc:', options: ['MC1 = MC2 = ... = MC', 'MR1 = MR2 = ... = MR', 'AC1 = AC2 = ... = AC', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Trong thị trường độc quyền hoàn toàn: MR = -Q/10 + 1000; MC = Q/10 + 400. Nếu chính phủ quy định mức giá, buộc doanh nghiệp phải gia tăng sản lượng cao nhất, vậy mức giá đó là:', options: ['P = 800', 'P = 600', 'P = 400', 'Tất cả đều sai'], answer: 0 },
+          { q: 'Trong ngắn hạn, ở mức sản lượng có chi phí trung bình tối thiểu:', options: ['AVC > MC', 'AC > MC', 'AVC = MC', 'AC = MC'], answer: 3 },
+          { q: 'Hàm tổng chi phí sản xuất của một doanh nghiệp như sau: TC = Q² + 20Q + 40.000, mức sản lượng tối ưu của doanh nghiệp tại đó có chi phí trung bình:', options: ['220', '120', '420', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Trong các hàm sản xuất sau đây hàm số nào thể hiện tình trạng năng suất theo qui mô tăng dần:', options: ['Q = K1^0,3 . K2^0,3 . L^0,3', 'Q = aK² + bL²', 'Q = K^0,4 . L^0,6', 'Q = 4K^(1/2) . L^(1/2)'], answer: 1 },
+          { q: 'Độ dốc của đường đẳng phí là:', options: ['Tỷ số giá cả của 2 yếu tố sản xuất', 'Tỷ lệ thay thế kỹ thuật biên của 2 yếu tố sản xuất', 'Tỷ số năng suất biên của 2 yếu tố sản xuất', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Cho hàm sản xuất Q = aX - bX² với X là yếu tố sản xuất biến đổi:', options: ['Đường MPx có dạng parabol', 'Đường APx có dạng parabol', 'Đường APx dốc hơn đường MPx', 'Đường MPx dốc hơn đường APx'], answer: 3 },
+          { q: 'Cho hàm sản xuất Q = √(K.L). Đây là hàm sản xuất có:', options: ['Không thể xác định được', 'Năng suất tăng dần theo qui mô', 'Năng suất giảm dần theo qui mô', 'Năng suất không đổi theo qui mô'], answer: 3 },
+          { q: 'Hàm sản xuất của một doanh nghiệp có dạng Q = √(L + 5K). Trong dài hạn, nếu chủ doanh nghiệp sử dụng các yếu tố đầu vào gấp đôi thì sản lượng Q sẽ:', options: ['Tăng lên đúng 2 lần', 'Chưa đủ thông tin để kết luận', 'Tăng lên ít hơn 2 lần', 'Tăng lên nhiều hơn 2 lần'], answer: 2 },
+          { q: 'Một xí nghiệp sản xuất một loại sản phẩm X có hàm sản xuất có dạng: Q = 2K(L - 2), trong đó K và L là hai yếu tố sản xuất có giá tương ứng Pk = 600, Pl = 300. Nếu tổng sản lượng của xí nghiệp là 784 sản phẩm, vậy chi phí thấp nhất để thực hiện sản lượng trên là:', options: ['17.400', '14.700', '15.000', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Khi giá bán nhỏ hơn chi phí trung bình, doanh nghiệp cạnh tranh hoàn toàn nên:', options: ['Sản xuất ở mức sản lượng tại đó: MR = MC', 'Ngừng sản xuất', 'Sản xuất ở mức sản lượng tại đó: P = MC', 'Các câu trên đều có thể xảy ra'], answer: 3 },
+          { q: 'Cho biết số liệu về chi phí sản xuất của một doanh nghiệp cạnh tranh hoàn toàn: Q = (0, 10, 12, 14, 16, 18, 20) tương ứng TC = (80, 115, 130, 146, 168, 200, 250). Điểm hòa vốn và điểm đóng cửa sản xuất của doanh nghiệp là những điểm tương ứng với các mức sản lượng:', options: ['Q = 10 và Q = 12', 'Q = 12 và Q = 14', 'Q = 10 và Q = 14', 'Không có câu nào đúng'], answer: 2 },
+          { q: 'Trong thị trường cạnh tranh hoàn toàn nếu các doanh nghiệp mới gia nhập làm cho lượng cầu yếu tố sản xuất tăng nhưng giá các yếu tố sản xuất không đổi thì đường cung dài hạn của ngành sẽ:', options: ['Nằm ngang', 'Dốc xuống dưới', 'Dốc lên trên', 'Thẳng đứng'], answer: 0 },
+          { q: 'Điều kiện cân bằng dài hạn của một thị trường cạnh tranh hoàn toàn:', options: ['SAC min = LAC min', 'LMC = SMC = MR = P', 'Quy mô sản xuất của doanh nghiệp là quy mô sản xuất tối ưu', 'Các câu trên đều đúng'], answer: 3 },
+          { q: 'Đường cung của ngành cạnh tranh hoàn toàn trong dài hạn co giãn nhiều hơn trong ngắn hạn là do:', options: ['Sự gia nhập và rời khỏi ngành của các xí nghiệp', 'Các xí nghiệp trong ngành tăng giảm sản lượng bằng cách thay đổi số lượng các yếu tố sản xuất sử dụng', 'Cả a và b đều đúng', 'Cả a và b đều sai'], answer: 0 },
+          { q: 'Cho biết số liệu về chi phí sản xuất của một doanh nghiệp cạnh tranh hoàn toàn: Q = (0, 10, 12, 14, 16, 18, 20) tương ứng TC = (80, 115, 130, 146, 168, 200, 250). Nếu giá trên thị trường là 16đ/sp, tổng lợi nhuận tối đa là:', options: ['170', '88', '120', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Điều nào sau đây không phải là điều kiện cho tình trạng cân bằng dài hạn của doanh nghiệp cạnh tranh hoàn toàn:', options: ['Lượng cung và lượng cầu thị trường bằng nhau', 'Thặng dư sản xuất bằng 0', 'Lợi nhuận kinh tế bằng 0', 'Các doanh nghiệp ở trạng thái tối đa hóa lợi nhuận'], answer: 1 },
+          { q: 'Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn: LTC = Q² + 100, mức sản lượng cân bằng dài hạn của doanh nghiệp:', options: ['10', '8', '110', '100'], answer: 0 },
+          { q: 'Nếu bột giặt TIDE giảm giá 10%, các yếu tố khác không đổi, lượng cầu bột giặt OMO giảm 15%, thì độ co giãn chéo của 2 sản phẩm là:', options: ['0,75', '3', '1,5', '-1,5'], answer: 2 },
+          { q: 'Câu phát biểu nào sau đây không đúng:', options: ['Hệ số co giãn cầu theo giá ở các điểm khác nhau trên đường cầu thì khác nhau', 'Độ co giãn cầu theo giá phụ thuộc vào các yếu tố như là sở thích, thị hiếu của người tiêu thụ, tính chất thay thế của sản phẩm', 'Đối với sản phẩm có cầu hoàn toàn không co giãn thì người tiêu dùng sẽ gánh chịu toàn bộ tiền thuế đánh vào sản phẩm', 'Trong phần đường cầu co giãn nhiều, giá cả và doanh thu đồng biến'], answer: 3 },
+          { q: 'Khi thu nhập dân chúng tăng lên, các nhân tố khác không thay đổi. Giá cả & số lượng cân bằng mới của loại hàng hóa thứ cấp (hàng xấu) sẽ:', options: ['Giá thấp hơn và số lượng nhỏ hơn', 'Giá cao hơn và số lượng nhỏ hơn', 'Giá cao hơn và số lượng không đổi', 'Giá thấp hơn và số lượng lớn hơn'], answer: 0 },
+          { q: 'Giá điện tăng đã làm cho phần chi tiêu cho điện tăng lên, điều đó cho thấy cầu về sản phẩm điện là:', options: ['Co giãn đơn vị', 'Co giãn hoàn toàn', 'Co giãn nhiều', 'Co giãn ít'], answer: 3 },
+          { q: 'Mặt hàng X có độ co giãn cầu theo giá là Ed = -2, khi giá của X tăng lên trong điều kiện các yếu tố khác không đổi, thì lượng cầu của mặt hàng Y sẽ:', options: ['Giảm xuống', 'Tăng lên', 'Không thay đổi', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Tại điểm A trên đường cầu có mức giá P = 10, Q = 20, Ed = -1, hàm số cầu là hàm tuyến tính có dạng:', options: ['P = -Q/2 + 40', 'P = -2Q + 40', 'P = -Q/2 + 20', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Tại điểm A trên đường cung có mức giá P = 10, Q = 20, Es = 0,5, hàm số cung là hàm tuyến tính có dạng:', options: ['P = Q - 10', 'P = Q + 20', 'P = Q + 10', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Giả sử sản phẩm X có hàm số cung và cầu như sau: Qd = 180 - 3P; Qs = 30 + 2P, nếu chính phủ đánh thuế vào sản phẩm làm cho lượng cân bằng giảm xuống còn 78, thì số tiền thuế chính phủ đánh vào sản phẩm là:', options: ['12', '10', '5', '3'], answer: 1 }
+        ]
+      },
+      {
+        id: 'ref_04',
+        title: 'Đề Tham Khảo 04 - Kinh tế Vi mô UEH',
+        shortTitle: 'Đề Tham Khảo 04',
+        category: 'reference',
+        subject: 'Kinh tế Vi mô',
+        description: 'Bộ đề ôn thi Kinh tế Vi mô UEH - Đề số 04 (Đầy đủ 50 câu trắc nghiệm kèm đáp án chuẩn).',
+        questions: [
+          { q: 'X và Y là hai mặt hàng thay thế hoàn toàn và tỷ lệ thay thế biên MRSxy = -1. Người tiêu dùng chắc chắn sẽ chỉ mua hàng Y khi:', options: ['Px = Py', 'Px > Py', 'Px < Py', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Giả sử người tiêu dùng dành hết thu nhập I để mua 2 loại hàng hoá X, Y với đơn giá là Px, Py và số lượng là x, y và đạt được lợi ích tối đa có:', options: ['MUx * Px = MUy * Py', 'MUx/Py = MUy/Px', 'MUx/Px = MUy/Py', 'MUx*Px + MUy*Py = I'], answer: 2 },
+          { q: 'Một người dành một khoản thu nhập I = 600 ngàn đồng, chi tiêu hết cho 2 loại sản phẩm X và Y với Px = 10 ngàn đồng/sp; Py = 30 ngàn đồng/sp, hàm tổng lợi ích (hữu dụng) của người này phụ thuộc vào số lượng X và Y tiêu dùng TU(x,y) = 2xy. Tại phương án tiêu dùng tối ưu, tổng hữu dụng là:', options: ['TU(x,y) = 2400', 'TU(x,y) = 300', 'TU(x,y) = 1200', 'TU(x,y) = 600'], answer: 3 },
+          { q: 'Giả sử người tiêu dùng dành hết thu nhập I để mua 2 loại hàng hoá X, Y với đơn giá là Px, Py và số lượng là x, y và đạt được lợi ích tối đa có:', options: ['MUx/Px = MUy/Py', 'MUx/MUy = Px/Py', 'MRSxy = Px/Py', 'Các câu trên đều đúng'], answer: 3 },
+          { q: 'Đường tiêu thụ giá cả là đường biểu thị mối quan hệ giữa:', options: ['Giá của sản phẩm này và lượng của sản phẩm bổ sung cho nó', 'Giá sản phẩm và số lượng sản phẩm được mua', 'Giá sản phẩm và thu nhập của người tiêu thụ', 'Thu nhập và số lượng sản phẩm được mua'], answer: 1 },
+          { q: 'Một người tiêu thụ dành một số tiền là 2 triệu đồng/tháng để chi tiêu cho 2 sản phẩm X và Y với giá của X là 20.000 đồng và của Y là 50.000 đồng. Đường ngân sách của người này là:', options: ['X = 5Y/2 + 100', 'Y = 2X/5 + 40', 'Cả a và b đều sai', 'Cả a và b đều đúng'], answer: 2 },
+          { q: 'Trên thị trường của sản phẩm X có 2 người tiêu thụ A và B với hàm số cầu: qA = 13000 - 10P; qB = 26000 - 20P. Nếu giá thị trường là 1000 thì thặng dư tiêu dùng trên thị trường là:', options: ['2.700.000', '675.000', '1.350.000', 'Không có câu nào đúng'], answer: 2 },
+          { q: 'Tìm câu đúng trong các câu sau đây:', options: ['Đường tiêu thụ giá cả là một đường tập hợp những phối hợp tối đa hóa hữu dụng khi thu nhập thay đổi trong điều kiện các yếu tố khác không đổi', 'Đường tiêu thụ thu nhập là một đường tập hợp những phối hợp tối đa hóa hữu dụng khi giá cả thay đổi trong điều kiện các yếu tố khác không đổi', 'Thặng dư tiêu dùng trên thị trường là phần diện tích nằm bên dưới giá thị trường và bên trên đường cung thị trường', 'Các câu trên đều sai'], answer: 3 },
+          { q: 'Một người tiêu thụ có thu nhập là 1000 đvt, lượng cầu sản phẩm X là 10 sp, khi thu nhập tăng lên là 1200 đvt, lượng cầu của sản phẩm X tăng lên là 13 sp, vậy sản phẩm X thuộc hàng:', options: ['Hàng thiết yếu', 'Hàng xa xỉ', 'Hàng thông thường', 'Hàng cấp thấp'], answer: 1 },
+          { q: 'Đối với một đường cầu sản phẩm X dạng tuyến tính thì:', options: ['Độ co giãn cầu theo giá cả thay đổi, còn độ dốc thì không đổi tại các điểm khác nhau trên đường cầu', 'Độ co giãn cầu theo giá cả & độ dốc là thay đổi tại các điểm khác nhau trên đường cầu', 'Độ co giãn cầu theo giá cả & độ dốc là không đổi tại các điểm khác nhau trên đường cầu', 'Độ co giãn cầu theo giá cả không thay đổi còn độ dốc thì thay đổi tại các điểm khác nhau trên đường cầu'], answer: 0 },
+          { q: 'Chính phủ đánh thuế vào mặt hàng X là 3000đ/sp làm cho giá của sản phẩm tăng từ 15000 đ/sp lên 18000 đ/sp. Vậy mặt hàng X có cầu co giãn:', options: ['Ít', 'Nhiều', 'Co giãn hoàn toàn', 'Hoàn toàn không co giãn'], answer: 3 },
+          { q: 'Hàm số cầu thị trường của một sản phẩm có dạng: P = -Q/4 + 280, từ mức giá P = 200 nếu giá thị trường giảm xuống thì tổng chi tiêu của người tiêu thụ sẽ:', options: ['Giảm xuống', 'Tăng lên', 'Không thay đổi', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Mặt hàng X có độ co giãn cầu theo giá là Ed = -2, khi giá của X tăng lên trong điều kiện các yếu tố khác không đổi, thì lượng cầu của mặt hàng Y sẽ:', options: ['Tăng lên', 'Giảm xuống', 'Không thay đổi', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Giả sử hàm số cầu thị trường của một loại nông sản: Qd = -2P + 80 và lượng cung nông sản trong mùa vụ là 50 sp. Nếu chính phủ trợ cấp cho người sản xuất là 2 đvt/sp thì tổng doanh thu của họ trong mùa vụ này là:', options: ['750', '850', '950', 'Không có câu nào đúng'], answer: 1 },
+          { q: 'Suy thoái kinh tế toàn cầu đã làm giảm mức cầu dầu mỏ nên giá dầu mỏ giảm mạnh. Có thể minh hoạ sự kiện này trên đồ thị (trục tung ghi giá, trục hoành ghi lượng cầu) bằng cách:', options: ['Vẽ một đường cầu có độ dốc âm', 'Vẽ đường cầu dịch chuyển sang phải', 'Vẽ đường cầu dịch chuyển sang trái', 'Vẽ một đường cầu thẳng đứng'], answer: 2 },
+          { q: 'Nếu chính phủ đánh thuế trên mỗi đơn vị sản phẩm X là 3000 đồng làm cho giá cân bằng tăng từ 15000 đồng lên 16000 đồng, có thể kết luận sản phẩm X có cầu co giãn theo giá:', options: ['Không co giãn', 'Ít hơn so với cung', 'Nhiều hơn so với cung', 'Tương đương với cung'], answer: 2 },
+          { q: 'Một xí nghiệp sản xuất một loại sản phẩm X có hàm sản xuất có dạng: Q = 2K(L - 2), trong đó K và L là hai yếu tố sản xuất có giá tương ứng Pk = 600 đvt, Pl = 300 đvt, tổng chi phí sản xuất 15.000 đvt. Vậy sản lượng tối đa đạt được:', options: ['480', '576', '560', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Hàm tổng chi phí sản xuất của một doanh nghiệp như sau: TC = Q² + 20Q + 40.000, mức sản lượng tối ưu của doanh nghiệp tại đó có chi phí trung bình:', options: ['220', '420', '120', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Phát biểu nào dưới đây không đúng:', options: ['Với một loại hàng hóa có tỷ trọng phần chi tiêu trong ngân sách gia đình rất cao thì khi giá tăng 5%, lượng cầu sẽ giảm nhiều hơn 5%', 'Trong ngắn hạn, chi phí về bao bì sản phẩm là một khoản chi phí cố định', 'Với một mặt hàng cấp thấp, khi thu nhập giảm thì cầu về nó sẽ tăng', 'Để khuyến khích ngành sản xuất X, Nhà nước nên đánh thuế các hàng hóa nhập ngoại có thể thay thế cho X'], answer: 1 },
+          { q: 'Hàm tổng chi phí sản xuất của một doanh nghiệp như sau: TC = Q² + 40Q + 10.000, chi phí trung bình ở mức sản lượng 1000 sp là:', options: ['1.040', '2040', '1050', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'AC bằng 6 khi sản xuất 100 sản phẩm. MC không đổi và luôn bằng 2. Vậy TC để sản xuất 70 sản phẩm là:', options: ['460', '140', '450', '540'], answer: 3 },
+          { q: 'Tìm câu sai trong các câu sau đây:', options: ['Các đường AC và AVC đều chịu ảnh hưởng của qui luật năng suất biên giảm dần', 'Khi MC giảm thì AVC cũng giảm', 'Đường AFC không chịu tác động của qui luật năng suất biên giảm dần', 'Khoảng cách giữa AC và AFC sẽ giảm khi doanh nghiệp tăng sản lượng'], answer: 3 },
+          { q: 'Cho hàm sản xuất Q = √(K.L). Đây là hàm sản xuất có:', options: ['Năng suất giảm dần theo qui mô', 'Không thể xác định được', 'Năng suất không đổi theo qui mô', 'Năng suất tăng dần theo qui mô'], answer: 2 },
+          { q: 'Cho hàm số sản xuất Q = K^a . L^(1-a). Phương trình biểu diễn tỷ lệ thay thế kỹ thuật biên của yếu tố vốn đối với lao động (thay thế K bằng L) là:', options: ['|MRTS| = a*(K/L)', '|MRTS| = (1-a)*(K/L)', '|MRTS| = [(1-a)/a]*(K/L)', 'Không có câu nào đúng'], answer: 2 },
+          { q: 'Doanh nghiệp độc quyền hoàn toàn với P = 100 - 2Q; AC = 40 (không đổi ứng với một mức sản lượng). Tại mức giá có lợi nhuận tối đa, độ co giãn của cầu đối với giá là:', options: ['-1/2', '-3/7', '-2', '-7/3'], answer: 3 },
+          { q: 'Trong ngắn hạn của thị trường độc quyền hoàn toàn, câu nào sau đây chưa thể khẳng định:', options: ['Để có lợi nhuận tối đa luôn cung ứng tại mức sản lượng có cầu co giãn nhiều', 'Doanh nghiệp kinh doanh luôn có lợi nhuận', 'Đường MC luôn luôn cắt AC tại AC min', 'Doanh thu cực đại khi MR = 0'], answer: 1 },
+          { q: 'Một xí nghiệp độc quyền hoàn toàn tối đa hóa lợi nhuận ở mức giá là 20, có hệ số co giãn cầu theo giá là -2, vậy mức sản lượng tối đa hóa lợi nhuận tại đó có MC:', options: ['10', '40', '20', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Trong thị trường độc quyền hoàn toàn, mức sản lượng tối đa hóa lợi nhuận nằm ở phần đường cầu:', options: ['Co giãn ít', 'Co giãn nhiều', 'Co giãn đơn vị', 'Không co giãn'], answer: 1 },
+          { q: 'Trong dài hạn của thị trường độc quyền hoàn toàn, xí nghiệp có thể thiết lập quy mô sản xuất:', options: ['Quy mô sản xuất tối ưu', 'Nhỏ hơn quy mô sản xuất tối ưu', 'Lớn hơn quy mô sản xuất tối ưu', 'Các trường hợp trên đều có thể xảy ra'], answer: 3 },
+          { q: 'Chính phủ ấn định giá trần (giá tối đa) đối với doanh nghiệp độc quyền hoàn toàn sẽ làm cho:', options: ['Giá giảm', 'Có lợi cho chính phủ', 'Sản lượng tăng', 'Giá giảm và sản lượng tăng'], answer: 3 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí biên MC = Q, bán hàng trên hai thị trường có hàm số cầu như sau: P1 = -Q/10 + 120; P2 = -Q/10 + 180. Nếu doanh nghiệp phân biệt giá trên hai thị trường thì giá thích hợp trên hai thị trường là:', options: ['109,09 và 163,63', '110 và 165', '136,37 và 165', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Trong dài hạn của thị trường độc quyền hoàn toàn, sản lượng và quy mô sản xuất của doanh nghiệp phụ thuộc vào:', options: ['Nhu cầu thị trường của người tiêu thụ', 'Điều kiện sản xuất của doanh nghiệp', 'Cả a và b đều sai', 'Cả a và b đều đúng'], answer: 3 },
+          { q: 'Khái niệm nào sau đây không thể lí giải bằng đường giới hạn khả năng sản xuất (PPF):', options: ['Sự khan hiếm', 'Cung cầu', 'Quy luật chi phí cơ hội tăng dần', 'Chi phí cơ hội'], answer: 1 },
+          { q: 'Cách thức chi tiêu của người tiêu thụ để tối đa thỏa mãn. Vấn đề này thuộc về:', options: ['Kinh tế vi mô, chuẩn tắc', 'Kinh tế vi mô, thực chứng', 'Kinh tế vĩ mô, thực chứng', 'Kinh tế vĩ mô, chuẩn tắc'], answer: 1 },
+          { q: 'Phát biểu nào sau đây không đúng:', options: ['Hiệu quả trong việc sử dụng tài nguyên là phải sản xuất ra những sản phẩm sao cho thỏa mãn nhu cầu của xã hội và nằm trên đường giới hạn khả năng sản xuất', 'Vấn đề lạm phát của nền kinh tế thuộc về kinh tế vĩ mô', 'Trên thị trường, giá cả của hàng hóa là do người bán quyết định', 'Sự can thiệp của chính phủ vào nền kinh tế như thế nào thuộc về kinh tế học chuẩn tắc'], answer: 2 },
+          { q: 'Qui luật nào sau đây quyết định dạng của đường giới hạn khả năng sản xuất ?', options: ['Qui luật cung - cầu', 'Qui luật năng suất biên giảm dần', 'Qui luật cầu', 'Qui luật cung'], answer: 1 },
+          { q: 'Cho biết số liệu về chi phí sản xuất của một doanh nghiệp cạnh tranh hoàn toàn: Q = (0, 10, 12, 14, 16, 18, 20) tương ứng TC = (80, 115, 130, 146, 168, 200, 250). Điểm hòa vốn và điểm đóng cửa sản xuất của doanh nghiệp là những điểm tương ứng với các mức sản lượng:', options: ['Q = 10 và Q = 12', 'Q = 10 và Q = 14', 'Q = 12 và Q = 14', 'Không có câu nào đúng'], answer: 1 },
+          { q: 'Khi giá bán nhỏ hơn chi phí trung bình, doanh nghiệp cạnh tranh hoàn toàn nên:', options: ['Sản xuất ở mức sản lượng tại đó: MR = MC', 'Ngừng sản xuất', 'Sản xuất ở mức sản lượng tại đó: P = MC', 'Các câu trên đều có thể xảy ra'], answer: 3 },
+          { q: 'Điều kiện cân bằng dài hạn của một thị trường cạnh tranh hoàn toàn:', options: ['Quy mô sản xuất của doanh nghiệp là quy mô sản xuất tối ưu', 'SAC min = LAC min', 'LMC = SMC = MR = P', 'Các câu trên đều đúng'], answer: 3 },
+          { q: 'Điều nào sau đây không phải là điều kiện cho tình trạng cân bằng dài hạn của doanh nghiệp cạnh tranh hoàn toàn:', options: ['Lượng cung và lượng cầu thị trường bằng nhau', 'Thặng dư sản xuất bằng 0', 'Lợi nhuận kinh tế bằng 0', 'Các doanh nghiệp ở trạng thái tối đa hóa lợi nhuận'], answer: 1 },
+          { q: 'Trong thị trường cạnh tranh hoàn toàn nếu các doanh nghiệp mới gia nhập làm cho lượng cầu yếu tố sản xuất tăng nhưng giá các yếu tố sản xuất không đổi thì đường cung dài hạn của ngành sẽ:', options: ['Thẳng đứng', 'Dốc lên trên', 'Nằm ngang', 'Dốc xuống dưới'], answer: 2 },
+          { q: 'Đường cung của ngành cạnh tranh hoàn toàn trong dài hạn co giãn nhiều hơn trong ngắn hạn là do:', options: ['Các xí nghiệp trong ngành tăng giảm sản lượng bằng cách thay đổi số lượng các yếu tố sản xuất sử dụng', 'Sự gia nhập và rời khỏi ngành của các xí nghiệp', 'Cả a và b đều đúng', 'Cả a và b đều sai'], answer: 1 },
+          { q: 'Đối với doanh nghiệp, khi tăng sản lượng tổng lợi nhuận bị giảm, cho biết:', options: ['Doanh thu biên lớn hơn chi phí biên', 'Doanh thu biên nhỏ hơn chi phí biên', 'Doanh thu biên bằng chi phí biên', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn: LTC = Q² + 100, mức sản lượng cân bằng dài hạn của doanh nghiệp:', options: ['8', '10', '100', '110'], answer: 1 },
+          { q: 'Đặc điểm cơ bản của ngành cạnh tranh độc quyền là:', options: ['Mỗi doanh nghiệp chỉ có khả năng hạn chế ảnh hưởng tới giá cả sản phẩm của mình', 'Có nhiều doanh nghiệp sản xuất ra những sản phẩm có thể dễ thay thế cho nhau', 'Cả hai câu đều sai', 'Cả hai câu đều đúng'], answer: 3 },
+          { q: 'Trong thị trường cạnh tranh độc quyền, trong ngắn hạn thì doanh nghiệp có thể:', options: ['Luôn có lợi nhuận bằng không (hòa vốn)', 'Luôn thua lỗ', 'Có lợi nhuận kinh tế hay thua lỗ', 'Luôn có lợi nhuận kinh tế'], answer: 2 },
+          { q: 'Trong mô hình doanh nghiệp độc quyền nhóm có ưu thế về quy mô sản xuất, doanh nghiệp có ưu thế có thể quyết định sản lượng theo cách:', options: ['Cạnh tranh hoàn toàn', 'Độc quyền hoàn toàn', 'Cả a và b đều đúng', 'Cả a và b đều sai'], answer: 2 },
+          { q: 'Trong “mô hình đường cầu gãy” (The kinked demand curve model) khi một doanh nghiệp giảm giá thì các doanh nghiệp còn lại sẽ:', options: ['Không biết được', 'Giảm giá', 'Không thay đổi giá', 'Tăng giá'], answer: 1 },
+          { q: 'Đường cầu của doanh nghiệp trong ngành cạnh tranh độc quyền:', options: ['Là đường cầu nằm ngang song song trục sản lượng', 'Là đường cầu thẳng đứng song song trục giá', 'Là đường cầu của toàn bộ thị trường', 'Là đường cầu dốc xuống từ trái sang phải'], answer: 3 },
+          { q: 'Trong “mô hình đường cầu gãy” (The kinked demand curve model), tại điểm gãy của đường cầu, khi doanh nghiệp có chi phí biên MC thay đổi thì:', options: ['Giá P và sản lượng Q không đổi', 'Giá P không đổi, sản lượng Q giảm', 'Giá P tăng, sản lượng Q không đổi', 'Giá P tăng, sản lượng Q giảm'], answer: 0 }
+        ]
+      },
+      {
+        id: 'ref_05',
+        title: 'Đề Tham Khảo 05 - Kinh tế Vi mô UEH',
+        shortTitle: 'Đề Tham Khảo 05',
+        category: 'reference',
+        subject: 'Kinh tế Vi mô',
+        description: 'Bộ đề ôn thi Kinh tế Vi mô UEH - Đề số 05 (Đầy đủ 50 câu trắc nghiệm kèm đáp án chuẩn).',
+        questions: [
+          { q: 'Cách thức chi tiêu của người tiêu thụ để tối đa thỏa mãn. Vấn đề này thuộc về:', options: ['Kinh tế vĩ mô, chuẩn tắc', 'Kinh tế vi mô, thực chứng', 'Kinh tế vĩ mô, thực chứng', 'Kinh tế vi mô, chuẩn tắc'], answer: 1 },
+          { q: 'Điểm khác biệt căn bản giữa mô hình kinh tế hỗn hợp và mô hình kinh tế thị trường là:', options: ['Nhà nước quản lí ngân sách', 'Nhà nước tham gia quản lí kinh tế', 'Nhà nước quản lí các quỹ phúc lợi', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Khái niệm nào sau đây không thể lí giải bằng đường giới hạn khả năng sản xuất (PPF):', options: ['Quy luật chi phí cơ hội tăng dần', 'Sự khan hiếm', 'Chi phí cơ hội', 'Cung cầu'], answer: 3 },
+          { q: 'Phát biểu nào sau đây không đúng:', options: ['Sự can thiệp của chính phủ vào nền kinh tế như thế nào thuộc về kinh tế học chuẩn tắc', 'Trên thị trường, giá cả của hàng hóa là do người bán quyết định', 'Vấn đề lạm phát của nền kinh tế thuộc về kinh tế vĩ mô', 'Hiệu quả trong việc sử dụng tài nguyên là phải sản xuất ra những sản phẩm sao cho thỏa mãn nhu cầu của xã hội và nằm trên đường giới hạn khả năng sản xuất'], answer: 1 },
+          { q: 'Một người tiêu thụ dành một số tiền là 2 triệu đồng/tháng để chi tiêu cho 2 sản phẩm X và Y với giá của X là 20.000 đồng và của Y là 50.000 đồng. Đường ngân sách của người này là:', options: ['X = 5Y/2 + 100', 'Y = 2X/5 + 40', 'Cả a và b đều sai', 'Cả a và b đều đúng'], answer: 2 },
+          { q: 'Đường đẳng ích biểu thị tất cả những phối hợp tiêu dùng giữa hai loại sản phẩm mà người tiêu dùng:', options: ['Đạt được mức hữu dụng như nhau', 'Đạt được mức hữu dụng giảm dần', 'Đạt được mức hữu dụng tăng dần', 'Sử dụng hết số tiền mà mình có'], answer: 0 },
+          { q: 'Một người tiêu thụ dành một số tiền nhất định để chi tiêu cho 2 sản phẩm X và Y. Nếu X là loại hàng xa xỉ thì khi giá của X tăng lên và các yếu tố khác không đổi thì lượng hàng hóa của Y được mua sẽ:', options: ['Tăng', 'Giảm', 'Không thay đổi', 'Không xác định được'], answer: 0 },
+          { q: 'Đường tiêu thụ giá cả là đường biểu thị mối quan hệ giữa:', options: ['Giá của sản phẩm này và lượng của sản phẩm bổ sung cho nó', 'Thu nhập và số lượng sản phẩm được mua', 'Giá sản phẩm và thu nhập của người tiêu thụ', 'Giá sản phẩm và số lượng sản phẩm được mua'], answer: 3 },
+          { q: 'Một người tiêu dùng dành một khoản tiền là 2000$ để mua hai sản phẩm X và Y, với Px = 200$/sp và Py = 500$/sp. Phương trình đường ngân sách có dạng:', options: ['Y = 10 - (2/5)X', 'Y = 4 - (2/5)X', 'Y = 10 - 2,5X', 'Y = 4 - 2,5X'], answer: 1 },
+          { q: 'Giả sử người tiêu dùng dành hết thu nhập I để mua 2 loại hàng hoá X, Y với đơn giá là Px, Py và số lượng là x, y và đạt được lợi ích tối đa có:', options: ['MUx/Px = MUy/Py', 'MRSxy = Px/Py', 'MUx/MUy = Px/Py', 'Các câu trên đều đúng'], answer: 3 },
+          { q: 'Đường biểu diễn các phối hợp khác nhau về số lượng của hai sản phẩm cùng đem lại một mức lợi ích như nhau cho người tiêu dùng được gọi là:', options: ['Đường đẳng lượng', 'Đường đẳng ích', 'Đường cầu', 'Đường ngân sách'], answer: 1 },
+          { q: 'Đường ngân sách có dạng: X = 30 - 2Y. Nếu Px = 10 thì:', options: ['Py = 10 và I = 300', 'Py = 20 và I = 600', 'Py = 10 và I = 900', 'Py = 20 và I = 300'], answer: 3 },
+          { q: 'Trong thị trường độc quyền hoàn toàn: MR = -Q/10 + 1000; MC = Q/10 + 400. Nếu chính phủ quy định mức giá, buộc doanh nghiệp phải gia tăng sản lượng cao nhất, vậy mức giá đó là:', options: ['P = 800', 'P = 600', 'P = 400', 'Tất cả đều sai'], answer: 0 },
+          { q: 'Trong thị trường độc quyền hoàn toàn, chính phủ đánh thuế không theo sản lượng sẽ ảnh hưởng:', options: ['Người tiêu dùng và người sản xuất cùng gánh', 'P tăng', 'Q giảm', 'Tất cả các câu trên đều sai'], answer: 3 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm số cầu thị trường có dạng: P = -Q + 2400. Ở mức sản lượng tối đa hóa lợi nhuận có hệ số co giãn của cầu theo giá là -3, chi phí biên là 10. Vậy giá bán ở mức sản lượng tối đa hóa lợi nhuận:', options: ['10', '15', '20', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Khi chính phủ đánh thuế .......... vào doanh nghiệp độc quyền thì người tiêu dùng sẽ trả một mức giá ..........:', options: ['Theo sản lượng ... không đổi', 'Khoán ... cao hơn', 'Theo sản lượng ... thấp hơn', 'Các câu trên đều sai'], answer: 3 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q²/10 + 400Q + 3.000.000; hàm số cầu thị trường có dạng: P = -Q/20 + 2200. Nếu chính phủ đánh thuế là 150đ/sp thì lợi nhuận tối đa của doanh nghiệp này đạt được là:', options: ['2.362.500', '1.537.500', '2.400.000', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Một xí nghiệp độc quyền hoàn toàn tối đa hóa lợi nhuận ở mức giá là 20, có hệ số co giãn cầu theo giá là -2, vậy mức sản lượng tối đa hóa lợi nhuận tại đó có MC:', options: ['10', '20', '40', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Một doanh nghiệp độc quyền hoàn toàn có hàm số cầu thị trường có dạng: P = -Q + 2400. Tổng doanh thu tối đa của doanh nghiệp là:', options: ['144.000', '1.440.000', '14.400.000', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Trong ngắn hạn của thị trường độc quyền hoàn toàn, câu nào sau đây chưa thể khẳng định:', options: ['Doanh thu cực đại khi MR = 0', 'Doanh nghiệp kinh doanh luôn có lợi nhuận', 'Đường MC luôn luôn cắt AC tại AC min', 'Để có lợi nhuận tối đa luôn cung ứng tại mức sản lượng có cầu co giãn nhiều'], answer: 1 },
+          { q: 'Hiện nay chiến lược cạnh tranh chủ yếu của các xí nghiệp độc quyền nhóm là:', options: ['Cạnh tranh về sản lượng', 'Cạnh tranh về giá cả', 'Cạnh tranh về quảng cáo và các dịch vụ hậu mãi', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Trong “mô hình đường cầu gãy” (The kinked demand curve model) khi một doanh nghiệp giảm giá thì các doanh nghiệp còn lại sẽ:', options: ['Tăng giá', 'Giảm giá', 'Không biết được', 'Không thay đổi giá'], answer: 1 },
+          { q: 'Trong mô hình doanh nghiệp độc quyền nhóm có ưu thế về quy mô sản xuất, doanh nghiệp có ưu thế có thể quyết định sản lượng theo cách:', options: ['Độc quyền hoàn toàn', 'Cạnh tranh hoàn toàn', 'Cả a và b đều đúng', 'Cả a và b đều sai'], answer: 2 },
+          { q: 'Trong thị trường cạnh tranh độc quyền, trong ngắn hạn thì doanh nghiệp có thể:', options: ['Có lợi nhuận kinh tế hay thua lỗ', 'Luôn có lợi nhuận bằng không (hòa vốn)', 'Luôn thua lỗ', 'Luôn có lợi nhuận kinh tế'], answer: 0 },
+          { q: 'Trong “mô hình đường cầu gãy” (The kinked demand curve model), tại điểm gãy của đường cầu, khi doanh nghiệp có chi phí biên MC thay đổi thì:', options: ['Giá P tăng, sản lượng Q không đổi', 'Giá P tăng, sản lượng Q giảm', 'Giá P không đổi, sản lượng Q giảm', 'Giá P và sản lượng Q không đổi'], answer: 3 },
+          { q: 'Đặc điểm cơ bản của ngành cạnh tranh độc quyền là:', options: ['Có nhiều doanh nghiệp sản xuất ra những sản phẩm có thể dễ thay thế cho nhau', 'Mỗi doanh nghiệp chỉ có khả năng hạn chế ảnh hưởng tới giá cả sản phẩm của mình', 'Cả hai câu đều sai', 'Cả hai câu đều đúng'], answer: 3 },
+          { q: 'Độ dốc của đường đẳng phí là:', options: ['Tỷ lệ thay thế kỹ thuật biên của 2 yếu tố sản xuất', 'Tỷ số năng suất biên của 2 yếu tố sản xuất', 'Tỷ số giá cả của 2 yếu tố sản xuất', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Trong các hàm sản xuất sau đây hàm số nào thể hiện tình trạng năng suất theo qui mô tăng dần:', options: ['Q = 4K^(1/2) . L^(1/2)', 'Q = K1^0,3 . K2^0,3 . L^0,3', 'Q = aK² + bL²', 'Q = K^0,4 . L^0,6'], answer: 2 },
+          { q: 'Phát biểu nào sau đây đúng với khái niệm ngắn hạn trong kinh tế học:', options: ['Doanh nghiệp có thể thay đổi sản lượng', 'Thời gian ngắn hơn 1 năm', 'Tất cả các yếu tố sản xuất đều thay đổi', 'Doanh nghiệp có thể thay đổi quy mô sản xuất'], answer: 0 },
+          { q: 'Hàm tổng chi phí sản xuất của một doanh nghiệp như sau: TC = Q² + 40Q + 10.000, chi phí trung bình ở mức sản lượng 1000 sp là:', options: ['1050', '1.040', '2040', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Năng suất trung bình của 2 người lao động là 20, năng suất biên của người lao động thứ 3 là 17, vậy năng suất trung bình của 3 người lao động là:', options: ['14', '18,5', '12,33', '19'], answer: 3 },
+          { q: 'Nếu đường tổng chi phí là một đường thẳng dốc lên về phía phải thì đường chi phí biên sẽ:', options: ['Dốc xuống', 'Nằm ngang', 'Dốc lên', 'Thẳng đứng'], answer: 1 },
+          { q: 'Cùng một số vốn đầu tư, nhà đầu tư dự kiến lợi nhuận kế toán của 3 phương án A, B, C lần lượt là 100 triệu, 50 triệu, 20 triệu, nếu phương án B được lựa chọn thì lợi nhuận kinh tế đạt được là:', options: ['100 triệu', '-50 triệu', '50 triệu', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Hàm tổng chi phí sản xuất của một doanh nghiệp như sau: TC = Q² + 20Q + 40.000, mức sản lượng tối ưu của doanh nghiệp tại đó có chi phí trung bình:', options: ['220', '120', '420', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Đối với doanh nghiệp, khi tăng sản lượng tổng lợi nhuận bị giảm, cho biết:', options: ['Doanh thu biên lớn hơn chi phí biên', 'Doanh thu biên bằng chi phí biên', 'Doanh thu biên nhỏ hơn chi phí biên', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Hàm số cung cầu của một thị trường cạnh tranh hoàn toàn như sau: (S) P = Q/20 + 10, (D) P = -Q/60 + 20, nếu chính phủ đánh thuế vào sản phẩm 2 đ/sp, thì tổn thất vô ích của xã hội là:', options: ['60', '240', '30', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Đường cung ngắn hạn của doanh nghiệp cạnh tranh hoàn toàn là:', options: ['Là nhánh bên phải của đường SMC', 'Phần đường SMC từ AVC min trở lên', 'Phần đường SMC từ AC min trở lên', 'Các câu trên đều sai'], answer: 1 },
+          { q: 'Trong thị trường cạnh tranh hoàn toàn nếu các doanh nghiệp mới gia nhập làm cho lượng cầu yếu tố sản xuất tăng nhưng giá các yếu tố sản xuất không đổi thì đường cung dài hạn của ngành sẽ:', options: ['Thẳng đứng', 'Dốc xuống dưới', 'Nằm ngang', 'Dốc lên trên'], answer: 2 },
+          { q: 'Cho biết số liệu về chi phí sản xuất của một doanh nghiệp cạnh tranh hoàn toàn: Q = (0, 10, 12, 14, 16, 18, 20) tương ứng TC = (80, 115, 130, 146, 168, 200, 250). Nếu giá trên thị trường là 16đ/sp, tổng lợi nhuận tối đa là:', options: ['88', '170', '120', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Một doanh nghiệp cạnh tranh hoàn toàn có hàm tổng chi phí TC = 10Q² + 10Q + 450, nếu giá trên thị trường là 210đ/sp tổng lợi nhuận tối đa là:', options: ['1000', '1550', '550', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Trên thị trường của sản phẩm X có 100 người mua và 50 người bán, hàm số cầu của mỗi người mua là như nhau có dạng: P = -q/2 + 20, những người bán có hàm tổng chi phí như nhau: TC = q² + 2q + 40. Giá cả cân bằng trên thị trường:', options: ['18', '7,2', '16,4', 'Các câu trên đều sai'], answer: 0 },
+          { q: 'Khi giá bán nhỏ hơn chi phí trung bình, doanh nghiệp cạnh tranh hoàn toàn nên:', options: ['Sản xuất ở mức sản lượng tại đó: MR = MC', 'Sản xuất ở mức sản lượng tại đó: P = MC', 'Ngừng sản xuất', 'Các câu trên đều có thể xảy ra'], answer: 3 },
+          { q: 'Khi thu nhập của người tiêu thụ tăng lên, lượng cầu của sản phẩm Y giảm xuống, với các yếu tố khác không đổi, điều đó cho thấy sản phẩm Y là:', options: ['Hàng thông thường', 'Hàng xa xỉ', 'Hàng cấp thấp', 'Hàng thiết yếu'], answer: 2 },
+          { q: 'Độ co giãn cầu theo giá phụ thuộc vào các nhân tố:', options: ['Tính thay thế của sản phẩm', 'Sở thích thị hiếu của người tiêu dùng', 'Cả a và b đều sai', 'Cả a và b đều đúng'], answer: 3 },
+          { q: 'Khi thu nhập dân chúng tăng lên, các nhân tố khác không thay đổi. Giá cả & số lượng cân bằng mới của loại hàng hóa thứ cấp (hàng xấu) sẽ:', options: ['Giá cao hơn và số lượng nhỏ hơn', 'Giá thấp hơn và số lượng nhỏ hơn', 'Giá thấp hơn và số lượng lớn hơn', 'Giá cao hơn và số lượng không đổi'], answer: 1 },
+          { q: 'Khi giá của Y tăng làm cho lượng cầu của X giảm trong điều kiện các yếu tố khác không đổi. Vậy 2 sản phẩm X và Y có mối quan hệ:', options: ['Độc lập với nhau', 'Thay thế cho nhau', 'Bổ sung cho nhau', 'Các câu trên đều sai'], answer: 2 },
+          { q: 'Suy thoái kinh tế toàn cầu đã làm giảm mức cầu dầu mỏ nên giá dầu mỏ giảm mạnh. Có thể minh hoạ sự kiện này trên đồ thị (trục tung ghi giá, trục hoành ghi lượng cầu) bằng cách:', options: ['Vẽ đường cầu dịch chuyển sang trái', 'Vẽ một đường cầu có độ dốc âm', 'Vẽ đường cầu dịch chuyển sang phải', 'Vẽ một đường cầu thẳng đứng'], answer: 0 },
+          { q: 'Trường hợp nào sau đây làm cho đường cung xe gắn máy dịch chuyển sang trái:', options: ['Thu nhập của người tiêu dùng tăng', 'Giá xăng tăng', 'Giá xe gắn máy tăng', 'Không có câu nào đúng'], answer: 3 },
+          { q: 'Một sản phẩm có hàm số cầu thị trường và hàm số cung thị trường lần lượt là QD = -2P + 200 và QS = 2P - 40. Bạn dự báo giá của sản phẩm này trên thị trường là:', options: ['P = 100$', 'P = 80$', 'P = 40$', 'P = 60$'], answer: 3 },
+          { q: 'Một người tiêu thụ có thu nhập là 1000 đvt, lượng cầu sản phẩm X là 10 sp, khi thu nhập tăng lên là 1200 đvt, lượng cầu của sản phẩm X tăng lên là 13 sp, vậy sản phẩm X thuộc hàng:', options: ['Hàng thông thường', 'Hàng thiết yếu', 'Hàng cấp thấp', 'Hàng xa xỉ'], answer: 3 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG (STATE)
+    // =========================================================================
+    const state = {
+      selectedMode: 'practice', // 'practice' (Ôn thi) | 'exam' (Thi thật)
+      activeExam: null,
+      userAnswers: {},          // { questionIndex: optionIndex }
+      flaggedQuestions: new Set(),
+      displayMode: 'all',       // 'all' | 'single'
+      currentSingleIndex: 0,
+      timeRemaining: 3600,      // 60 phút = 3600 giây
+      timerInterval: null,
+      isSubmitted: false,
+      reviewFilter: 'all'       // 'all' | 'wrong' | 'correct'
+    };
+
+    const OPTION_LABELS = ['A', 'B', 'C', 'D'];
+
+    // =========================================================================
+    // 3. KHỞI TẠO & CHUYỂN ĐỔI SÁNG / TỐI (THEME)
+    // =========================================================================
+    function initTheme() {
+      const savedTheme = localStorage.getItem('ueh_exam_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('ueh_exam_theme', isDark ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // 4. RENDER MÀN HÌNH CHỌN ĐỀ & CHẾ ĐỘ (DASHBOARD)
+    // =========================================================================
+    function renderReferenceExams() {
+      const grid = document.getElementById('referenceExamsGrid');
+      const refExams = EXAM_DATA.filter(e => e.category === 'reference');
+
+      grid.innerHTML = refExams.map((exam, idx) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-ueh-teal/60 dark:hover:border-teal-600/60 transition-all flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-ueh-tealLight dark:bg-teal-950 text-ueh-teal dark:text-teal-300 text-xs font-bold">
+                Đề số 0${idx + 1}
+              </span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">50 câu • 60 phút</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              ${exam.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              ${exam.description}
+            </p>
+          </div>
+          <button onclick="startExam('${exam.id}')" class="w-full py-3 px-4 rounded-xl bg-ueh-teal hover:bg-ueh-tealDark text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+            <span>Bắt đầu làm bài</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function selectMode(mode) {
+      state.selectedMode = mode;
+      const practiceCard = document.getElementById('modeCardPractice');
+      const examCard = document.getElementById('modeCardExam');
+      const practiceCheck = document.getElementById('practiceCheck');
+      const examCheck = document.getElementById('examCheck');
+
+      if (mode === 'practice') {
+        practiceCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-ueh-teal bg-ueh-tealLight/50 dark:bg-ueh-teal/15 transition-all relative';
+        practiceCheck.className = 'w-6 h-6 rounded-full bg-ueh-teal text-white flex items-center justify-center text-xs font-bold';
+        
+        examCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 hover:border-ueh-orange/60 bg-white dark:bg-slate-900 transition-all relative';
+        examCheck.className = 'w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-transparent';
+      } else {
+        examCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-ueh-orange bg-ueh-orangeLight/60 dark:bg-ueh-orange/15 transition-all relative';
+        examCheck.className = 'w-6 h-6 rounded-full bg-ueh-orange text-white flex items-center justify-center text-xs font-bold';
+
+        practiceCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 hover:border-ueh-teal/60 bg-white dark:bg-slate-900 transition-all relative';
+        practiceCheck.className = 'w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-transparent';
+      }
+    }
+
+    // =========================================================================
+    // 5. BẮT ĐẦU LÀM BÀI & ĐỒNG HỒ ĐẾM NGƯỢC 60 PHÚT
+    // =========================================================================
+    function startExam(examId) {
+      const found = EXAM_DATA.find(e => e.id === examId);
+      if (!found) return;
+
+      state.activeExam = found;
+      state.userAnswers = {};
+      state.flaggedQuestions = new Set();
+      state.displayMode = 'all';
+      state.currentSingleIndex = 0;
+      state.timeRemaining = 3600; // 60 phút
+      state.isSubmitted = false;
+
+      // Cập nhật Header
+      document.getElementById('headerSubtitle').textContent = found.title;
+      const examControls = document.getElementById('examHeaderControls');
+      examControls.classList.remove('hidden');
+      examControls.classList.add('flex');
+
+      const modeBadge = document.getElementById('modeBadge');
+      if (state.selectedMode === 'practice') {
+        modeBadge.textContent = 'Chế độ: Ôn thi (Xem đáp án ngay)';
+        modeBadge.className = 'hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-ueh-tealLight text-ueh-teal dark:bg-teal-950 dark:text-teal-300 border border-ueh-teal/30';
+      } else {
+        modeBadge.textContent = 'Chế độ: Thi thật (50/50 câu)';
+        modeBadge.className = 'hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-ueh-orangeLight text-ueh-orange dark:bg-orange-950/60 dark:text-orange-300 border border-ueh-orange/30';
+      }
+
+      // Chuyển màn hình
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('examWorkspaceView').classList.remove('hidden');
+
+      setDisplayMode('all');
+      renderPalette();
+      updateProgressUI();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        if (state.isSubmitted) {
+          clearInterval(state.timerInterval);
+          return;
+        }
+        state.timeRemaining--;
+        updateTimerDisplay();
+
+        if (state.timeRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          submitExam(true); // Hết giờ tự động nộp bài
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, state.timeRemaining) / 60);
+      const secs = Math.max(0, state.timeRemaining) % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const displayEl = document.getElementById('timerDisplay');
+      const boxEl = document.getElementById('timerBox');
+
+      displayEl.textContent = formatted;
+
+      // Cảnh báo đỏ khi còn dưới 5 phút (300 giây)
+      if (state.timeRemaining <= 300) {
+        boxEl.className = 'timer-danger flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-bold text-sm sm:text-base border border-rose-300 dark:border-rose-800 transition-colors';
+      } else {
+        boxEl.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ueh-tealLight dark:bg-slate-800 text-ueh-teal dark:text-teal-300 font-bold text-sm sm:text-base border border-ueh-teal/20 dark:border-slate-700 transition-colors';
+      }
+    }
+
+    // =========================================================================
+    // 6. HIỂN THỊ CÂU HỎI & XỬ LÝ CHỌN ĐÁP ÁN
+    // =========================================================================
+    function setDisplayMode(mode) {
+      state.displayMode = mode;
+      const allBtn = document.getElementById('viewAllBtn');
+      const singleBtn = document.getElementById('viewSingleBtn');
+      const singleNav = document.getElementById('singleNavControls');
+
+      if (mode === 'all') {
+        allBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-ueh-teal text-white transition';
+        singleBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        singleNav.classList.add('hidden');
+        singleNav.classList.remove('flex');
+      } else {
+        singleBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-ueh-teal text-white transition';
+        allBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        singleNav.classList.remove('hidden');
+        singleNav.classList.add('flex');
+      }
+      renderQuestions();
+    }
+
+    function navigateSingle(step) {
+      const nextIdx = state.currentSingleIndex + step;
+      if (nextIdx >= 0 && nextIdx < state.activeExam.questions.length) {
+        state.currentSingleIndex = nextIdx;
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const questions = state.activeExam.questions;
+
+      if (state.displayMode === 'single') {
+        const idx = state.currentSingleIndex;
+        container.innerHTML = buildQuestionCardHTML(questions[idx], idx);
+        document.getElementById('singlePageIndicator').textContent = `Câu ${idx + 1} / ${questions.length}`;
+        document.getElementById('prevQuestionBtn').disabled = idx === 0;
+        document.getElementById('nextQuestionBtn').disabled = idx === questions.length - 1;
+      } else {
+        container.innerHTML = questions.map((item, idx) => buildQuestionCardHTML(item, idx)).join('');
+      }
+    }
+
+    function buildQuestionCardHTML(item, idx) {
+      const chosen = state.userAnswers[idx];
+      const hasAnswered = chosen !== undefined;
+      const isPractice = state.selectedMode === 'practice';
+      const isFlagged = state.flaggedQuestions.has(idx);
+
+      const optionsHTML = item.options.map((optText, optIdx) => {
+        let btnStyle = 'border-slate-200 dark:border-slate-800 hover:border-ueh-teal dark:hover:border-teal-500 bg-slate-50/50 dark:bg-slate-800/40 text-slate-700 dark:text-slate-200';
+        let circleStyle = 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700';
+        let statusTag = '';
+
+        if (isPractice && hasAnswered) {
+          // Chế độ Ôn thi: khóa câu đã chọn và hiện ngay màu xanh/đỏ
+          if (optIdx === item.answer) {
+            btnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-medium';
+            circleStyle = 'bg-emerald-500 text-white border-emerald-500';
+            statusTag = '<span class="ml-auto text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0">✓ Đáp án đúng</span>';
+          } else if (optIdx === chosen && chosen !== item.answer) {
+            btnStyle = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+            circleStyle = 'bg-rose-500 text-white border-rose-500';
+            statusTag = '<span class="ml-auto text-xs font-bold text-rose-600 dark:text-rose-400 shrink-0">✕ Bạn chọn</span>';
+          } else {
+            btnStyle = 'border-slate-200 dark:border-slate-800 opacity-60 text-slate-500 dark:text-slate-400';
+          }
+        } else if (!isPractice && chosen === optIdx) {
+          // Chế độ Thi thật: chỉ highlight phương án đang chọn
+          btnStyle = 'border-ueh-teal bg-ueh-tealLight/70 dark:bg-ueh-teal/25 text-ueh-teal dark:text-teal-200 font-semibold shadow-sm';
+          circleStyle = 'bg-ueh-teal text-white border-ueh-teal';
+        }
+
+        const disabledAttr = (isPractice && hasAnswered) ? 'disabled' : '';
+
+        return `
+          <button ${disabledAttr} onclick="selectOption(${idx}, ${optIdx})" class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-center gap-3 ${btnStyle} ${disabledAttr ? 'cursor-default' : 'cursor-pointer'}">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 transition-colors ${circleStyle}">
+              ${OPTION_LABELS[optIdx]}
+            </span>
+            <span class="text-sm sm:text-[15px] leading-relaxed">${optText}</span>
+            ${statusTag}
+          </button>
+        `;
+      }).join('');
+
+      // Khung giải thích ngay lập tức ở Chế độ Ôn thi
+      let explanationHTML = '';
+      if (isPractice && hasAnswered) {
+        const isCorrect = chosen === item.answer;
+        const defaultExp = `Đáp án chính xác là phương án ${OPTION_LABELS[item.answer]}.`;
+        explanationHTML = `
+          <div class="mt-4 p-4 rounded-xl border ${isCorrect ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60 text-rose-900 dark:text-rose-200'} text-xs sm:text-sm space-y-1">
+            <div class="font-bold flex items-center gap-1.5">
+              <span>${isCorrect ? '🎉 Chính xác!' : '⚠️ Chưa chính xác!'}</span>
+              <span>Đáp án đúng: ${OPTION_LABELS[item.answer]}</span>
+            </div>
+            <p class="leading-relaxed opacity-90">${item.explanation || defaultExp}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="question-card-${idx}" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border ${isFlagged ? 'border-ueh-orange shadow-md shadow-ueh-orange/10' : 'border-slate-200 dark:border-slate-800'} shadow-sm transition-all">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-ueh-teal text-white font-bold text-xs sm:text-sm">
+                Câu ${idx + 1}
+              </span>
+              ${isFlagged ? '<span class="px-2 py-0.5 rounded-md bg-ueh-orangeLight text-ueh-orange dark:bg-orange-950/60 text-[11px] font-bold">Đang gắn cờ</span>' : ''}
+            </div>
+            <button onclick="toggleFlag(${idx})" title="Đánh dấu xem lại câu này" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${isFlagged ? 'bg-ueh-orange text-white border-ueh-orange' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-ueh-orange'}">
+              <svg class="w-3.5 h-3.5" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+              </svg>
+              <span>${isFlagged ? 'Bỏ cờ' : 'Đánh dấu'}</span>
+            </button>
+          </div>
+
+          <h4 class="text-base sm:text-[17px] font-semibold text-slate-900 dark:text-white leading-relaxed mb-4">
+            ${item.q}
+          </h4>
+
+          <div class="space-y-2.5">
+            ${optionsHTML}
+          </div>
+
+          ${explanationHTML}
+        </article>
+      `;
+    }
+
+    function selectOption(qIdx, optIdx) {
+      if (state.isSubmitted) return;
+      // Ở chế độ Ôn thi, không cho đổi đáp án câu đã chọn
+      if (state.selectedMode === 'practice' && state.userAnswers[qIdx] !== undefined) {
+        return;
+      }
+
+      state.userAnswers[qIdx] = optIdx;
+      renderQuestions();
+      renderPalette();
+      updateProgressUI();
+    }
+
+    function toggleFlag(qIdx) {
+      if (state.flaggedQuestions.has(qIdx)) {
+        state.flaggedQuestions.delete(qIdx);
+      } else {
+        state.flaggedQuestions.add(qIdx);
+      }
+      renderQuestions();
+      renderPalette();
+    }
+
+    // =========================================================================
+    // 7. BẢNG THEO DÕI 50 CÂU HỎI (SIDEBAR PALETTE) & KIỂM TRA NỘP BÀI
+    // =========================================================================
+    function renderPalette() {
+      const grid = document.getElementById('questionPaletteGrid');
+      const questions = state.activeExam.questions;
+      const isPractice = state.selectedMode === 'practice';
+
+      grid.innerHTML = questions.map((item, idx) => {
+        const chosen = state.userAnswers[idx];
+        const hasAnswered = chosen !== undefined;
+        const isFlagged = state.flaggedQuestions.has(idx);
+
+        let cellClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-ueh-teal';
+
+        if (hasAnswered) {
+          if (isPractice) {
+            if (chosen === item.answer) {
+              cellClass = 'bg-emerald-500 text-white border-emerald-600 font-bold';
+            } else {
+              cellClass = 'bg-rose-500 text-white border-rose-600 font-bold';
+            }
+          } else {
+            cellClass = 'bg-ueh-teal text-white border-ueh-teal font-bold';
+          }
+        }
+
+        if (isFlagged) {
+          cellClass += ' ring-2 ring-ueh-orange ring-offset-1 dark:ring-offset-slate-900';
+        }
+
+        return `
+          <button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg border text-xs font-semibold transition flex items-center justify-center relative ${cellClass}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToQuestion(idx) {
+      if (state.displayMode === 'single') {
+        state.currentSingleIndex = idx;
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const card = document.getElementById(`question-card-${idx}`);
+        if (card) {
+          const yOffset = -84;
+          const y = card.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const total = state.activeExam.questions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const missingCount = total - answeredCount;
+
+      document.getElementById('topProgressText').textContent = `${answeredCount}/${total} câu`;
+      document.getElementById('sidebarProgressBadge').textContent = `${answeredCount}/${total} câu`;
+
+      const submitBtn = document.getElementById('submitExamBtn');
+      const submitLabel = document.getElementById('submitBtnLabel');
+      const warningBox = document.getElementById('examWarningBox');
+      const missingText = document.getElementById('missingCountText');
+
+      if (state.selectedMode === 'exam') {
+        if (missingCount > 0) {
+          warningBox.classList.remove('hidden');
+          missingText.textContent = missingCount;
+          submitBtn.className = 'w-full py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base text-slate-400 dark:text-slate-500 bg-slate-200 dark:bg-slate-800 cursor-not-allowed transition-all flex items-center justify-center gap-2';
+          submitLabel.textContent = `Còn thiếu ${missingCount} câu để nộp`;
+        } else {
+          warningBox.classList.add('hidden');
+          submitBtn.className = 'w-full py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-ueh-orange hover:bg-ueh-orangeDark shadow-md cursor-pointer transition-all flex items-center justify-center gap-2';
+          submitLabel.textContent = 'Nộp bài thi (50/50 câu)';
+        }
+      } else {
+        warningBox.classList.add('hidden');
+        submitBtn.className = 'w-full py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-ueh-orange hover:bg-ueh-orangeDark shadow-md cursor-pointer transition-all flex items-center justify-center gap-2';
+        submitLabel.textContent = 'Kết thúc & Tổng kết điểm';
+      }
+    }
+
+    function handleSubmitClick() {
+      const total = state.activeExam.questions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const missingCount = total - answeredCount;
+
+      // Ràng buộc Chế độ Thi thật: Bắt buộc đủ 50/50 câu mới cho nộp
+      if (state.selectedMode === 'exam' && missingCount > 0) {
+        const firstUnanswered = state.activeExam.questions.findIndex((_, i) => state.userAnswers[i] === undefined);
+        showModal({
+          title: 'Chưa thể nộp bài thi thật',
+          message: `Bạn mới hoàn thành ${answeredCount}/50 câu (còn thiếu ${missingCount} câu). Trong chế độ Thi thật, bạn phải chọn đủ 50/50 câu mới được phép nộp bài.`,
+          buttons: [
+            {
+              text: `Đi tới câu ${firstUnanswered + 1} chưa làm`,
+              primary: true,
+              onClick: () => {
+                closeModal();
+                jumpToQuestion(firstUnanswered);
+              }
+            },
+            {
+              text: 'Đóng',
+              primary: false,
+              onClick: closeModal
+            }
+          ]
+        });
+        return;
+      }
+
+      // Xác nhận nộp bài
+      showModal({
+        title: 'Xác nhận nộp bài',
+        message: `Bạn đã hoàn thành ${answeredCount}/${total} câu hỏi. Bạn có chắc chắn muốn nộp bài và xem kết quả chấm điểm thang 10 UEH không?`,
+        buttons: [
+          {
+            text: 'Nộp bài ngay',
+            primary: true,
+            onClick: () => {
+              closeModal();
+              submitExam(false);
+            }
+          },
+          {
+            text: 'Tiếp tục làm bài',
+            primary: false,
+            onClick: closeModal
+          }
+        ]
+      });
+    }
+
+    // =========================================================================
+    // 8. CHẤM ĐIỂM THANG 10 UEH & MÀN HÌNH KẾT QUẢ
+    // =========================================================================
+    function submitExam(isAutoTimeout) {
+      state.isSubmitted = true;
+      clearInterval(state.timerInterval);
+
+      const questions = state.activeExam.questions;
+      const total = questions.length;
+      let correctCount = 0;
+
+      questions.forEach((q, idx) => {
+        if (state.userAnswers[idx] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const wrongCount = total - correctCount;
+      const score10 = (correctCount * 0.2).toFixed(1);
+      const timeSpentSeconds = 3600 - Math.max(0, state.timeRemaining);
+      const spentMins = Math.floor(timeSpentSeconds / 60);
+      const spentSecs = timeSpentSeconds % 60;
+
+      // Ẩn phòng thi, hiện màn hình kết quả
+      document.getElementById('examWorkspaceView').classList.add('hidden');
+      document.getElementById('examHeaderControls').classList.add('hidden');
+      document.getElementById('examHeaderControls').classList.remove('flex');
+      document.getElementById('resultView').classList.remove('hidden');
+
+      document.getElementById('resultExamTitle').textContent = state.activeExam.title;
+      document.getElementById('resultModeTag').textContent = isAutoTimeout
+        ? '⏰ Hết giờ làm bài (Tự động nộp)'
+        : (state.selectedMode === 'exam' ? '🎓 Kết quả Thi thật KTHP' : '📘 Kết quả Chế độ Ôn thi');
+
+      document.getElementById('finalScore10').textContent = score10;
+      document.getElementById('finalCorrectCount').textContent = `${correctCount}/${total}`;
+      document.getElementById('finalWrongCount').textContent = `${wrongCount}/${total}`;
+      document.getElementById('finalTimeSpent').textContent = `${String(spentMins).padStart(2, '0')}:${String(spentSecs).padStart(2, '0')}`;
+
+      document.getElementById('filterWrongNum').textContent = wrongCount;
+      document.getElementById('filterCorrectNum').textContent = correctCount;
+
+      let evalMsg = '';
+      const numScore = parseFloat(score10);
+      if (numScore >= 8.5) evalMsg = 'Xuất sắc! Bạn đã nắm vững kiến thức và sẵn sàng chinh phục điểm A/A+ môn Kinh tế học tại UEH.';
+      else if (numScore >= 7.0) evalMsg = 'Khá tốt! Bạn đã nắm được phần lớn kiến thức trọng tâm, hãy xem lại các câu sai để tối ưu điểm số.';
+      else if (numScore >= 5.0) evalMsg = 'Đạt yêu cầu qua môn! Tuy nhiên bạn cần ôn tập kỹ hơn các phần lý thuyết và bài tập tính toán.';
+      else evalMsg = 'Chưa đạt điểm an toàn. Hãy rà soát lại toàn bộ đáp án bên dưới và luyện tập thêm nhé!';
+
+      document.getElementById('resultEvaluationText').textContent = evalMsg;
+
+      filterReview('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterReview(filterType) {
+      state.reviewFilter = filterType;
+      const btns = {
+        all: document.getElementById('filterAllBtn'),
+        wrong: document.getElementById('filterWrongBtn'),
+        correct: document.getElementById('filterCorrectBtn')
+      };
+
+      Object.keys(btns).forEach(key => {
+        if (key === filterType) {
+          btns[key].className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ueh-teal text-white transition';
+        } else {
+          btns[key].className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        }
+      });
+
+      const container = document.getElementById('reviewContainer');
+      const questions = state.activeExam.questions;
+
+      const filteredHTML = questions.map((item, idx) => {
+        const chosen = state.userAnswers[idx];
+        const isCorrect = chosen === item.answer;
+
+        if (filterType === 'wrong' && isCorrect) return '';
+        if (filterType === 'correct' && !isCorrect) return '';
+
+        const optionsHTML = item.options.map((optText, optIdx) => {
+          let style = 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400';
+          let badge = '';
+
+          if (optIdx === item.answer) {
+            style = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold';
+            badge = '<span class="ml-auto text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ Đáp án đúng</span>';
+          } else if (optIdx === chosen && !isCorrect) {
+            style = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+            badge = '<span class="ml-auto text-xs font-bold text-rose-600 dark:text-rose-400">✕ Lựa chọn của bạn</span>';
+          }
+
+          return `
+            <div class="p-3 rounded-xl border ${style} flex items-center gap-3 text-xs sm:text-sm">
+              <span class="w-7 h-7 rounded-lg bg-white/80 dark:bg-slate-800 flex items-center justify-center font-bold shrink-0 border border-slate-300 dark:border-slate-700">
+                ${OPTION_LABELS[optIdx]}
+              </span>
+              <span>${optText}</span>
+              ${badge}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border ${isCorrect ? 'border-emerald-200 dark:border-emerald-900/60' : 'border-rose-200 dark:border-rose-900/60'} shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-lg font-bold text-xs ${isCorrect ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}">
+                Câu ${idx + 1} • ${isCorrect ? 'Đúng (+0.2đ)' : (chosen === undefined ? 'Chưa trả lời (0đ)' : 'Sai (0đ)')}
+              </span>
+            </div>
+            <h4 class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base leading-relaxed">
+              ${item.q}
+            </h4>
+            <div class="space-y-2">
+              ${optionsHTML}
+            </div>
+            ${item.explanation ? `
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                <strong>Giải thích:</strong> ${item.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = filteredHTML || `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+          Không có câu hỏi nào trong mục lọc này.
+        </div>
+      `;
+    }
+
+    function retryCurrentExam() {
+      if (state.activeExam) {
+        startExam(state.activeExam.id);
+      }
+    }
+
+    function returnToDashboard() {
+      clearInterval(state.timerInterval);
+      state.activeExam = null;
+      state.isSubmitted = false;
+
+      document.getElementById('headerSubtitle').textContent = 'Hệ thống Ôn thi Kết thúc học phần Kinh tế học';
+      document.getElementById('examHeaderControls').classList.add('hidden');
+      document.getElementById('examHeaderControls').classList.remove('flex');
+      document.getElementById('examWorkspaceView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmExitExam() {
+      showModal({
+        title: 'Thoát khỏi phòng thi?',
+        message: 'Tiến trình làm bài hiện tại của bạn sẽ không được lưu lại. Bạn có chắc chắn muốn quay về trang chủ không?',
+        buttons: [
+          {
+            text: 'Thoát về trang chủ',
+            primary: true,
+            onClick: () => {
+              closeModal();
+              returnToDashboard();
+            }
+          },
+          {
+            text: 'Ở lại làm bài',
+            primary: false,
+            onClick: closeModal
+          }
+        ]
+      });
+    }
+
+    function handleLogoClick() {
+      if (state.activeExam && !state.isSubmitted) {
+        confirmExitExam();
+      } else {
+        returnToDashboard();
+      }
+    }
+
+    // =========================================================================
+    // 9. HỘP THOẠI MODAL TÙY CHỈNH
+    // =========================================================================
+    function showModal({ title, message, buttons }) {
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+
+      const actionsEl = document.getElementById('modalActions');
+      actionsEl.innerHTML = '';
+
+      buttons.forEach(btn => {
+        const buttonEl = document.createElement('button');
+        buttonEl.textContent = btn.text;
+        buttonEl.className = btn.primary
+          ? 'px-4 py-2.5 rounded-xl bg-ueh-orange hover:bg-ueh-orangeDark text-white font-bold text-xs sm:text-sm transition'
+          : 'px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs sm:text-sm transition';
+        buttonEl.onclick = btn.onClick;
+        actionsEl.appendChild(buttonEl);
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Khởi chạy ứng dụng khi tải trang
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderReferenceExams();
+      selectMode('practice');
+    });
+  </script>
+</body>
+</html>
