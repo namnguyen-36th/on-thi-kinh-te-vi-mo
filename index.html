@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi" class="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,41 +37,60 @@
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: transparent;
     }
+
     ::-webkit-scrollbar-thumb {
       background: rgba(0, 95, 105, 0.35);
       border-radius: 9999px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(0, 95, 105, 0.6);
     }
+
     @keyframes pulseWarning {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.04);
+      }
     }
+
     .timer-danger {
       animation: pulseWarning 1s infinite;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+<body
+  class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
 
   <!-- HEADER CỐ ĐỊNH -->
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-300">
+  <header
+    class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Logo & Tên hệ thống -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="handleLogoClick()">
-        <div class="w-10 h-10 rounded-xl bg-ueh-teal flex items-center justify-center text-white font-extrabold text-base shadow-md shadow-ueh-teal/20 shrink-0">
+        <div
+          class="w-10 h-10 rounded-xl bg-ueh-teal flex items-center justify-center text-white font-extrabold text-base shadow-md shadow-ueh-teal/20 shrink-0">
           UEH
         </div>
         <div class="leading-tight">
-          <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight flex items-center gap-1.5">
+          <div
+            class="font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight flex items-center gap-1.5">
             <span>UEH Exam Hub</span>
-            <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-ueh-orangeLight text-ueh-orange dark:bg-ueh-orange/20">KTHP</span>
+            <span
+              class="hidden md:inline-block px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-ueh-orangeLight text-ueh-orange dark:bg-ueh-orange/20">KTHP</span>
           </div>
-          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate max-w-[180px] sm:max-w-xs" id="headerSubtitle">
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate max-w-[180px] sm:max-w-xs"
+            id="headerSubtitle">
             Hệ thống Ôn thi Kết thúc học phần Kinh tế học
           </p>
         </div>
@@ -78,31 +98,38 @@
 
       <!-- Khu vực thông tin phòng thi (hiển thị khi đang thi) -->
       <div id="examHeaderControls" class="hidden items-center gap-2 sm:gap-4">
-        <span id="modeBadge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold"></span>
-        
+        <span id="modeBadge"
+          class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold"></span>
+
         <!-- Đồng hồ đếm ngược 60:00 -->
-        <div id="timerBox" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ueh-tealLight dark:bg-slate-800 text-ueh-teal dark:text-teal-300 font-bold text-sm sm:text-base border border-ueh-teal/20 dark:border-slate-700 transition-colors">
+        <div id="timerBox"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ueh-tealLight dark:bg-slate-800 text-ueh-teal dark:text-teal-300 font-bold text-sm sm:text-base border border-ueh-teal/20 dark:border-slate-700 transition-colors">
           <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span id="timerDisplay" class="tabular-nums tracking-wider">60:00</span>
         </div>
 
-        <button onclick="confirmExitExam()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">
+        <button onclick="confirmExitExam()"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">
           Thoát
         </button>
       </div>
 
       <!-- Nút chuyển chế độ Sáng / Tối -->
       <div class="flex items-center gap-2">
-        <button id="themeToggleBtn" onclick="toggleTheme()" title="Chuyển đổi giao diện Sáng / Tối" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
+        <button id="themeToggleBtn" onclick="toggleTheme()" title="Chuyển đổi giao diện Sáng / Tối"
+          class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
           <!-- Icon Mặt trời (hiện ở Dark mode) -->
           <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
           <!-- Icon Mặt trăng (hiện ở Light mode) -->
           <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
       </div>
@@ -115,28 +142,35 @@
     <!-- 1. MÀN HÌNH CHỌN ĐỀ & CHẾ ĐỘ (DASHBOARD) -->
     <section id="dashboardView" class="space-y-8">
       <!-- Banner Chào mừng UEH -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ueh-teal via-[#004c54] to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+      <div
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ueh-teal via-[#004c54] to-slate-900 text-white p-6 sm:p-10 shadow-xl">
         <div class="relative z-10 max-w-3xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold text-amber-200 border border-white/20">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold text-amber-200 border border-white/20">
             <span>🎓 Đại học Kinh tế TP. Hồ Chí Minh (UEH)</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
             Cổng Luyện Thi Kết Thúc Học Phần <span class="text-ueh-orange">Kinh Tế Học</span>
           </h1>
           <p class="text-sm sm:text-base text-teal-100 leading-relaxed">
-            Hệ thống ngân hàng <strong>300 câu hỏi trắc nghiệm chuẩn UEH</strong> bao gồm Đề thi KTHP chính thức năm 2024 (giữ nguyên cấu trúc 50 câu) và 05 Bộ đề tham khảo ôn luyện chuyên sâu. Hỗ trợ chế độ xem đáp án tức thì hoặc thi thử tính điểm thang 10.
+            Hệ thống ngân hàng <strong>300 câu hỏi trắc nghiệm chuẩn UEH</strong> bao gồm Đề thi KTHP chính thức năm
+            2024 (giữ nguyên cấu trúc 50 câu) và 05 Bộ đề tham khảo ôn luyện chuyên sâu. Hỗ trợ chế độ xem đáp án tức
+            thì hoặc thi thử tính điểm thang 10.
           </p>
         </div>
         <!-- Họa tiết trang trí -->
-        <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-ueh-orange/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-ueh-orange/20 blur-2xl pointer-events-none">
+        </div>
         <div class="absolute right-10 top-6 w-32 h-32 rounded-full bg-teal-400/10 blur-xl pointer-events-none"></div>
       </div>
 
       <!-- Bước 1: Chọn Chế Độ Làm Bài -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div
+        class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-ueh-teal text-white text-xs font-bold flex items-center justify-center">1</span>
+            <span
+              class="w-7 h-7 rounded-lg bg-ueh-teal text-white text-xs font-bold flex items-center justify-center">1</span>
             <span>Chọn chế độ làm bài (Mặc định đếm ngược 60 phút)</span>
           </h2>
           <span class="text-xs text-slate-500 dark:text-slate-400">Áp dụng cho tất cả các đề thi bên dưới</span>
@@ -144,33 +178,40 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Thẻ Chế độ Ôn thi -->
-          <div id="modeCardPractice" onclick="selectMode('practice')" class="cursor-pointer rounded-2xl p-5 border-2 border-ueh-teal bg-ueh-tealLight/50 dark:bg-ueh-teal/15 transition-all relative">
+          <div id="modeCardPractice" onclick="selectMode('practice')"
+            class="cursor-pointer rounded-2xl p-5 border-2 border-ueh-teal bg-ueh-tealLight/50 dark:bg-ueh-teal/15 transition-all relative">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-ueh-teal text-white flex items-center justify-center shrink-0">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                   </svg>
                 </div>
                 <div>
                   <h3 class="font-bold text-slate-900 dark:text-white text-base">Chế độ Ôn thi (Luyện tập)</h3>
-                  <p class="text-xs font-medium text-ueh-teal dark:text-teal-300 mt-0.5">Xem đáp án ngay lập tức sau khi chọn</p>
+                  <p class="text-xs font-medium text-ueh-teal dark:text-teal-300 mt-0.5">Xem đáp án ngay lập tức sau khi
+                    chọn</p>
                 </div>
               </div>
-              <span id="practiceCheck" class="w-6 h-6 rounded-full bg-ueh-teal text-white flex items-center justify-center text-xs font-bold">✓</span>
+              <span id="practiceCheck"
+                class="w-6 h-6 rounded-full bg-ueh-teal text-white flex items-center justify-center text-xs font-bold">✓</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-              Vừa làm vừa học: Hệ thống hiển thị ngay màu xanh (đúng) hoặc đỏ (sai) kèm lời giải thích chi tiết ngay khi bạn chọn phương án. Đồng hồ đếm ngược 60 phút.
+              Vừa làm vừa học: Hệ thống hiển thị ngay màu xanh (đúng) hoặc đỏ (sai) kèm lời giải thích chi tiết ngay khi
+              bạn chọn phương án. Đồng hồ đếm ngược 60 phút.
             </p>
           </div>
 
           <!-- Thẻ Chế độ Thi thật -->
-          <div id="modeCardExam" onclick="selectMode('exam')" class="cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 hover:border-ueh-orange/60 bg-white dark:bg-slate-900 transition-all relative">
+          <div id="modeCardExam" onclick="selectMode('exam')"
+            class="cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 hover:border-ueh-orange/60 bg-white dark:bg-slate-900 transition-all relative">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-ueh-orange text-white flex items-center justify-center shrink-0">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
                 <div>
@@ -178,10 +219,12 @@
                   <p class="text-xs font-medium text-ueh-orange mt-0.5">Hoàn thành 50/50 câu mới được nộp bài</p>
                 </div>
               </div>
-              <span id="examCheck" class="w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-transparent">✓</span>
+              <span id="examCheck"
+                class="w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-transparent">✓</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-              Áp lực phòng thi thực tế: Ẩn toàn bộ đáp án trong lúc làm bài. Bắt buộc hoàn thành đủ <strong>50/50 câu</strong> mới mở khóa nút Nộp bài để chấm điểm thang 10 UEH.
+              Áp lực phòng thi thực tế: Ẩn toàn bộ đáp án trong lúc làm bài. Bắt buộc hoàn thành đủ <strong>50/50
+                câu</strong> mới mở khóa nút Nộp bài để chấm điểm thang 10 UEH.
             </p>
           </div>
         </div>
@@ -191,22 +234,27 @@
       <div class="space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-ueh-orange text-white text-xs font-bold flex items-center justify-center">2</span>
+            <span
+              class="w-7 h-7 rounded-lg bg-ueh-orange text-white text-xs font-bold flex items-center justify-center">2</span>
             <span>ĐỀ THI KTHP NĂM 2024 (ĐỀ CHÍNH THỨC - GIỮ NGUYÊN CẤU TRÚC)</span>
           </h2>
         </div>
 
-        <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-r from-ueh-orangeLight via-white to-ueh-tealLight/60 dark:from-slate-900 dark:via-slate-900 dark:to-ueh-teal/20 border-2 border-ueh-orange shadow-md hover:shadow-lg transition-all">
+        <div
+          class="rounded-3xl p-6 sm:p-7 bg-gradient-to-r from-ueh-orangeLight via-white to-ueh-tealLight/60 dark:from-slate-900 dark:via-slate-900 dark:to-ueh-teal/20 border-2 border-ueh-orange shadow-md hover:shadow-lg transition-all">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="space-y-2.5 max-w-3xl">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1 rounded-full bg-ueh-orange text-white text-xs font-bold uppercase tracking-wide shadow-sm">
+                <span
+                  class="px-3 py-1 rounded-full bg-ueh-orange text-white text-xs font-bold uppercase tracking-wide shadow-sm">
                   ★ Đề Thi KTHP Năm 2024
                 </span>
-                <span class="px-3 py-1 rounded-full bg-ueh-teal/15 text-ueh-teal dark:bg-teal-900/50 dark:text-teal-300 text-xs font-semibold">
+                <span
+                  class="px-3 py-1 rounded-full bg-ueh-teal/15 text-ueh-teal dark:bg-teal-900/50 dark:text-teal-300 text-xs font-semibold">
                   Kinh Tế Vĩ Mô UEH
                 </span>
-                <span class="px-3 py-1 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">
+                <span
+                  class="px-3 py-1 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">
                   50 câu • 60 phút
                 </span>
               </div>
@@ -214,12 +262,14 @@
                 Đề thi KTHP Kinh tế Vĩ mô UEH - Năm 2024
               </h3>
               <p class="text-sm text-slate-600 dark:text-slate-300">
-                Giữ nguyên 100% nội dung, cấu trúc và thứ tự 50 câu hỏi từ đề thi Kết thúc học phần năm 2024 (Tỷ giá hối đoái, Chính sách thương mại, GDP, Lạm phát, Tiết kiệm & Đầu tư, Tổng cung - Tổng cầu).
+                Giữ nguyên 100% nội dung, cấu trúc và thứ tự 50 câu hỏi từ đề thi Kết thúc học phần năm 2024 (Tỷ giá hối
+                đoái, Chính sách thương mại, GDP, Lạm phát, Tiết kiệm & Đầu tư, Tổng cung - Tổng cầu).
               </p>
             </div>
 
             <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
-              <button onclick="startExam('exam_2024')" class="px-7 py-4 rounded-2xl bg-ueh-orange hover:bg-ueh-orangeDark text-white font-bold text-sm sm:text-base shadow-lg shadow-ueh-orange/30 transition-all flex items-center justify-center gap-2">
+              <button onclick="startExam('exam_2024')"
+                class="px-7 py-4 rounded-2xl bg-ueh-orange hover:bg-ueh-orangeDark text-white font-bold text-sm sm:text-base shadow-lg shadow-ueh-orange/30 transition-all flex items-center justify-center gap-2">
                 <span>Bắt đầu làm Đề 2024</span>
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -234,10 +284,12 @@
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-ueh-teal text-white text-xs font-bold flex items-center justify-center">3</span>
+            <span
+              class="w-7 h-7 rounded-lg bg-ueh-teal text-white text-xs font-bold flex items-center justify-center">3</span>
             <span>BỘ ĐỀ THAM KHẢO ÔN THI UEH (KINH TẾ VI MÔ - 5 ĐỀ CHUẨN)</span>
           </h2>
-          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Mỗi đề gồm 50 câu trắc nghiệm có đáp án chuẩn</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Mỗi đề gồm 50 câu trắc nghiệm có đáp án
+            chuẩn</span>
         </div>
 
         <div id="referenceExamsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -249,16 +301,19 @@
     <!-- 2. GIAO DIỆN PHÒNG THI (EXAM WORKSPACE) -->
     <section id="examWorkspaceView" class="hidden">
       <div class="flex flex-col lg:flex-row gap-6 items-start">
-        
+
         <!-- CỘT TRÁI (70%): DANH SÁCH CÂU HỎI -->
         <div class="w-full lg:w-[70%] space-y-5">
           <!-- Thanh công cụ lọc & chế độ hiển thị câu hỏi -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div
+            class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <button id="viewAllBtn" onclick="setDisplayMode('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-ueh-teal text-white transition">
+              <button id="viewAllBtn" onclick="setDisplayMode('all')"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-ueh-teal text-white transition">
                 Hiển thị tất cả (50 câu)
               </button>
-              <button id="viewSingleBtn" onclick="setDisplayMode('single')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              <button id="viewSingleBtn" onclick="setDisplayMode('single')"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
                 Xem từng câu
               </button>
             </div>
@@ -275,25 +330,35 @@
           </div>
 
           <!-- Điều hướng chuyển câu khi ở chế độ "Xem từng câu" -->
-          <div id="singleNavControls" class="hidden items-center justify-between bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <button id="prevQuestionBtn" onclick="navigateSingle(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <div id="singleNavControls"
+            class="hidden items-center justify-between bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <button id="prevQuestionBtn" onclick="navigateSingle(-1)"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
               <span>Câu trước</span>
             </button>
-            <span id="singlePageIndicator" class="text-sm font-bold text-slate-700 dark:text-slate-200">Câu 1 / 50</span>
-            <button id="nextQuestionBtn" onclick="navigateSingle(1)" class="px-4 py-2.5 rounded-xl bg-ueh-teal hover:bg-ueh-tealDark text-white font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40">
+            <span id="singlePageIndicator" class="text-sm font-bold text-slate-700 dark:text-slate-200">Câu 1 /
+              50</span>
+            <button id="nextQuestionBtn" onclick="navigateSingle(1)"
+              class="px-4 py-2.5 rounded-xl bg-ueh-teal hover:bg-ueh-tealDark text-white font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40">
               <span>Câu tiếp theo</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
             </button>
           </div>
         </div>
 
         <!-- CỘT PHẢI (30% - STICKY SIDEBAR): BẢNG THEO DÕI 50 CÂU HỎI -->
         <aside class="w-full lg:w-[30%] lg:sticky lg:top-20 space-y-4">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div
+            class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Danh sách câu hỏi</h3>
-              <span id="sidebarProgressBadge" class="px-2.5 py-1 rounded-lg bg-ueh-tealLight dark:bg-teal-950 text-ueh-teal dark:text-teal-300 font-bold text-xs">
+              <span id="sidebarProgressBadge"
+                class="px-2.5 py-1 rounded-lg bg-ueh-tealLight dark:bg-teal-950 text-ueh-teal dark:text-teal-300 font-bold text-xs">
                 0/50 câu
               </span>
             </div>
@@ -301,7 +366,8 @@
             <!-- Chú thích màu sắc -->
             <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400">
               <div class="flex items-center gap-1.5">
-                <span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 inline-block"></span>
+                <span
+                  class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 inline-block"></span>
                 <span>Chưa làm</span>
               </div>
               <div class="flex items-center gap-1.5">
@@ -323,19 +389,24 @@
             </div>
 
             <!-- Lưới 50 ô câu hỏi -->
-            <div id="questionPaletteGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1">
+            <div id="questionPaletteGrid"
+              class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1">
               <!-- Render bằng JavaScript -->
             </div>
 
             <!-- Cảnh báo số câu còn thiếu ở chế độ Thi thật -->
-            <div id="examWarningBox" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
-              Bạn còn thiếu <strong id="missingCountText">50</strong> câu chưa chọn. Vui lòng hoàn thành đủ <strong>50/50 câu</strong> để mở khóa nút Nộp bài.
+            <div id="examWarningBox"
+              class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+              Bạn còn thiếu <strong id="missingCountText">50</strong> câu chưa chọn. Vui lòng hoàn thành đủ
+              <strong>50/50 câu</strong> để mở khóa nút Nộp bài.
             </div>
 
             <!-- Nút Nộp bài -->
-            <button id="submitExamBtn" onclick="handleSubmitClick()" class="w-full py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-ueh-orange hover:bg-ueh-orangeDark shadow-md transition-all flex items-center justify-center gap-2">
+            <button id="submitExamBtn" onclick="handleSubmitClick()"
+              class="w-full py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-ueh-orange hover:bg-ueh-orangeDark shadow-md transition-all flex items-center justify-center gap-2">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span id="submitBtnLabel">Nộp bài & Xem kết quả</span>
             </button>
@@ -348,10 +419,12 @@
     <!-- 3. MÀN HÌNH KẾT QUẢ & XEM LẠI BÀI THI -->
     <section id="resultView" class="hidden space-y-6">
       <!-- Bảng điểm tổng hợp thang 10 UEH -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md">
+      <div
+        class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-md">
         <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
           <div class="space-y-2 text-center lg:text-left">
-            <span id="resultModeTag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ueh-tealLight text-ueh-teal dark:bg-teal-900/50 dark:text-teal-300">
+            <span id="resultModeTag"
+              class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ueh-tealLight text-ueh-teal dark:bg-teal-900/50 dark:text-teal-300">
               Kết quả bài thi
             </span>
             <h2 id="resultExamTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -363,9 +436,11 @@
           </div>
 
           <!-- Khối Điểm Hệ 10 -->
-          <div class="flex items-center gap-6 bg-slate-50 dark:bg-slate-800/80 px-6 py-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <div
+            class="flex items-center gap-6 bg-slate-50 dark:bg-slate-800/80 px-6 py-5 rounded-2xl border border-slate-200 dark:border-slate-700">
             <div class="text-center">
-              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Điểm hệ 10 UEH</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Điểm hệ 10
+                UEH</div>
               <div id="finalScore10" class="text-4xl sm:text-5xl font-black text-ueh-orange mt-1">8.4</div>
             </div>
             <div class="h-12 w-px bg-slate-200 dark:bg-slate-700"></div>
@@ -387,24 +462,30 @@
         </div>
 
         <!-- Thanh lọc xem lại & Hành động -->
-        <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+        <div
+          class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="filterReview('all')" id="filterAllBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ueh-teal text-white transition">
+            <button onclick="filterReview('all')" id="filterAllBtn"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ueh-teal text-white transition">
               Tất cả (50)
             </button>
-            <button onclick="filterReview('wrong')" id="filterWrongBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition">
+            <button onclick="filterReview('wrong')" id="filterWrongBtn"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition">
               Câu sai (<span id="filterWrongNum">0</span>)
             </button>
-            <button onclick="filterReview('correct')" id="filterCorrectBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition">
+            <button onclick="filterReview('correct')" id="filterCorrectBtn"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition">
               Câu đúng (<span id="filterCorrectNum">0</span>)
             </button>
           </div>
 
           <div class="flex items-center gap-3">
-            <button onclick="retryCurrentExam()" class="px-5 py-2.5 rounded-xl bg-ueh-orange hover:bg-ueh-orangeDark text-white font-bold text-xs sm:text-sm shadow transition">
+            <button onclick="retryCurrentExam()"
+              class="px-5 py-2.5 rounded-xl bg-ueh-orange hover:bg-ueh-orangeDark text-white font-bold text-xs sm:text-sm shadow transition">
               ↻ Làm lại đề này
             </button>
-            <button onclick="returnToDashboard()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm transition">
+            <button onclick="returnToDashboard()"
+              class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm transition">
               Về trang chủ
             </button>
           </div>
@@ -421,21 +502,27 @@
 
   <!-- FOOTER -->
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
       <div>
-        <strong class="text-ueh-teal dark:text-teal-400">UEH Exam Hub</strong> — Cổng ôn thi Kết thúc học phần Kinh tế học dành cho sinh viên UEH.
+        <strong class="text-ueh-teal dark:text-teal-400">UEH Exam Hub</strong> — Cổng ôn thi Kết thúc học phần Kinh tế
+        học dành cho sinh viên UEH.
       </div>
       <div>Dữ liệu chuẩn hóa 300 câu hỏi (Đề KTHP 2024 & 05 Bộ đề tham khảo).</div>
     </div>
   </footer>
 
   <!-- HỘP THOẠI THÔNG BÁO / XÁC NHẬN TÙY CHỈNH (KHÔNG DÙNG ALERT/CONFIRM) -->
-  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 transform transition-all">
+  <div id="customModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div
+      class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 transform transition-all">
       <div class="flex items-center gap-3">
-        <div id="modalIconBox" class="w-10 h-10 rounded-xl bg-ueh-orangeLight text-ueh-orange flex items-center justify-center shrink-0">
+        <div id="modalIconBox"
+          class="w-10 h-10 rounded-xl bg-ueh-orangeLight text-ueh-orange flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
         </div>
         <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Thông báo</h3>
@@ -1261,7 +1348,7 @@
         subject: 'Kinh tế Vi mô',
         description: 'Bộ đề ôn thi Kinh tế Vi mô UEH - Đề số 05 (Đầy đủ 50 câu trắc nghiệm kèm đáp án chuẩn).',
         questions: [
-          { q: 'Cách thức chi tiêu của người tiêu thụ để tối đa thỏa mãn. Vấn đề này thuộc về:', options: ['Kinh tế vĩ mô, chuẩn tắc', 'Kinh tế vi mô, thực chứng', 'Kinh tế vĩ mô, thực chứng', 'Kinh tế vi mô, chuẩn tắc'], answer: 1 },
+          { q: 'Cách thức chi tiêu của người tiêu thụ để tối đa thỏa mãn. Vấn đề này thuộc về:', options: ['Kinh tế vĩ mô, chuẩn tắc', 'Kinh tế vi mô, thực chứng', 'Kinh tế vĩ mô, thực chứng', 'Kinh tế vi mô, chuẩn tắc'], answer: 3 },
           { q: 'Điểm khác biệt căn bản giữa mô hình kinh tế hỗn hợp và mô hình kinh tế thị trường là:', options: ['Nhà nước quản lí ngân sách', 'Nhà nước tham gia quản lí kinh tế', 'Nhà nước quản lí các quỹ phúc lợi', 'Các câu trên đều sai'], answer: 1 },
           { q: 'Khái niệm nào sau đây không thể lí giải bằng đường giới hạn khả năng sản xuất (PPF):', options: ['Quy luật chi phí cơ hội tăng dần', 'Sự khan hiếm', 'Chi phí cơ hội', 'Cung cầu'], answer: 3 },
           { q: 'Phát biểu nào sau đây không đúng:', options: ['Sự can thiệp của chính phủ vào nền kinh tế như thế nào thuộc về kinh tế học chuẩn tắc', 'Trên thị trường, giá cả của hàng hóa là do người bán quyết định', 'Vấn đề lạm phát của nền kinh tế thuộc về kinh tế vĩ mô', 'Hiệu quả trong việc sử dụng tài nguyên là phải sản xuất ra những sản phẩm sao cho thỏa mãn nhu cầu của xã hội và nằm trên đường giới hạn khả năng sản xuất'], answer: 1 },
@@ -1311,6 +1398,3027 @@
           { q: 'Trường hợp nào sau đây làm cho đường cung xe gắn máy dịch chuyển sang trái:', options: ['Thu nhập của người tiêu dùng tăng', 'Giá xăng tăng', 'Giá xe gắn máy tăng', 'Không có câu nào đúng'], answer: 3 },
           { q: 'Một sản phẩm có hàm số cầu thị trường và hàm số cung thị trường lần lượt là QD = -2P + 200 và QS = 2P - 40. Bạn dự báo giá của sản phẩm này trên thị trường là:', options: ['P = 100$', 'P = 80$', 'P = 40$', 'P = 60$'], answer: 3 },
           { q: 'Một người tiêu thụ có thu nhập là 1000 đvt, lượng cầu sản phẩm X là 10 sp, khi thu nhập tăng lên là 1200 đvt, lượng cầu của sản phẩm X tăng lên là 13 sp, vậy sản phẩm X thuộc hàng:', options: ['Hàng thông thường', 'Hàng thiết yếu', 'Hàng cấp thấp', 'Hàng xa xỉ'], answer: 3 }
+        ]
+      }
+      ,
+      {
+        "id": "de_ynhi",
+        "title": "Đề Ynhi",
+        "shortTitle": "Đề Ynhi",
+        "category": "reference",
+        "subject": "Kinh tế Vi mô",
+        "description": "Bộ đề gồm 50 câu trắc nghiệm được chuyển từ file PDF YNhi.",
+        "questions": [
+          {
+            "q": "Một vấn đề quản lý doanh nghiệp độc quyền trên cơ sở chi phí là",
+            "options": [
+              "không cung cấp động cơ khuyến khích cho doanh nghiệp độc quyền giảm chi phí.",
+              "chi phí của doanh nghiệp độc quyền, theo định nghĩa, cao hơn chi phí của doanh nghiệp cạnh tranh hoàn hảo.",
+              "doanh nghiệp độc quyền vẫn có thể có lợi nhuận kinh tế vượt trội.",
+              "nhà quản lý không thể kiểm soát hiệu quả giá và/hoặc sản lượng."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Trong bất kỳ thị trường, tổng doanh thu bằng giá",
+            "options": [
+              "nhân sản lượng trừ chi phí sản xuất.",
+              "nhân sản lượng.",
+              "cộng sản lượng.",
+              "chia cho hệ số co giãn của cầu theo giá."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Đối với doanh nghiệp độc quyền nhóm không có cấu kết với đối thủ cạnh tranh, có 2 yếu tố ảnh hưởng quyết định tăng sản xuất. Các yếu tố này là",
+            "options": [
+              "hiệu ứng sản lượng và hiệu ứng chi phí.",
+              "hiệu ứng sản xuất và hiệu ứng sản lượng.",
+              "hiệu ứng chi phí và hiệu ứng giá.",
+              "hiệu ứng sản lượng và hiệu ứng giá."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Do bản chất của luật bản quyền về dược phẩm, thị trường thuốc",
+            "options": [
+              "chuyển từ cạnh tranh sang độc quyền khi bằng sáng chế hết hạn.",
+              "vẫn luôn luôn là thị trường cạnh tranh.",
+              "chuyển từ độc quyền sang cạnh tranh khi bằng sáng chế hết hạn.",
+              "vẫn luôn luôn là thị trường độc quyền."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Chi phí biên bằng tổng chi phí trung bình khi",
+            "options": [
+              "chi phí cố định trung bình tăng.",
+              "chi phí biến đổi trung bình giảm.",
+              "chi phí biên ở điểm cực tiểu.",
+              "tổng chi phí trung bình ở điểm cực tiểu."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Sự không hiệu quả kinh tế của doanh nghiệp độc quyền có thể đo bằng",
+            "options": [
+              "tổn thất vô ích.",
+              "số người tiêu dùng không thể mua hàng hoá vì giá cao.",
+              "chất lượng dịch vụ được cung cấp bởi doanh nghiệp độc quyền kém.",
+              "lợi nhuận tăng thêm được tạo ra bởi doanh nghiệp độc quyền."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Đường cung là đường thẳng có",
+            "options": [
+              "cả độ dốc và hệ số co giãn của cung đều thay đổi.",
+              "cả độ dốc và hệ số co giãn của cung đều không đổi.",
+              "độ dốc không đổi và hệ số co giãn của cung thay đổi.",
+              "độ dốc thay đổi và hệ số co giãn của cung không đổi."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Khi tăng thêm một đơn vị lao động sẽ làm tăng sản lượng ít hơn phần tăng sản lượng của đơn vị lao động tăng thêm trước đó, chúng ta có đặc điểm của",
+            "options": [
+              "sản lượng biên âm.",
+              "lao động giảm dần.",
+              "sản lượng giảm dần.",
+              "sản lượng biên giảm dần."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Trong thị trường nhị quyền, logic quan tâm đến lợi ích bản thân dẫn đến kết quả tổng sản lượng",
+            "options": [
+              "thấp hơn sản lượng độc quyền cartel.",
+              "lớn hơn mức sản lượng độc quyền, nhưng thấp hơn sản lượng cạnh tranh.",
+              "bằng mức sản lượng đạt được trong thị trường độc quyền.",
+              "bằng mức sản lượng đạt được trong thị trường cạnh tranh."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Công ty dược phẩm được phép độc quyền thuốc mà họ phát minh để",
+            "options": [
+              "tất cả đều đúng.",
+              "khuyến khích nghiên cứu.",
+              "cho phép công ty thuốc bán giá bằng chi phí biên của họ.",
+              "không khuyến khích doanh nghiệp mới gia nhập thị trường."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Tăng giá hàng hoá sẽ",
+            "options": [
+              "tăng lượng hàng người tiêu dùng mua.",
+              "giảm cung.",
+              "tăng cung.",
+              "cho người sản xuất cơ hội sản xuất nhiều hơn."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Khi co giãn của cầu theo giá là hoàn toàn không co giãn, hệ số co giãn",
+            "options": [
+              "bằng không và đường cầu nằm ngang.",
+              "bằng không và đường cầu thẳng đứng.",
+              "tiến đến vô cực và đường cầu thẳng đứng.",
+              "tiến đến vô cực và đường cầu nằm ngang."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Mối quan hệ đồng biến xảy ra giữa",
+            "options": [
+              "chi tiêu chính phủ và mức thuế suất của một nước.",
+              "giá của hàng hoá và dịch vụ và xuất khẩu của một nước.",
+              "tổng dân số và thu nhập bình quân đầu người của một nước.",
+              "năng suất và mức sống của một nước."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Cầu thị trường là",
+            "options": [
+              "cầu của mỗi hàng hoá trong một ngành.",
+              "tổng tất cả cầu cá nhân.",
+              "khoá xác định và thông thường ước lượng cho phần lớn thị trường.",
+              "lượng cầu trung bình ở mỗi mức giá."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Kết quả của một đợt hạn hán có thể làm tăng",
+            "options": [
+              "lượng của nông dân.",
+              "giá máy cày.",
+              "giá dầu diesel dùng trong nông nghiệp.",
+              "giá của gạo tăng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Quá trình mua hàng hoá ở một thị trường với chi phí thấp và bán ở thị trường khác với chi phí cao nhằm kiếm lợi nhuận từ khác biệt giá gọi là",
+            "options": [
+              "sự phá hoại.",
+              "âm mưu.",
+              "cấu kết.",
+              "kinh doanh chênh lệch giá."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Doanh nghiệp độc quyền tự nhiên",
+            "options": [
+              "có chi phí trung bình cao hơn nếu nhiều doanh nghiệp gia nhập thị trường.",
+              "có lợi thế kinh tế theo quy mô.",
+              "tất cả đều đúng.",
+              "không quan tâm về việc doanh nghiệp mới làm xói mòn quyền lực độc quyền."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Jonathan có kế hoạch từ trước cho việc nghỉ hưu và phải quyết định tiêu dùng bao nhiêu và tiết kiệm bao nhiêu ngay từ khi còn làm việc để có tiền xài khi về hưu. Khi tác động thu nhập lớn hơn tác động thay thế, việc tăng lãi suất tiết kiệm thường",
+            "options": [
+              "làm giảm tiết kiệm.",
+              "không ảnh hưởng lên tiết kiệm.",
+              "làm tăng tiết kiệm.",
+              "tất cả đều đúng."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Vì doanh nghiệp độc quyền nhóm quan tâm đến lợi nhuận riêng của họ hơn là lợi nhuận tập thể của tất cả doanh nghiệp độc quyền nhóm,",
+            "options": [
+              "tất cả đều đúng.",
+              "lợi nhuận của mỗi doanh nghiệp thường cuối cùng bằng 0.",
+              "kết quả xã hội thường xấu hơn.",
+              "họ không thể duy trì mức độ quyền lực thị trường như nhà độc quyền."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Đường cung thị trường được xác định bằng",
+            "options": [
+              "tổng các đường cung cá nhân theo tung độ.",
+              "tổng các đường cung cá nhân theo hoành độ.",
+              "không như cầu thị trường, không có đường cung thị trường.",
+              "tìm lượng cung trung bình của các đường cung cá nhân trong thị trường."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Một người tiêu dùng tối ưu sẽ lựa chọn rổ hàng hoá tiêu dùng mà",
+            "options": [
+              "tối đa hoá thoả dụng và tối thiểu hoá giá.",
+              "tối đa hoá thoả dụng trong giới hạn ngân sách.",
+              "tối đa hoá thu nhập và tối thiểu hoá giá.",
+              "tối đa hoá thoả dụng và đường bàng quan là đường thẳng."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Vì doanh nghiệp độc quyền không cạnh tranh với doanh nghiệp khác, kết cục của thị trường độc quyền thường",
+            "options": [
+              "không hiệu quả.",
+              "thất bại trong tối đa hoá tổng phúc lợi kinh tế.",
+              "không ở lợi ích xã hội tốt nhất.",
+              "tất cả đều đúng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Harry Huggins có quầy bán hotdog nhỏ ngoài đường. Harry đang tìm hiểu chi phí bằng cách phân loại chi phí cố định và chi phí biến đổi. Chi phí nào sau đây là chi phí cố định?",
+            "options": [
+              "chi phí mù tạt.",
+              "chi phí dịch vụ kế toán.",
+              "chi phí bánh mì.",
+              "lương trả cho người đứng bán hotdog."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Nhìn chung, gánh nặng thuế sẽ rơi vào bên thị trường nào có",
+            "options": [
+              "co giãn đơn vị.",
+              "co giãn nhiều.",
+              "co giãn hoàn toàn.",
+              "co giãn ít."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Thặng dư của nhà sản xuất đo lường",
+            "options": [
+              "phúc lợi của người bán.",
+              "tổn thất cho người bán.",
+              "phúc lợi của toàn xã hội.",
+              "phúc lợi của người mua và người bán."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Cả hộ gia đình và xã hội đối diện với các quyết định vì",
+            "options": [
+              "tài nguyên đều khan hiếm.",
+              "tiền lương của hộ gia đình và vì vậy xã hội dao động với chu kỳ kinh doanh.",
+              "dân số có thể tăng hoặc giảm qua thời gian.",
+              "con người, theo bản chất, có xu hướng không đồng ý."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Khi giá của một hàng hoá thay đổi, sẽ có",
+            "options": [
+              "sự thay đổi trong cung và cầu.",
+              "chỉ thay đổi trong cung.",
+              "sẽ di chuyển dọc theo đường cung và/hoặc đường cầu.",
+              "không ảnh hưởng đến thị trường."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Tháng 3 năm 200 một nghiên cứu được tài trợ bởi Cục an toàn vệ sinh thực phẩm cho thấy rằng dùng bưởi biến đổi gen sẽ làm tăng sức khoẻ. Kết quả của nghiên cứu này được phổ biến, cầu về bưởi tăng đột biến. Nông dân trồng bưởi theo phương pháp hữu cơ có thể chuyển sang sản xuất bưởi biến đổi gen mà không tốn thêm chi phí. Giá thành trồng bưởi thỏa mãn điều kiện của thị trường cạnh tranh. Kết quả của tăng cầu về bưởi, chúng ta dự đoán rằng trong ngắn hạn",
+            "options": [
+              "giá bưởi sẽ tăng.",
+              "tổng chi phí sản xuất bưởi biến đổi gen sẽ tăng.",
+              "tất cả đều đúng.",
+              "sản xuất bưởi sẽ đạt quy mô hiệu quả."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "OPEC có thể phân loại như là một (i) nhóm quan tâm đến kiểm soát sản lượng dầu, (ii) cartel, (iii) nhóm duy trì giá bán lẻ.",
+            "options": [
+              "(i) và (ii)",
+              "(ii) và (iii)",
+              "(i) và (iii)",
+              "tất cả đều đúng."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Khi OPEC tăng giá dầu thô vào những năm 1970, gây ra",
+            "options": [
+              "cung xăng tăng.",
+              "cầu xăng tăng.",
+              "cầu xăng giảm.",
+              "cung xăng giảm."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Nếu giá trần là một ràng buộc có hiệu lực",
+            "options": [
+              "giá thực tế bằng giá trần.",
+              "giá thực tế sẽ thấp hơn giá trần.",
+              "giá thực tế sẽ cao hơn giá trần.",
+              "giá cân bằng bằng giá trần."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Rich bán lời khuyên đầu tư với giá 100 đô la mỗi giờ. Chi phí của anh ta là 20 đô la mỗi giờ. Thặng dư nhà sản xuất của Rich là",
+            "options": [
+              "100 đô la.",
+              "120 đô la.",
+              "20 đô la.",
+              "80 đô la."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Cầu được gọi là co giãn đơn vị nếu",
+            "options": [
+              "phần trăm thay đổi của lượng cầu bằng với phần trăm thay đổi của giá.",
+              "phần trăm đường cầu dịch chuyển bằng với phần trăm thay đổi của giá.",
+              "lượng cầu không phản ứng với sự thay đổi của giá.",
+              "phần trăm thay đổi của lượng cầu lớn hơn phần trăm thay đổi của giá."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Mary có $1 triệu. Cô quyết định dùng tiền này để mua một doanh nghiệp. Nếu Mary đầu tư $1 triệu vào trái phiếu phi rủi ro, cô ta kiếm được $100.000/năm. Cô ta cũng nghĩ việc ở Lucky.Com Inc. để dành toàn bộ thời gian điều hành công ty mới; tiền lương của cô ở Lucky.Com Inc. là 75.000/năm. Chi phí cơ hội của Mary khi mở doanh nghiệp là bao nhiêu?",
+            "options": [
+              "$175.000",
+              "$100.000",
+              "$25.000",
+              "$75.000"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Thất bại thị trường có thể do",
+            "options": [
+              "ngoại tác và quyền lực thị trường.",
+              "cầu của người tiêu dùng thấp.",
+              "chính phủ can thiệp và kiểm soát giá.",
+              "giá cao và cạnh tranh với nước ngoài."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Nông dân Tới trồng dưa hấu. Nếu ông Tới không gieo hạt, ông ta sẽ không thu hoạch. Nếu ông ta gieo 1 gói hạt giống, ông ta có 30 trái dưa hấu. Nếu ông ta gieo 2 gói hạt giống, ông ta có 50 trái dưa hấu. Nếu ông ta gieo 3 gói hạt giống, ông ta có 60 trái dưa hấu. Giá mỗi bao hạt giống là $100, và chi phí hạt giống là chi phí duy nhất. Hàm sản xuất của ông Tới sẽ",
+            "options": [
+              "giảm với tỉ lệ ngày càng tăng.",
+              "tăng với tỉ lệ ngày càng giảm.",
+              "tăng với tỉ lệ ngày càng tăng.",
+              "giảm với tỉ lệ ngày càng giảm."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Nếu giá trần là một ràng buộc có hiệu lực trên thị trường,",
+            "options": [
+              "cung và cầu phải nằm ở cân bằng.",
+              "giá cân bằng phải cao hơn giá trần.",
+              "không có ảnh hưởng lên cung hay cầu.",
+              "giá cân bằng phải thấp hơn giá trần."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Lực lượng thị trường ngăn cản doanh nghiệp phân biệt giá là",
+            "options": [
+              "kinh doanh chênh lệch giá.",
+              "giá nguồn lực lao động.",
+              "chi phí cố định cao.",
+              "tất cả đều đúng."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Khi số lượng doanh nghiệp trong thị trường độc quyền nhóm",
+            "options": [
+              "giảm, thị trường tiến tới cân bằng thị trường cạnh tranh.",
+              "tăng, thị trường tiến tới cân bằng thị trường cạnh tranh.",
+              "giảm, thị trường tiến tới cân bằng cartel.",
+              "tăng, thị trường tiến tới cân bằng thị trường độc quyền."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Sự gia tăng kỹ thuật trồng trọt làm tăng cung thị trường là",
+            "options": [
+              "tốt với người nông dân vì làm tăng giá sản phẩm, và cũng tốt với người tiêu dùng vì có nhiều thực phẩm để tiêu dùng.",
+              "xấu với người nông dân vì tổng doanh thu giảm, và xấu với người tiêu dùng vì người nông dân sẽ tăng giá thực phẩm để tăng doanh thu.",
+              "tốt với người nông dân vì làm tăng giá sản phẩm, nhưng xấu với người tiêu dùng vì làm tăng giá người tiêu dùng phải trả cho thực phẩm.",
+              "xấu với người nông dân vì tổng doanh thu giảm, nhưng tốt với người tiêu dùng vì giá thực phẩm giảm."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Doanh nghiệp điển hình trong nền kinh tế thường là",
+            "options": [
+              "cạnh tranh không hoàn hảo.",
+              "độc quyền nhóm.",
+              "cạnh tranh hoàn hảo.",
+              "nhị quyền."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Khi xảy ra dư thừa trên thị trường, chúng ta biết rằng giá thực sự",
+            "options": [
+              "cao hơn giá cân bằng và lượng cầu lớn hơn lượng cung.",
+              "cao hơn giá cân bằng và lượng cung lớn hơn lượng cầu.",
+              "thấp hơn giá cân bằng và lượng cầu lớn hơn lượng cung.",
+              "thấp hơn giá cân bằng và lượng cung lớn hơn lượng cầu."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Câu 14. Khi thuế được áp dụng đối với hàng hoá có cung tương đối co giãn và cầu tương đối không co giãn,",
+            "options": [
+              "người bán sẽ chịu phần lớn gánh nặng về thuế.",
+              "người bán và người mua đều chịu 50% gánh nặng về thuế.",
+              "người mua sẽ chịu phần lớn gánh nặng về thuế.",
+              "mức giá và sản lượng cân bằng sẽ tăng."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Kinh tế học nghiên cứu những điều sau đây, NGOẠI TRỪ",
+            "options": [
+              "cách thức con người tương tác với nhau.",
+              "cách thức con người đưa ra quyết định.",
+              "cách thức xã hội thay đổi qua thời gian.",
+              "các lực lượng và xu hướng có thể tác động tổng thể nền kinh tế."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Gia tăng đồng thời cả cung và cầu radio hàm ý rằng",
+            "options": [
+              "cả giá trị của radio đối với người tiêu dùng và chi phí sản xuất radio tăng.",
+              "cả giá trị của radio đối với người tiêu dùng và chi phí sản xuất radio giảm.",
+              "giá trị của radio đối với người tiêu dùng tăng và chi phí sản xuất radio giảm.",
+              "giá trị của radio đối với người tiêu dùng giảm và chi phí sản xuất radio tăng."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Nếu người tiêu dùng trả cho hàng hoá bằng giá người tiêu dùng sẵn lòng trả, thì thặng dư của người tiêu dùng bằng",
+            "options": [
+              "dương và vì vậy người tiêu dùng mua hàng.",
+              "0.",
+              "thiếu thông tin để kết luận.",
+              "âm và người tiêu dùng không mua hàng."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Tổng chi phí trung bình (ATC) bằng:",
+            "options": [
+              "ATC = (thay đổi của tổng chi phí)/(thay đổi của sản lượng).",
+              "ATC = tổng chi phí/sản lượng.",
+              "ATC = (thay đổi của tổng chi phí)/(thay đổi số lượng yếu tố đầu vào).",
+              "ATC = tổng chi phí / số lượng yếu tố đầu vào."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Khi lượng cầu chỉ phản ứng đáng kể với sự thay đổi của giá, cầu được gọi là",
+            "options": [
+              "co giãn đơn vị.",
+              "co giãn nhiều.",
+              "co giãn hoàn toàn.",
+              "co giãn ít."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Angelo là nhà phân phối thịt viên. Anh ta bán thịt viên cho tất cả nhà hàng Ý ngon nhất trong thị trấn. Không ai có thể làm thịt viên thay thế Angelo. Do đó, anh ta là doanh nghiệp duy nhất trong thị trấn bán thịt viên cho cửa hàng. Angelo tối đa hoá lợi nhuận, phát biểu nào sau đây đúng?",
+            "options": [
+              "Giá thịt viên sẽ lớn hơn chi phí biên.",
+              "Giá thịt viên sẽ làm hàm của cung và cầu dao động xung quanh chi phí biên.",
+              "Giá thịt viên sẽ thấp hơn chi phí biên.",
+              "Giá thịt viên sẽ bằng chi phí biên."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Xem xét một công ty vận tải C.R. Evans vừa hoàn thành việc phát triển hệ thống tàu điện ngầm ở một thành phố vừa và nhỏ ở Northwest. Hiện tại, còn rất nhiều chỗ trống trên tàu điện ngầm, và không bao giờ đông khách. Công suất của nó cũng vượt xa nhu cầu của thành phố. Chỉ sau vài năm hoạt động, cổ đông của C.R. Evans có suất sinh lợi đầu tư đáng kinh ngạc, do lợi nhuận của công ty. C.R. Evans có thể tiếp tục là doanh nghiệp độc quyền trong ngành vận tải tàu điện ngầm chỉ khi",
+            "options": [
+              "không có người gia nhập thị trường.",
+              "cầu của dịch vụ vận tải giảm.",
+              "tất cả đều đúng.",
+              "tăng trưởng dân số làm cho các toa tàu điện ngầm đông khách."
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "id": "de_kinh_te_vi_mo_2025",
+        "title": "Đề Kinh tế vi mô 2025",
+        "shortTitle": "Đề KTVM 2025",
+        "category": "reference",
+        "subject": "Kinh tế Vi mô",
+        "description": "Bộ đề gồm 250 câu trắc nghiệm từ 5 mã đề 0101–0105 (mỗi mã 50 câu), kèm đáp án theo tài liệu PDF.",
+        "questions": [
+          {
+            "q": "[Mã đề 0101 - Câu 1] Nếu A và B là hai hàng hóa bổ sung trong tiêu dùng thì khi chi phí nguồn lực sản xuất A giảm xuống sẽ làm cho giá của:",
+            "options": [
+              "Cả A và B đều giảm",
+              "Cả A và B đều tăng",
+              "A giảm và B sẽ tăng",
+              "A tăng và B sẽ giảm"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 2] Trong dài hạn của thị trường cạnh tranh hoàn toàn, khi các xí nghiệp gia nhập hoặc rời bỏ ngành sẽ dẫn đến tác động",
+            "options": [
+              "Giá cả sản phẩm trên thị trường thay đổi",
+              "Chi phí sản xuất của xí nghiệp sẽ thay đổi",
+              "Cả a và b đều sai",
+              "Cả a và b đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 3] Một doanh nghiệp cạnh tranh hoàn toàn có hàm tổng chi phí: TC = Q^2 + 300 Q +100.000 , Nếu giá thị trường là 1100 thì thặng dư sản xuất của doanh nghiệp:",
+            "options": [
+              "320.000",
+              "160.000",
+              "400.000",
+              "Các câu trên đều sai."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 4] Tìm câu không đúng trong các câu sau đây:",
+            "options": [
+              "Mức sản lượng tối đa hóa lợi nhuận của xí nghiệp cạnh tranh hoàn toàn tại đó MC = P",
+              "Trong thị trường cạnh tranh hoàn toàn, xí nghiệp có thể thay đổi giá cả",
+              "Tổng doanh thu của xí nghiệp cạnh tranh hoàn toàn là một đường thẳng xuất phát từ gốc tọa độ",
+              "Trong dài hạn của thị trường cạnh tranh hoàn toàn các xí nghiệp không có lợi nhuận kinh tế"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 5] Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn:LTC = Q 2 + 64, mức giá cân bằng dài hạn:",
+            "options": [
+              "16",
+              "64",
+              "32",
+              "8"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 6] Khi giá bán nhỏ hơn chi phí trung bình, doanh nghiệp cạnh tranh hoàn toàn nên:",
+            "options": [
+              "Sản xuất ở mức sản lượng tại đó: MR = MC",
+              "Sản xuất ở mức sản lượng tại đó: P = MC",
+              "Ngừng sản xuất.",
+              "Các câu trên đều có thể xảy ra"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 7] Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn:LTC = Q^2 +100, mức sản lượng cân bằng dài hạn của doanh nghiệp:",
+            "options": [
+              "110",
+              "100",
+              "10",
+              "8"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 8] Cho biết số liệu về chi phí sản xuất của một doanh nghiệp cạnh tranh hoàn toàn như sau.Nếu giá trên thị trường là 16đ/sp, tổng lợi nhuận tối đa là Q: 0 10 12 14 16 18 20 TC: 80 115 130 146 168 200 250",
+            "options": [
+              "170",
+              "120",
+              "88",
+              "Các câu trên đều sai"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 9] Giả sử một người tiêu dùng chi hết thu nhập để mua hai hàng hoá X và Y. Nếu giá của X thay đổi, trong khi giá của Y và thu nhập không thay đổi thì đường giá cả-tiêu dùng phản ánh:",
+            "options": [
+              "Các cách phối hợp giữa X và Y mang lại lợi ích cao nhất ứng với mỗi mức giá của X.",
+              "Mối quan hệ giữa giá mặt hàng X với lượng tiêu dùng mặt hàng Y.",
+              "Mối quan hệ giữa giá mặt hàng Y với lượng tiêu dùng mặt hàng X.",
+              "Các cách phối hợp giữa X và Y mang lại lợi ích cao nhất ứng với mỗi số lượng của X."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 10] Đường biểu diễn các phối hợp khác nhau về số lượng của hai sản phẩm cùng đem lại cho một mức lợi ích như nhau cho người tiêu dùng được gọi là:",
+            "options": [
+              "Đường ngân sách",
+              "Đường đẳng ích",
+              "Đường cầu",
+              "Đường đẳng lượng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 11] Một người dành một khoản thu nhập I = 600 ngàn đồng, chi tiêu hết cho 2 loại sản phẩm X và Y với P X = 10 ngàn đồng/sp; P Y = 30ngàn đồng/sp, hàm tổng lợi ích (hữu dụng) của người này phụ thuộc vào số lượng X và Y tiêu dùng TU(x,y) = 2xy. Tại phương án tiêu dùng tối ưu, tổng hữu dụng là:",
+            "options": [
+              "TU(x,y) = 600",
+              "TU(x,y) = 1200",
+              "TU(x,y) = 2400",
+              "TU(x,y) = 300"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 12] X và Y là hai mặt hàng thay thế hoàn toàn và tỷ lệ thay thế biên MRS XY = - ΔY/ΔX = - 2. Nếu P x = 3P y thì rổ hàng người tiêu dùng mua:",
+            "options": [
+              "Có cả X và Y",
+              "Chỉ có hàng X",
+              "Chỉ có hàng Y",
+              "Các câu trên đều sai."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 13] Đường đẳng ích biểu thị tất cả những phối hợp tiêu dùng giữa hai loại sản phẩm mà người tiêu dùng:",
+            "options": [
+              "Sử dụng hết số tiền mà mình có",
+              "Đạt được mức hữu dụng như nhau",
+              "Đạt được mức hữu dụng tăng dần",
+              "Đạt được mức hữu dụng giảm dần"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 14] Hai đường nào sau đây có đặc điểm giống nhau:",
+            "options": [
+              "Đường ngân sách và đường cầu",
+              "Đường đẳng ích và đường đẳng lượng",
+              "Đường ngân sách và đường đẳng phí",
+              "B và C đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 15] Tỷ lệ thay thế biên giữa 2 sản phẩm X và Y (MRSxy) thể hiện:",
+            "options": [
+              "Tỷ lệ đánh đổi giữa 2 sản phẩm trong tiêu dùng khi tổng hữu dụng không đổi",
+              "Tỷ gía giữa 2 sản phẩm",
+              "Tỷ lệ đánh đổi giữa 2 sản phẩm trên thị trường",
+              "Độ dốc của đường ngân sách"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 16] Một người tiêu thụ dành một số tiền nhất định để chi tiêu cho 2 sản phẩm X và Y .Nếu X là loại hàng xa xỉ thì khi giá của X tăng lên và các yếu tố khác không đổi thì lượng hàng hóa của Y được mua sẽ:",
+            "options": [
+              "Không thay đổi",
+              "Giảm",
+              "Tăng",
+              "Không xác định được."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 17] Hiện nay chiến lược cạnh tranh chủ yếu của các xí nghiệp độc quyền nhóm là:",
+            "options": [
+              "Cạnh tranh về sản lượng",
+              "Cạnh tranh về giá cả",
+              "Cạnh tranh về quảng cáo và các dịch vụ hậu mãi",
+              "Các câu trên đều sai"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 18] Đường cầu của doanh nghiệp trong ngành cạnh tranh độc quyền:",
+            "options": [
+              "Là đường cầu dốc xuống từ trái sang phải",
+              "Là đường cầu thẳng đứng song song trục giá",
+              "Là đường cầu của toàn bộ thị trường",
+              "Là đường cầu nằm ngang song song trục sản lượng"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 19] Trong “mô hình đường cầu gãy” (The kinked demand curve model) khi một doanh nghiệp giảm giá thì các doanh nghiệp còn lại sẽ:",
+            "options": [
+              "Giảm giá",
+              "Không biết được",
+              "Không thay đổi giá",
+              "Tăng giá"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 20] Trong thị trường cạnh tranh độc quyền, trong ngắn hạn thì doanh nghiệp có thể:",
+            "options": [
+              "Luôn có lợi nhuận bằng không (hòa vốn)",
+              "Luôn có lợi nhuận kinh tế",
+              "Luôn thua lỗ",
+              "Có lợi nhuận kinh tế hay thua lỗ"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 21] Doanh nghiệp trong ngành cạnh tranh độc quyền:",
+            "options": [
+              "Chỉ được nhập ngành, nhưng không được xuất ngành",
+              "Chỉ được xuất ngành, nhưng không được nhập ngành",
+              "Có sự tự do nhập và xuất ngành",
+              "Hoàn toàn không thể nhập và xuất ngành"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 22] Đặc điểm cơ bản của ngành cạnh tranh độc quyền là:",
+            "options": [
+              "Có nhiều doanh nghiệp sản xuất ra những sản phẩm có thể dễ thay thế cho nhau",
+              "Mỗi doanh nghiệp chỉ có khả năng hạn chế ảnh hưởng tới giá cả sản phẩm của mình",
+              "Cả hai câu đều sai",
+              "Cả hai câu đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 23] Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q 2 + 60 Q +15.000, hàm số cầu thị trường có dạng:P = - 2Q +180. Mức giá bán để đạt được lợi nhuận tối đa:",
+            "options": [
+              "140",
+              "100",
+              "120",
+              "Các câu trên đều sai."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 24] Chính phủ ấn định giá trần (giá tối đa) đối với doanh nghiệp độc quyền hoàn toàn sẽ làm cho :",
+            "options": [
+              "Giá giảm",
+              "Có lợi cho chính phủ",
+              "Giá giảm và sản lượng tăng.",
+              "Sản lượng tăng."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 25] Một xí nghiệp độc quyền hoàn toàn tối đa hóa lợi nhuận ở mức giá là 20, có hệ số co giãn cầu theo giá là -2, vậy mức sản lượng tối đa hóa lợi nhuận tại đó có MC :",
+            "options": [
+              "20",
+              "40",
+              "10",
+              "Các câu trên đều sai"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 26] Thị trường độc quyền hoàn toàn với P = - Q /10 + 30. Tìm P để tổng doanh thu cực đại",
+            "options": [
+              "P = MR = -(1/10)Q + 30",
+              "P = 30",
+              "P = 25",
+              "P = 15"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 27] Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí biên MC = Q, bán hàng trên hai thị trường có hàm số cầu như sau: P 1 = - Q /10 +120, P 2 = - Q /10 + 180, Nếu doanh nghiệp phân biệt giá trên hai thị trường thì giá thích hợp trên hai thị trường là:",
+            "options": [
+              "110 và 165",
+              "136,37 và 165",
+              "109,09 và 163,63",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 28] Thi trường độc quyền hoàn toàn với đường cầu P = - Q /10 + 2000, để đạt lợi nhuận tối đa doanh nghiệp cung ứng tại mức sản lượng:",
+            "options": [
+              "Q = 20.000",
+              "Q = 10.000",
+              "Q < 10.000",
+              "Q với điều kiện MP = MC = P"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 29] Một doanh nghiệp độc quyền hoàn toàn có hàm số cầu thị trường có dạng:P = - Q + 2400.Ở mức sản lượng tối đa hóa lợi nhuận có hệ số co giãn của cầu theo giá là -3, chi phí biên là 10.Vậy giá bán ở mức sản lượng tối đa hóa lợi nhuận:",
+            "options": [
+              "10",
+              "15",
+              "20",
+              "Các câu trên đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 30] Đường ngân sách biểu diễn:",
+            "options": [
+              "Số lượng của mỗi hàng hóa một người tiêu dùng có thể mua",
+              "Các kết hợp hàng hóa khi người tiêu dùng chỉ hết ngân sách của mình",
+              "Mức tiêu dùng mong muốn đối với một người tiêu dùng",
+              "Các kết hợp hàng hóa được lựa chọn của một người tiêu dung"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 31] Một trạng thái cân bằng khi có sự cạnh tranh hoàn hảo",
+            "options": [
+              "Dẫn đến thẳng chứ tiêu dùng cao với chi phí thặng dư của người sản xuất",
+              "Có hiệu quả kinh tế",
+              "Chỉ có thể hiệu quả về mặt kinh tế nếu chính phủ can thiệp vào định giá sàn để bảo vệ người bán",
+              "Là không mong muốn"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 32] Chính phủ các nước hiện nay có các giải pháp kinh tế khác nhau trước tình hình suy thoái kinh tế hiện nay, vấn đề này thuộc về",
+            "options": [
+              "Kinh tế vi mô, chuẩn tắc",
+              "Kinh tế vĩ mô, chuẩn tắc",
+              "Kinh tế vĩ mô, thực chứng",
+              "Kinh tế vi mô, thực chứng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 33] Qui luật nào sau đây quyết định dạng của đường giới hạn khả năng sản xuất ?",
+            "options": [
+              "Qui luật cầu",
+              "Qui luật cung",
+              "Qui luật cung - cầu",
+              "Qui luật năng suất biên giảm dần"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 34] Điểm khác biệt căn bản giữa mô hình kinh tế hỗn hợp và mô hình kinh tế thị trường là:",
+            "options": [
+              "Nhà nước quản lí các quỹ phúc lợi",
+              "Nhà nước tham gia quản lí kinh tế.",
+              "Nhà nước quản lí ngân sách.",
+              "Các câu trên đều sai."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 35] Một sản phẩm có hàm số cầu thị trường và hàm số cung thị trường lần lượt QD = -2P + 200 và QS = 2P - 40 .Nếu chính phủ tăng thuế là 10$/sản phẩm, tổn thất vô ích (hay lượng tích động số mất hay thiệt hại mà xã hội phải chịu) do việc đánh thuế của chính phủ trên sản phẩm này là:",
+            "options": [
+              "P = 60$",
+              "P = 70$",
+              "P = 40$",
+              "P = 50$"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 36] Tại điểm A trên đường cung có mức giá P = 10, Q = 20, Es = 0,5, hàm số cung là hàm tuyến tính có dạng:",
+            "options": [
+              "P = Q - 10",
+              "P = Q + 20",
+              "P = Q + 10",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 37] Hàm số cầu & hàm số cung sản phẩm X lần lượt là : P = 70 - 2Q ; P = 10 + 4Q. Thặng dư của người tiêu thụ (CS) & thặng dư của nhà sản xuất (PS) là :",
+            "options": [
+              "CS = 200 & PS = 100",
+              "CS = 100 & PS = 200",
+              "CS = 150 & Ps = 200",
+              "CS = 150 & PS = 150"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 38] Mặt hàng X có độ co giãn cầu theo giá là Ed = - 2 , khi giá của X tăng lên trong điều kiện các yếu tố khác không đổi ,thì lượng cầu của mặt hàng Y sẽ",
+            "options": [
+              "Không thay đổi",
+              "Giảm xuống",
+              "Tăng lên.",
+              "Các câu trên đều sai."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 39] Trên một đồ thị trục tung ghi giá, trục hoành ghi lượng cung mỗi ngày thì đường cung của mặt hàng cá tươi đánh bắt từ biển mỗi ngày là:",
+            "options": [
+              "Đừơng có độ dốc âm",
+              "Đường có độ dốc dương",
+              "Đường thẳng đứng",
+              "Đường nằm ngang"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 40] Hàm số cầu thị trường của một sản phẩm có dạng P = - Q/2 + 40.Ở mức giá P = 30, hệ số co giãn cầu theo giá sẽ là:",
+            "options": [
+              "Ed = -3/4",
+              "Ed = -4/3",
+              "Ed = - 3",
+              "Không có câu nào đúng"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 41] Tại điểm A trên đường cầu có mức giá P = 10, Q = 20, Ed = - 1, hàm số cầu là hàm tuyến tính có dạng:",
+            "options": [
+              "P = - 2Q + 40",
+              "P = - Q/2 + 20",
+              "P = - Q/2 + 40",
+              "Các câu trên đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 42] Trường hợp nào sau đây làm đường cầu của thép dịch chuyển về bên trái: a Chính phủ tăng thuế vào mặt hàng thép.",
+            "options": [
+              "Chính phủ tăng thuế vào mặt hàng thép.",
+              "Thu nhập của công chúng tăng.",
+              "Gía thép tăng mạnh",
+              "Không có câu nào đúng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 43] Phát biểu nào sau đây không đúng:",
+            "options": [
+              "Khi sản lượng tăng thì chi phí cố định trung bình giảm dần",
+              "Khi chi phí trung bình tăng dần thì chi phí biên cũng tăng dần",
+              "Khi chi phí trung bình giảm dần thì chi phí biên cũng giảm dần",
+              "Khi chi phí biên giảm dần thì chi phí trung bình cũng giảm dần"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 44] Một xí nghiệp sản xuất một loại sản phẩm X có hàm sản xuất có dạng: Q = 2K(L - 2), trong đó K và L là hai yếu tố sản xuất có giá tương ứng Pk = 600, P l = 300.Nếu tổng sản lượng của xí nghiệp là 784 sản phẩm, vậy chi phí thấp nhất để thực hiện sản lượng trên là:",
+            "options": [
+              "14.700",
+              "15.000",
+              "17.400",
+              "Các câu trên đều sai"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 45] Độ dốc của giới hạn khả năng sản xuất được xác định bởi",
+            "options": [
+              "Chi phí cơ hội của việc sản xuất thêm một đơn vị hàng hóa trên trục hoành",
+              "Sự phân bố thu nhập trong nền kinh tế",
+              "Giá cả thị trường của hàng hóa mà nền kinh tế có thể sản xuất",
+              "Cho dù sản xuất được thực hiện bằng cách sử dụng các phương pháp hiệu quả hay không hiệu quả"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 46] Hàm sản xuất của một doanh nghiệp có dạng Q = √L+5K . Trong dài hạn, nếu chủ doanh nghiệp sử dụng các yếu tố đầu vào gấp đôi thì sản lượng Q sẽ:",
+            "options": [
+              "Tăng lên ít hơn 2 lần",
+              "Chưa đủ thông tin để kết luận",
+              "Tăng lên đúng 2 lần",
+              "Tăng lên nhiều hơn 2 lần"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 47] Độ dốc của đường đẳng phí phản ánh :",
+            "options": [
+              "Chi phí cơ hội của việc mua thêm một đơn vị đầu vào với mức tổng chi phí và giá cả của các đầu vào đã cho",
+              "Năng suất biên giảm dần",
+              "Tập hợp tất cả các kết hợp giữa vốn và lao động mà doanh nghiệp có thể mua với mức tổng chi phí và giá cả của các đầu vào đã cho",
+              "Tỷ lệ thay thế kỹ thuật biên của hai đầu vào"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 48] Rất có thể sẽ đánh thuế đối với áo khoác lông thú",
+            "options": [
+              "Chủ yếu rơi vào những người mua áo khoác lông thú hơn là người sản xuất",
+              "Gây ra sự sụt giảm lớn trong doanh số bán áo khoác lông thú vì cầu co giãn",
+              "Nâng cao nguồn thu thuế lớn cho chính phủ",
+              "Là một cách hiệu quả để đánh thuế vào người giàu"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 49] Chi phí trung bình của hai sản phẩm là 20, chi phí biên của sản phẩm thứ ba là 14, vậy chi phí trung bình của ba sản phẩm là",
+            "options": [
+              "18",
+              "18,5",
+              "12,33",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0101 - Câu 50] Phát biểu nào sau đây đúng với khái niệm ngắn hạn trong kinh tế học:",
+            "options": [
+              "Thời gian ngắn hơn 1 năm.",
+              "Tất cả các yếu tố sản xuất đều thay đổi.",
+              "Doanh nghiệp có thể thay đổi quy mô sản xuất.",
+              "Doanh nghiệp có thể thay đổi sản lượng. ĐÁP ÁN ĐỀ 101 1C 2D 3B 4B 5A 6D 7C 8C 9A 10B 11A 12C 13B 14D 15A 16C 17C 18A 19A 20D 21C 22D 23A 24C 25C 26D 27A 28C 29B 30B 31B 32B 33D 34B 35D 36A 37B 38C 39C 40C 41B 42D 43C 44C 45A 46A 47A 48B 49A 50D BỘ GIÁO DỤC VÀ ĐÀO TẠO ĐỀ THI KẾT THÚC HỌC TRƯỜNG ĐẠI HỌC KINH TẾ PHẦN NĂM 2025 TP.HCM ⸻⸻KHOA KINH TẾ⸻⸻ HỌC PHẦN: KINH TẾ VI MÔ LỚP: ĐHCQ_K51 ĐỀ CHUNG KHÓA 50 THỜI GIAN LÀM BÀI: 75 PHÚT MÃ ĐỀ: 0102"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 1] Trong dài hạn, doanh nghiệp trong thị trường cạnh tranh độc quyền sẽ sản xuất tại sản lượng có:",
+            "options": [
+              "LMC = SMC = MR = LAC = SAC",
+              "MR = LMC =LAC",
+              "Chi phí trung bình AC là thấp nhất (cực tiểu)",
+              "Chi phí trung bình AC chưa là thấp nhất (cực tiểu)"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 2] Doanh nghiệp trong ngành cạnh tranh độc quyền theo đuổi mục tiêu tối đa hóa lợi nhuận sẽ sản xuất tại sản lượng",
+            "options": [
+              "P=MC",
+              "MR=MC",
+              "AC=MC",
+              "AR=MC"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 3] Giá của A tăng lên sẽ làm dịch chuyển:",
+            "options": [
+              "Đường cầu của B sang phải nếu co giãn chéo giữa A và B là âm",
+              "Đường cầu của B sang phải nếu co giãn chéo giữa A và B là dương",
+              "Đường cung của B sang phải nếu co giãn chéo giữa A và B là âm",
+              "Đường cung của B sang phải nếu co giãn chéo giữa A và B là dương"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 4] Các doanh nghiệp độc quyền nhóm hợp tác công khai hình thành nên một tổ chức hoạt động theo phương thức của một doanh nghiệp",
+            "options": [
+              "Cạnh tranh độc quyền",
+              "Độc quyền hoàn toàn",
+              "Cạnh tranh hoàn toàn",
+              "Cả 3 câu trên đều đúng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 5] Doanh nghiệp trong ngành cạnh tranh độc quyền, cạnh tranh với nhau bằng việc:",
+            "options": [
+              "Bán ra các sản phẩm có thể thay thế nhau một cách hoàn toàn",
+              "Bán ra các sản phẩm riêng biệt, nhưng có thể thay thế nhau",
+              "Bán ra sản phẩm hoàn toàn không có sản phẩm khác thay thế được",
+              "Cả ba câu đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 6] Đặc điểm cơ bản của ngành cạnh tranh độc quyền là:",
+            "options": [
+              "Mỗi doanh nghiệp chỉ có khả năng hạn chế ảnh hưởng tới giá cả sản phẩm của mình",
+              "Có nhiều doanh nghiệp sản xuất ra những sản phẩm có thể dễ thay thế cho nhau",
+              "Cả hai câu đều sai",
+              "Cả hai câu đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 7] Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn: LTC = Q^2 + 64, mức giá cân bằng dài hạn:",
+            "options": [
+              "32",
+              "64",
+              "16",
+              "8"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 8] Trong thị trường cạnh tranh hoàn toàn nếu các doanh nghiệp mới gia nhập làm cho lượng cầu yếu tố sản xuất tăng nhưng giá các yếu tố sản xuất không đổi thì đường cung dài hạn của ngành sẽ:",
+            "options": [
+              "Dốc lên trên",
+              "Thẳng đứng",
+              "Nằm ngang",
+              "Dốc xuống dưới"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 9] Đối với doanh nghiệp, khi tăng sản lượng tổng lợi nhuận bị giảm, cho biết:",
+            "options": [
+              "Doanh thu biên bằng chi phí biên.",
+              "Doanh thu biên lớn hơn chi phí biên.",
+              "Doanh thu biên nhỏ hơn chi phí biên.",
+              "Các câu trên đều sai."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 10] Thị trường cạnh tranh hoàn toàn có 200 doanh nghiệp, mỗi doanh nghiệp có hàm chi phí sản xuất ngắn hạn:TC = 10q^2 + 10 q + 450. Vậy hàm cung ngắn hạn của thị trường:",
+            "options": [
+              "Q = 100 P - 10",
+              "P = (Q/10) + 10",
+              "P = 2000 + 4.000 Q",
+              "Không có câu nào đúng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 11] Hàm số cung cầu của một thị trường cạnh tranh hoàn toàn như sau: (S) P = Q /20 +10, (D) P = - Q / 60 + 20, nếu chính phủ đánh thuế vào sản phẩm 2 đ/sp , thì tổn thất vô ích của xã hội là :",
+            "options": [
+              "30",
+              "60",
+              "240",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 12] Một doanh nghiệp cạnh tranh hoàn toàn có hàm tổng chi phí: TC = Q^2 + 300 Q +100.000 , Nếu giá thị trường là 1100 thì thặng dư sản xuất của doanh nghiệp:",
+            "options": [
+              "400.000",
+              "320.000",
+              "160.000",
+              "Các câu trên đều sai."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 13] Đường cung của ngành cạnh tranh hoàn toàn trong dài hạn co giãn nhiều hơn trong ngắn hạn là do:",
+            "options": [
+              "Các xí nghiệp trong ngành tăng giảm sản lượng bằng cách thay đổi số lượng các yếu tố sản xuất sử dụng",
+              "Sự gia nhập và rời khỏi ngành của các xí nghiệp.",
+              "Cả a và b đều đúng",
+              "Cả a và b đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 14] Điều kiện cân bằng dài hạn của một thị trường cạnh tranh hoàn toàn:",
+            "options": [
+              "Quy mô sản xuất của doanh nghiệp là quy mô sản xuất tối ưu",
+              "SAC min = LAC min",
+              "LMC = SMC = MR = P",
+              "Các câu trên đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 15] Mặt hàng X có độ co giãn cầu theo giá là Ed = - 2 , khi giá của X tăng lên trong điều kiện các yếu tố khác không đổi ,thì lượng cầu của mặt hàng Y sẽ",
+            "options": [
+              "Giảm xuống",
+              "Không thay đổi",
+              "Tăng lên.",
+              "Các câu trên đều sai."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 16] Trường hợp nào sau đây làm đường cầu của thép dịch chuyển về bên trái:",
+            "options": [
+              "Giá thép tăng mạnh",
+              "Thu nhập của công chúng tăng.",
+              "Chính phủ tăng thuế vào mặt hàng thép.",
+              "Không có câu nào đúng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 17] Giá điện tăng đã làm cho phần chi tiêu cho điện tăng lên, điều đó cho thấy cầu về sản phẩm điện là:",
+            "options": [
+              "Co giãn đơn vị.",
+              "Co giãn ít",
+              "Co giãn hoàn toàn.",
+              "Co giãn nhiều"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 18] Nam và Long làm việc cho cùng một công ty sản xuất và ghi đĩa hình. Nam nói nếu tăng giá đĩa CD thì thu nhập sẽ tăng trong khi Long nói thu nhập sẽ giảm nếu tăng giá đĩa CD. Có thể kết luận:",
+            "options": [
+              "Nam nghĩ cầu về đĩa CD co giãn theo giá bằng 0 và Long cho rằng bằng 1",
+              "Nam nghĩ cầu về đĩa CD co giãn theo giá bằng 1 và Long cho rằng bằng 0",
+              "Nam nghĩ cầu về đĩa CD là co giãn theo giá và Long cho rằng cầu không co giãn",
+              "Nam nghĩ cầu về đĩa CD là không co giãn theo giá và Long cho rằng cầu là co giãn"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 19] Hàm số cầu thị trường của một sản phẩm có dạng: P = - Q/4 + 280, từ mức giá P = 200 nếu giá thị trường giảm xuống thì tổng chi tiêu của người tiêu thụ sẽ",
+            "options": [
+              "Tăng lên",
+              "Không thay đổi",
+              "Giảm xuống",
+              "Các câu trên đều sai."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 20] Một sản phẩm có hàm số cầu thị trường và hàm số cung thị trường lần lượt QD = -2P + 200 và QS = 2P - 40 .Nếu chính phủ tăng thuế là 10$/sản phẩm, tổn thất vô ích (hay lượng tích động số mất hay thiệt hại mà xã hội phải chịu) do việc đánh thuế của chính phủ trên sản phẩm này là:",
+            "options": [
+              "P = 40$",
+              "P = 70$",
+              "P = 60$",
+              "P = 50$"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 21] Nếu là hai sản phẩm bổ sung thì hệ số co giãn chéo của hai sản phầm này là:",
+            "options": [
+              "Số có trị tuyệt đối nhỏ hơn 1",
+              "Số âm",
+              "Số dương",
+              "Số có trị tuyệt đối lớn hơn 1"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 22] Hàm số cung sản phẩm Y dạng tuyến tính nào dưới đây theo bạn là thích hợp nhất:",
+            "options": [
+              "Py = 2Qy",
+              "Py = - 10 + 2Qy",
+              "Py = 10 + 2Qy",
+              "Các hàm số kia đều không thích hợp."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 23] Giải pháp can thiệp nào của Chính phủ đối với doanh nghiệp trong thị trường độc quyền hoàn toàn buộc doanh nghiệp phải gia tăng sản lượng cao nhất:",
+            "options": [
+              "Đánh thuế theo sản lượng.",
+              "Đánh thuế không theo sản lượng.",
+              "Quy định giá trần bằng với MR.",
+              "Quy định giá trần bằng với giao điểm giữa đường cầu và đường MC."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 24] Phát biểu nào sau đây không đúng:",
+            "options": [
+              "Mức sản lượng tối đa hóa lợi nhuận của doanh nghiệp độc quyền hoàn toàn tại đó P = MC",
+              "Hệ số góc của đường doanh thu biên gấp đôi hệ số góc của đường cầu",
+              "Chính phủ đánh thuế lợi tức đối với doanh nghiệp độc quyền hoàn toàn sẽ làm cho giá và sản lượng không đổi",
+              "Đường tổng doanh thu của độc quyền hoàn toàn là một hàm bậc 2"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 25] Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q2 /6 +30 Q +15.000, hàm số cầu thị trường có dạng:P = - Q /4 + 280, nếu chính phủ đánh thuế lợi tức 10.000đ, lợi nhuận còn lại của xí nghiệp là:",
+            "options": [
+              "12.500",
+              "22.500",
+              "32.500",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 26] Doanh nghiệp độc quyền hoàn toàn với P = 100 - 2Q; AC = 40 (không đổi ứng với một mức sản lượng). Tại mức giá có lợi nhuận tối đa, độ co giãn của cầu đối với giá là:",
+            "options": [
+              "-2",
+              "-7/3",
+              "-3/7",
+              "-1/2 2"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 27] Mục tiêu doanh thu tối đa của doanh nghiệp độc quyền hoàn toàn phải thỏa mãn điều kiện:",
+            "options": [
+              "MR = 0",
+              "P = MC",
+              "TR = TC",
+              "MR = MC"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 28] Trong dài hạn của thị trường độc quyền hoàn toàn ,sản lượng và quy mô sản xuất của doanh nghiệp phụ thuộc vào:",
+            "options": [
+              "Điều kiện sản xuất của doanh nghiệp.",
+              "Nhu cầu thị trường của người tiêu thụ.",
+              "Cả a và b đều sai.",
+              "Cả a và b đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 29] Cải tiến công nghệ làm giảm chi phí sản xuất máy photocopy. Nếu cầu đối với máy photocopy là ít co giãn theo giá, khi đó:",
+            "options": [
+              "Lượng bản giảm và tổng doanh thu tăng",
+              "Lượng bán giảm và tổng doanh thu giảm",
+              "Lượng bán tăng và tổng doanh thu tăng",
+              "Lượng bán tăng và tổng doanh thu giảm"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 30] Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q^2 - 5Q +100, hàm số cầu thị trường có dạng:P = - 2Q + 55, mức sản lượng cao nhất mà không bị lỗ:",
+            "options": [
+              "20",
+              "18",
+              "13,75",
+              "Các câu trên đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 31] Hàm tổng chi phí sản xuất của một doanh nghiệp như sau: TC = Q^2 + 40Q + 10.000, chi phí trung bình ở mức sản lượng 1000 sp là:",
+            "options": [
+              "2040",
+              "1.040",
+              "1050",
+              "Các câu trên đều sai."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 32] Một xí nghiệp đang sử dụng kết hợp 100 giờ công lao động, đơn giá 1 USD/giờ và 50 giờ máy, đơn giá 2,4 USD/giờ để sản xuất sản phẩm X. Hiện nay năng suất biên của lao động MP_L = 3đvsp và năng suất biên của vốn MP_K = 6đvsp. Để tăng sản lượng mà không cần tăng chi phí thì xí nghiệp nên:",
+            "options": [
+              "Cần có thêm thông tin để có thể trả lời",
+              "Giảm bớt số giờ máy để tăng thêm số giờ công lao động",
+              "Giảm bớt số lượng lao động để tăng thêm số lượng vốn",
+              "Giữ nguyên số lượng lao động và số lượng vốn nhưng phải cải tiến kỹ thuật"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 33] Cho hàm sản xuất Q = (2L^3)/3 - 4L^2 -10L. Nên sử dụng L trong khoảng nào là hiệu quả nhất:",
+            "options": [
+              "0→5",
+              "3→7",
+              "0→3",
+              "3→5"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 34] Qui luật năng suất biên giảm dần là cách giải thích tốt nhất cho hình dạng của đường:",
+            "options": [
+              "Chi phí trung bình dài hạn",
+              "Chi phí biên ngắn hạn và dài hạn",
+              "Chi phí trung bình ngắn hạn",
+              "Tất cả các câu trên đều sai"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 35] Tìm câu sai trong các câu sau đây:",
+            "options": [
+              "Khi MC giảm thì AVC cũng giảm",
+              "Khoảng cách giữa AC và AFC sẽ giảm khi doanh nghiệp tăng sản lượng",
+              "Đường AFC không chịu tác động của qui luật năng suất biên giảm dần",
+              "Các đường AC và AVC đều chịu ảnh hưởng của qui luật năng suất biên giảm dần"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 36] Đường MC cắt",
+            "options": [
+              "Các đường ATC, AVC, AFC tại điểm cực tiểu của mỗi đường",
+              "Các đường ATC, AFC tại điểm cực tiểu của mỗi đường",
+              "Các đường AVC, AFC tại điểm cực tiểu của mỗi đường",
+              "Các đường ATC, AVC tại điểm cực tiểu của mỗi đường"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 37] Cùng một số vốn đầu tư, nhà đầu tư dự kiến lợi nhuận kế toán của 3 phương án A,B,C, lần lượt là 100 triệu, 50 triệu, 20 triệu, nếu phương án B được lựa chọn thì lợi nhuận kinh tế đạt được là:",
+            "options": [
+              "50 triệu",
+              "-50 triệu",
+              "100 triệu",
+              "Các câu trên đều sai."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 38] Phát biểu nào dưới đây không đúng:",
+            "options": [
+              "Để khuyến khích ngành sản xuất X, Nhà nước nên đánh thuế các hàng hóa nhập ngoại có thể thay thế cho X.",
+              "Với một loại hàng hóa có tỷ trọng phần chi tiêu trong ngân sách gia đình rất cao thì khi giá tăng 5%, lượng cầu sẽ giảm nhiều hơn 5%",
+              "Trong ngắn hạn, chi phí về bao bì sản phẩm là một khoản chi phí cố định.",
+              "Với một mặt hàng cấp thấp, khi thu nhập giảm thì cầu về nó sẽ tăng."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 39] Đường đẳng ích biểu thị tất cả những phối hợp tiêu dùng giữa hai loại sản phẩm mà người tiêu dùng:",
+            "options": [
+              "Đạt được mức hữu dụng như nhau",
+              "Đạt được mức hữu dụng giảm dần",
+              "Sử dụng hết số tiền mà mình có",
+              "Đạt được mức hữu dụng tăng dần"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 40] Đường ngân sách của một người tiêu thụ có dạng : Y = - 3X + 100. Nếu giá sản phẩm X là 60, vậy thu nhập của người tiêu thụ:",
+            "options": [
+              "4000",
+              "2000",
+              "1000",
+              "8000"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 41] Tỷ lệ thay thế biên giữa 2 sản phẩm X và Y (MRSxy) thể hiện:",
+            "options": [
+              "Độ dốc của đường ngân sách",
+              "Tỷ lệ đánh đổi giữa 2 sản phẩm trong tiêu dùng khi tổng hữu dụng không đổi",
+              "Tỷ giá giữa 2 sản phẩm",
+              "Tỷ lệ đánh đổi giữa 2 sản phẩm trên thị trường"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 42] Tìm câu đúng trong các câu sau đây:",
+            "options": [
+              "Đường tiêu thụ thu nhập là một đường tập hợp những phối hợp tối đa hóa hữu dụng khi giá cả thay đổi trong điều kiện các yếu tố khác không đổi",
+              "Đường tiêu thụ giá cả là một đường tập hợp những phối hợp tối đa hóa hữu dụng khi thu nhập thay đổi trong điều kiện các yếu tố khác không đổi",
+              "Thặng dư tiêu dùng trên thị trường là phần diện tích nằm bên dưới giá thi trường và bên trên đường cung thị trường.",
+              "Các câu trên đều sai"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 43] Đường tiêu thụ giá cả là đường biểu thị mối quan hệ giữa:",
+            "options": [
+              "Thu nhập và số lượng sản phẩm được mua.",
+              "Giá sản phẩm và thu nhập của người tiêu thụ.",
+              "Giá sản phẩm và số lượng sản phẩm được mua.",
+              "Giá của sản phẩm này và lượng của sản phẩm bổ sung cho nó."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 44] Hàm hữu dụng của một người tiêu thụ đối với 2 sản phẩm X và Y được cho như sau; TU = X (Y - 1). Thu nhập của người tiêu thụ là 1.000.đ dùng để mua 2 sản phẩm này với đơn giá của X là 10đ/sp, của Y là 10đ/sp, tổng số hữu dụng tối đa là:",
+            "options": [
+              "2540,25",
+              "2425,50",
+              "2450,25",
+              "Không có câu nào đúng."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 45] Trên thị trường của sản phẩm X có 2 người tiêu thụ A và B với hàm số cầu:qA = 13000 - 10P, qB = 26000 - 20P . Nếu giá thị trường là 1000 thì thặng dư tiêu dùng trên thị trường là",
+            "options": [
+              "675.000",
+              "2.700.000",
+              "1.350.000",
+              "Không có câu nào đúng"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 46] Tỷ lệ thay thế biên của 2 sản phẩm X và Y giảm dần, điều đó chứng tỏ rằng đường cong bàng quan (đẳng ích) của 2 sản phẩm có dạng:",
+            "options": [
+              "Mặt lõm hướng về gốc tọa độ",
+              "Mặt lồi hướng về gốc tọa độ.",
+              "Là đường thẳng dốc xuống dưới từ trái sang phải.",
+              "Không có câu nào đúng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 47] Các hệ thống kinh tế giải quyết các vấn đề cơ bản :sản xuất cái gì? số lượng bao nhiêu? sản xuất như thế nào? sản xuất cho ai? xuất phát từ đặc điểm:",
+            "options": [
+              "Nhu cầu của xã hội",
+              "Tài nguyên có giới hạn.",
+              "Nguồn cung của nền kinh tế.",
+              "Đặc điểm tự nhiên"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 48] Một quốc gia có lợi thế so sánh trong việc sản xuất một sản phẩm nếu mức giá trên thế giới:",
+            "options": [
+              "Cao hơn mức giá nội địa",
+              "Ngang bằng với mức giá nội địa",
+              "Thấp hơn mức giá nội địa",
+              "Không có đáp án nào đúng"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 49] Chọn lựa tại một điểm không nằm trên đường giới hạn khả năng sản xuất là:",
+            "options": [
+              "Không thể thực hiện được hoặc thực hiện được nhưng nền kinh tế hoạt động không hiệu quả",
+              "Thực hiện được và nền kinh tế hoạt động hiệu quả",
+              "Không thể thực hiện được",
+              "Thực hiện được nhưng nền kinh tế hoạt động không hiệu quả"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0102 - Câu 50] Thị trường cho bởi (D): P = 20 – 0,1Q và (S): P=5+0,2Q. Nếu đặt giá P = 10 thì xảy ra:",
+            "options": [
+              "Thiếu hụt 70",
+              "Thiếu hụt 75",
+              "Dư thừa 70",
+              "Dư thừa 75 ĐÁP ÁN ĐỀ 102 1D 2B 3B 4B 5B 6D 7C 8C 9C 10B 11A 12C 13B 14D 15C 16D 17B 18D 19A 20D 21B 22C 23D 24A 25A 26B 27A 28D 29D 30B 31C 32B 33D 34C 35B 36D 37B 38C 39A 40B 41B 42D 43C 44C 45C 46B 47B 48A 49A 50B BỘ GIÁO DỤC VÀ ĐÀO TẠO ĐỀ THI KẾT THÚC HỌC TRƯỜNG ĐẠI HỌC KINH TẾ PHẦN NĂM 2025 TP.HCM ⸻⸻KHOA KINH TẾ⸻⸻ HỌC PHẦN: KINH TẾ VI MÔ LỚP: ĐHCQ_K51 ĐỀ CHUNG KHÓA 50 THỜI GIAN LÀM BÀI: 75 PHÚT MÃ ĐỀ: 0103"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 1] Cho hàm sản xuất Q = √K.L. Đây là hàm sản xuất có:",
+            "options": [
+              "Năng suất tăng dần theo qui mô",
+              "Năng suất giảm dần theo qui mô",
+              "Không thể xác định được",
+              "Năng suất không đổi theo qui mô"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 2] Độ dốc của đường đẳng phí phản ánh:",
+            "options": [
+              "Tập hợp tất cả các kết hợp giữa vốn và lao động mà doanh nghiệp có thể mua với mức tổng chi phí và giá cả của các đầu vào đã cho",
+              "Tỷ lệ thay thế kỹ thuật biên của hai đầu vào",
+              "Năng suất biên giảm dần",
+              "Chi phí cơ hội của việc mua thêm một đơn vị đầu vào với mức tổng chi phí và giá cả của các đầu vào đã cho"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 3] Đường chi phí trung bình dài hạn LAC có dạng chữ U do:",
+            "options": [
+              "Năng suất tăng dần theo qui mô, sau đó giảm dần theo qui mô",
+              "Năng suất giảm dần theo qui mô, sau đó tăng dần theo qui mô",
+              "Lợi thế kinh tế của sản xuất qui mô lớn",
+              "Năng suất trung bình tăng dần"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 4] AC bằng 6 khi sản xuất 100 sản phẩm. MC không đổi và luôn bằng 2. Vậy TC để sản xuất 70 sản phẩm là :",
+            "options": [
+              "450",
+              "140",
+              "540",
+              "460"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 5] Qui luật năng suất biên giảm dần là cách giải thích tốt nhất cho hình dạng của đường:",
+            "options": [
+              "Chi phí trung bình dài hạn",
+              "Chi phí trung bình ngắn hạn",
+              "Chi phí biên ngắn hạn và dài hạn",
+              "Tất cả các câu trên đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 6] Phát biểu nào sau đây không đúng:",
+            "options": [
+              "Khi chi phí trung bình giảm dần thì chi phí biên cũng giảm dần",
+              "Khi chi phí trung bình tăng dần thì chi phí biên cũng tăng dần",
+              "Khi chi phí biên giảm dần thì chi phí trung bình cũng giảm dần",
+              "Khi sản lượng tăng thì chi phí cố định trung bình giảm dần"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 7] Hàm tổng chi phí sản xuất của một doanh nghiệp như sau: TC = Q 2 + 40 Q + 10.000, chi phí trung bình ở mức sản lượng 1000 sp là:",
+            "options": [
+              "1050",
+              "1.040",
+              "2040",
+              "Các câu trên đều sai."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 8] Trong mô hình dòng luân chuyển:",
+            "options": [
+              "Các doanh nghiệp là người mua trên thị trưởng hàng hoá và là người bán trên thị trưởng yếu tố",
+              "Các doanh nghiệp luôn trao đổi hàng hoá lấy tiền",
+              "Các hộ gia đình luôn trao đổi tiền lấy hàng hoá",
+              "Các hộ gia đình là người bán trên thị trường yếu tố và là người mua trên thị trưởng hàng hoá"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 9] Hiện nay chiến lược cạnh tranh chủ yếu của các xí nghiệp độc quyền nhóm là: a Cạnh tranh về quảng cáo và các dịch vụ hậu mãi",
+            "options": [
+              "Cạnh tranh về quảng cáo và các dịch vụ hậu mãi",
+              "Cạnh tranh về sản lượng",
+              "Cạnh tranh về giá cả",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 10] Trong thị trường cạnh tranh độc quyền, trong ngắn hạn thì doanh nghiệp có thể:",
+            "options": [
+              "Luôn thua lỗ",
+              "Luôn có lợi nhuận kinh tế",
+              "Luôn có lợi nhuận bằng không (hòa vốn)",
+              "Có lợi nhuận kinh tế hay thua lỗ"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 11] Các doanh nghiệp độc quyền nhóm hợp tác công khai hình thành nên một tổ chức hoạt động theo phương thức của một doanh nghiệp",
+            "options": [
+              "Cạnh tranh hoàn toàn",
+              "Độc quyền hoàn toàn",
+              "Cạnh tranh độc quyền",
+              "Cả 3 câu trên đều đúng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 12] Đặc điểm cơ bản của ngành cạnh tranh độc quyền là:",
+            "options": [
+              "Có nhiều doanh nghiệp sản xuất ra những sản phẩm có thể dễ thay thế cho nhau",
+              "Mỗi doanh nghiệp chỉ có khả năng hạn chế ảnh hưởng tới giá cả sản phẩm của mình",
+              "Cả hai câu đều sai",
+              "Cả hai câu đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 13] Trong mô hình doanh nghiệp độc quyền nhóm có ưu thế về quy mô sản xuất, doanh nghiệp có ưu thế có thể quyết định sản lượng theo cách",
+            "options": [
+              "Cạnh tranh hoàn toàn",
+              "Độc quyền hoàn toàn",
+              "Cả a và b đều đúng",
+              "Cả a và b đều sai"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 14] Trong lý thuyết trò chơi, khi một trong các doanh nghiệp độc quyền nhóm tham gia thị trường, âm thầm gia tăng sản lượng để đạt lợi nhuận cao hơn sẽ dẫn đến",
+            "options": [
+              "Các doanh nghiệp khác sẽ gia tăng sản lượng",
+              "Giá sản phẩm sẽ giảm",
+              "Lợi nhuận của các doanh nghiệp sẽ giảm",
+              "Cả 3 câu trên đều đúng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 15] Giá sàn do chính phủ tạo ra thường được áp dụng cho",
+            "options": [
+              "Giúp đỡ người sản xuất",
+              "Dịch chuyển đường cung sang phải",
+              "Nâng cao nguồn thu từ thuế",
+              "Giúp đỡ người tiêu dùng"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 16] Kinh tế học được định nghĩa tốt nhất nghiên cứu về:",
+            "options": [
+              "Làm thế nào để điều hành một doanh nghiệp có loại nhất",
+              "Có dự đoán lạm phát thất nghiệp và có giá cổ phiếu",
+              "Cách xã hội quản lý các nguồn tài nguyên khan hiếm của mình",
+              "Làm thế nào Chính phủ có thể ngăn chặn các tác hại từ tư lợi không được kiểm soát"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 17] Giả sử lượng cầu về bia tươi giảm từ 103.000 lít/tuần xuống 97.000 lít/tuần do giá tăng 20%. Co giãn của cầu theo giá là:",
+            "options": [
+              "-0.6",
+              "1,97",
+              "-6",
+              "-0,3"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 18] Khái niệm nào sau đây không thể lí giải bằng đường giới hạn khả năng sản xuất (PPF)",
+            "options": [
+              "Quy luật chi phí cơ hội tăng dần.",
+              "Chi phí cơ hội",
+              "Sự khan hiếm.",
+              "Cung cầu."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 19] Trong dài hạn của thị trường cạnh tranh hoàn toàn, khi các xí nghiệp gia nhập hoặc rời bỏ ngành sẽ dẫn đến tác động",
+            "options": [
+              "Giá cả sản phẩm trên thị trường thay đổi",
+              "Chi phí sản xuất của xí nghiệp sẽ thay đổi",
+              "Cả a và b đều sai",
+              "Cả a và b đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 20] Một doanh nghiệp cạnh tranh hoàn toàn có hàm tổng chi phí: TC = Q^2 + 300Q +100.000 , Nếu giá thị trường là 1100 thì thặng dư sản xuất của doanh nghiệp:",
+            "options": [
+              "160.000",
+              "320.000",
+              "400.000",
+              "Các câu trên đều sai."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 21] Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn: LTC = Q^2 +100, mức sản lượng cân bằng dài hạn của doanh nghiệp:",
+            "options": [
+              "10",
+              "110",
+              "100",
+              "8"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 22] Hàm số cung cầu của một thị trường cạnh tranh hoàn toàn như sau: (S) P = Q/20 +10, (D) P = - Q/60 + 20, nếu chính phủ đánh thuế vào sản phẩm 2 đ/sp , thì tổn thất vô ích của xã hội là:",
+            "options": [
+              "60",
+              "30",
+              "240",
+              "Các câu trên đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 23] Trên thị trường của sản phẩm X có 100 người mua và 50 người bán, hàm số cầu của mỗi người mua là như nhau có dạng: P = - q/2 + 20, những người bán có hàm tổng chi phí như nhau: TC = q^2 + 2q + 40 .Gía cả cân bằng trên thị trường:",
+            "options": [
+              "16,4",
+              "7,2",
+              "18",
+              "Các câu trên đều sai."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 24] Điều nào sau đây không phải là điều kiện cho tình trạng cân bằng dài hạn của doanh nghiệp cạnh tranh hoàn toàn:",
+            "options": [
+              "Lợi nhuận kinh tế bằng 0.",
+              "Lượng cung và lượng cầu thị trường bằng nhau.",
+              "Các doanh nghiệp ở trạng thái tối đa hóa lợi nhuận.",
+              "Thặng dư sản xuất bằng 0"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 25] Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn:LTC = Q^2 + 64, mức giá cân bằng dài hạn:",
+            "options": [
+              "64",
+              "8",
+              "32",
+              "16"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 26] Điều kiện cân bằng dài hạn của một thị trường cạnh tranh hoàn toàn:",
+            "options": [
+              "LMC = SMC = MR = P",
+              "Quy mô sản xuất của doanh nghiệp là quy mô sản xuất tối ưu",
+              "SAC min = LAC min",
+              "Các câu trên đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 27] Doanh nghiệp độc quyền bán phân chia khách hàng thành 2 nhóm, cho biết phương trình đường cầu của 2 nhóm này lần lượt là: Q1 = 100 - (2/3)P1; Q2 = 160 - (4/3)P2; tổng chi phí sản xuất của doanh nghiệp độc quyền TC = 30Q + 100. Để đạt mục tiêu tối đa hoá lợi nhuận, và không thực hiện chính sách phân biệt giá, thì mức giá và sản lượng (P và Q) chung trên 2 thị trường lúc này là:",
+            "options": [
+              "P = 80; Q = 100",
+              "P = 90; Q = 40",
+              "P = 75; Q = 60",
+              "tất cả đều sai."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 28] Trong ngắn hạn của thị trường độc quyền hoàn toàn, câu nào sau đây chưa thể khẳng định:",
+            "options": [
+              "Doanh nghiệp kinh doanh luôn có lợi nhuận.",
+              "Đường MC luôn luôn cắt AC tại AC min",
+              "Doanh thu cực đại khi MR = 0",
+              "Để có lợi nhuận tối đa luôn cung ứng tại mức sản lượng có cầu co giãn nhiều"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 29] Một doanh nghiệp độc quyền hoàn toàn có hàm số cầu thị trường có dạng:P = -Q + 2400.Ở mức sản lượng tối đa hóa lợi nhuận có hệ số co giãn của cầu theo giá là -3, chi phí biên là 10.Vậy giá bán ở mức sản lượng tối đa hóa lợi nhuận:",
+            "options": [
+              "10",
+              "20",
+              "15",
+              "Các câu trên đều sai"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 30] Các nhà kinh tế học phân loại đường cầu hay độ co giãn của chúng ngoại trừ:",
+            "options": [
+              "Cầu co giãn đơn vị",
+              "Cầu co giãn",
+              "Cầu tăng theo giá",
+              "Cầu không co giãn"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 31] Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q^2 - 5Q +100, hàm số cầu thị trường có dạng:P = - 2Q + 55. Ở mức sản lượng 13,75 sp thì doanh nghiệp:",
+            "options": [
+              "Tối đa hóa lợi mhuận",
+              "Tối đa hóa doanh thu.",
+              "Tối đa hóa sản lượng mà không bị lỗ.",
+              "Các câu trên đều sai."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 32] Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = (Q^2) /6 +30 Q + 15.000, hàm số cầu thị trường có dạng:P = - Q/4 + 280, nếu chính phủ đánh thuế lợi tức 10.000đ, lợi nhuận còn lại của xí nghiệp là:",
+            "options": [
+              "12.500",
+              "22.500",
+              "32.500",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 33] Trong dài hạn của thị trường độc quyền hoàn toàn, sản lượng và quy mô sản xuất của doanh nghiệp phụ thuộc vào:",
+            "options": [
+              "Điều kiện sản xuất của doanh nghiệp.",
+              "Nhu cầu thị trường của người tiêu thụ.",
+              "Cả a và b đều sai.",
+              "Cả a và b đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 34] Một doanh nghiệp độc quyền hoàn toàn có nhiều cơ sở sản xuất,để có chi phí sản xuất thấp nhất thì doanh nghiệp phân phối sản lượng cho các cơ sở theo nguyên tắc:",
+            "options": [
+              "MR1 = MR2 =........= MR",
+              "AR1 = AR2 = .........= AR",
+              "AC 1= AC 2 =.........=AC",
+              "Các câu trên đều sai."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 35] Nhân tố nào sau đây không làm dịch chuyển đường cầu xe hơi Toyota:",
+            "options": [
+              "Thu nhập dân chúng tăng.",
+              "Giá xăng tăng 50%.",
+              "Giá xe hơi Toyota giảm.",
+              "Giá xe hơi Ford giảm"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 36] Khi thu nhập dân chúng tăng lên, các nhân tố khác không thay đổi. Giá cả & số lượng cân bằng mới của loại hàng hóa thứ cấp (hàng xấu) sẽ:",
+            "options": [
+              "Giá thấp hơn và số lượng lớn hơn.",
+              "Giá cao hơn và số lượng không đổi.",
+              "Giá cao hơn và số lượng nhỏ hơn.",
+              "Giá thấp hơn và số lượng nhỏ hơn."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 37] Xét hàm số cầu sản phẩm X dạng tuyến tính như sau: Qx = 200 - 2Px + 0,5Py + 0,1I. Tham số -2 đứng trước Px là:",
+            "options": [
+              "Tham số biễu thị mức thay đổi của Qx khi Px thay đổi một đơn vị.",
+              "Tham số biễu thị mức thay đổi của Px khi Qx thay đổi 2 đơn vị.",
+              "Tham số biễu thị mức thay đổi của Px khi Qx thay đổi một đơn vị.",
+              "Tham số biễu thị quan hệ giữa Px với Qx."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 38] Khi thu nhập của người tiêu thụ tăng lên, lượng cầu của sản phẩm Y giảm xuống, với các yếu tố khác không đổi, điều đó cho thấy sản phẩm Y là :",
+            "options": [
+              "Hàng thiết yếu.",
+              "Hàng thông thường.",
+              "Hàng xa xỉ",
+              "Hàng cấp thấp."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 39] Trường hợp nào sau đây làm cho đường cung xe gắn máy dịch chuyển sang trái: a Gía xe gắn máy tăng.",
+            "options": [
+              "Gía xe gắn máy tăng.",
+              "Gía xăng tăng.",
+              "Thu nhập của người tiêu diùng tăng.",
+              "Không có câu nào đúng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 40] Gỉa sử hàm số cầu thị trường của một loại nông sản:Qd = - 2P + 80, và lượng cung nông sản trong mùa vụ là 50 sp.Nếu chính phủ trợ cấp cho người sản xuất là 2 đvt/sp thì tổng doanh thu của họ trong mùa vụ này là:",
+            "options": [
+              "850",
+              "750",
+              "950",
+              "Không có câu nào đúng."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 41] Một công ty bán 2 sản phẩm có hệ số co giãn của cầu theo giá lần lượt là -1 và - 2. Nếu công ty giảm giá bán cả 2 sản phẩm này 10% thì doanh thu của công ty sẽ:",
+            "options": [
+              "tăng",
+              "giảm",
+              "tăng 20%",
+              "giảm 20%"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 42] Mặt hàng X có độ co giãn cầu theo giá là Ed = - 2, khi giá của X tăng lên trong điều kiện các yếu tố khác không đổi ,thì lượng cầu của mặt hàng Y sẽ:",
+            "options": [
+              "Giảm xuống",
+              "Tăng lên.",
+              "Không thay đổi",
+              "Các câu trên đều sai."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 43] Ông A đã chi hết thu nhập để mua hai sản phẩm X và Y với số lượng tương ứng là x và y. Với phương án tiêu dùng hiện tại thì: MUx / Px < MUy / Py. Để đạt tổng lợi ích lớn hơn Ông A sẽ điều chỉnh phương án tiêu dùng hiện tại theo hướng:",
+            "options": [
+              "Mua sản phẩm Y nhiều hơn và mua sản phẩm X với số lượng như cũ.",
+              "Mua sản phẩm X ít hơn và mua sản phẩm Y nhiều hơn.",
+              "Mua sản phẩm X nhiều hơn và mua sản phẩm Y ít hơn.",
+              "Mua sản phẩm X ít hơn và mua sản phẩm Y với số lượng như cũ."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 44] Thặng dư tiêu dùng trên thị trường là:",
+            "options": [
+              "Chênh lệch giữa tổng số tiền tối đa mà người tiêu dùng sẵn lòng trả với tổng số tiền thực trả cho sản phẩm",
+              "Là diện tích nằm phía dưới đường cầu và trên đường giá cân bằng",
+              "a và b đều đúng",
+              "a sai, b đúng"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 45] Một người dành một khoản thu nhập I = 600 ngàn đồng, chi tiêu hết cho 2 loại sản phẩm X và Y với P X = 10 ngàn đồng/sp; P Y = 30ngàn đồng/sp, hàm tổng lợi ích (hữu dụng) của người này phụ thuộc vào số lượng X và Y tiêu dùng TU(x,y) = 2xy. Tại phương án tiêu dùng tối ưu, tổng hữu dụng là:",
+            "options": [
+              "TU(x,y) = 300",
+              "TU(x,y) = 600",
+              "TU(x,y) = 2400",
+              "TU(x,y) = 1200"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 46] Đường Engel thể hiện mối quan hệ giữa hai biến số sau:",
+            "options": [
+              "Lượng cầu một hàng hoá và thu nhập của người tiêu dùng",
+              "Lượng cầu một hàng hoá và giá của mặt hàng khác",
+              "Lượng cầu một hàng hoá và giá của chính nó.",
+              "a, b và c đều đúng"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 47] Giả sử người tiêu dùng dành hết thu nhập I để mua 2 loại hàng hoá X, Y với đơn giá là P X , P Y và số lượng là x, y và đạt được lợi ích tối đa có",
+            "options": [
+              "MU X *P X + MU Y *P Y = I",
+              "MU X *P X = MU Y *P Y",
+              "MU X /P X = MU Y /P Y",
+              "MU X /P Y = MU Y /P X"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 48] Tỷ lệ thay thế biên giữa 2 sản phẩm X và Y (MRSxy) thể hiện:",
+            "options": [
+              "Độ dốc của đường ngân sách",
+              "Tỷ gía giữa 2 sản phẩm",
+              "Tỷ lệ đánh đổi giữa 2 sản phẩm trong tiêu dùng khi tổng hữu dụng không đổi",
+              "Tỷ lệ đánh đổi giữa 2 sản phẩm trên thị trường"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 49] Đường biểu diễn các phối hợp khác nhau về số lượng của hai sản phẩm cùng đem lại cho một mức lợi ích như nhau cho người tiêu dùng được gọi là:",
+            "options": [
+              "Đường ngân sách",
+              "Đường cầu",
+              "Đường đẳng ích",
+              "Đường đẳng lượng"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0103 - Câu 50] Khi thu nhập của ngừoi tiêu thụ tăng lên, lượng cầu của sản phẩm Y tăng, với các yếu tố khác không đổi điều đó cho thấy sản phẩm Y là:",
+            "options": [
+              "Hàng xa xỉ",
+              "Hàng thiết yếu",
+              "Hàng cấp thấp",
+              "Hàng thông thường. ĐÁP ÁN ĐỀ 103 1D 2D 3A 4C 5B 6A 7A 8D 9A 10D 11B 12D 13C 14D 15A 16C 17D 18D 19D 20A 21A 22B 23C 24D 25D 26D 27A 28A 29C 30C 31B 32A 33D 34D 35C 36D 37A 38D 39D 40A 41A 42B 43B 44C 45B 46A 47C 48C 49C 50D BỘ GIÁO DỤC VÀ ĐÀO TẠO ĐỀ THI KẾT THÚC HỌC TRƯỜNG ĐẠI HỌC KINH TẾ PHẦN NĂM 2025 TP.HCM ⸻⸻KHOA KINH TẾ⸻⸻ HỌC PHẦN: KINH TẾ VI MÔ LỚP: ĐHCQ_K51 ĐỀ CHUNG KHÓA 50 THỜI GIAN LÀM BÀI: 75 PHÚT MÃ ĐỀ: 0104"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 1] Phát biểu nào sau đây không đúng:",
+            "options": [
+              "Sự can thiệp của chính phủ vào nền kinh tế như thế nào thuộc về kinh tế học chuẩn tắc.",
+              "Vấn đề lạm phát của nền kinh tế thuộc về kinh tế vĩ mô.",
+              "Trên thị trường, giá cả của hàng hóa là do người bán quyết định.",
+              "Hiệu quả trong việc sử dụng tài nguyên là phải sản xuất ra những sản phẩm sao cho thỏa mãn nhu cầu của xã hội và nằm trên đường giới hạn khả năng sản xuất."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 2] Qui luật nào sau đây quyết định dạng của đường giới hạn khả năng sản xuất?",
+            "options": [
+              "Qui luật cung",
+              "Qui luật năng suất biên giảm dần",
+              "Qui luật cung - cầu",
+              "Qui luật cầu"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 3] Cách thức chi tiêu của người tiêu thụ để tối đa thỏa mãn.Vấn đề này thuộc về:",
+            "options": [
+              "Kinh tế vi mô,chuẩn tắc",
+              "Kinh tế tế vi mô, thực chứng",
+              "Kinh tế vĩ mô, thực chứng.",
+              "Kinh tế vĩ mô, chuẩn tắc."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 4] Chính phủ các nước hiện nay có các giải pháp kinh tế khác nhau trước tình hình suy thoái kinh tế hiện nay, vấn đề này thuộc về:",
+            "options": [
+              "Kinh tế vi mô, chuẩn tắc",
+              "Kinh tế vĩ mô, thực chứng",
+              "Kinh tế vĩ mô, chuẩn tắc",
+              "Kinh tế vi mô, thực chứng"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 5] Mặt hàng X có độ co giãn cầu theo giá là Ed = - 2, khi giá của X tăng lên trong điều kiện các yếu tố khác không đổi, thì lượng cầu của mặt hàng Y sẽ?",
+            "options": [
+              "Không thay đổi",
+              "Tăng lên.",
+              "Giảm xuống",
+              "Các câu trên đều sai."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 6] Trường hợp nào sau đây làm đường cầu của thép dịch chuyển về bên trái:",
+            "options": [
+              "Chính phủ tăng thuế vào mặt hàng thép.",
+              "Thu nhập của công chúng tăng.",
+              "Giá thép tăng mạnh",
+              "Không có câu nào đúng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 7] Tại điểm A trên đường cung có mức giá P = 10, Q = 20, Es = 0,5, hàm số cung là hàm tuyến tính có dạng:",
+            "options": [
+              "P = Q + 10",
+              "P = Q - 10",
+              "P = Q + 20",
+              "Các câu trên đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 8] Câu phát biểu nào sau đây không đúng:",
+            "options": [
+              "Hệ số co giãn cầu theo giá ở các điểm khác nhau trên đường cầu thì khác nhau.",
+              "Độ co giãn cầu theo giá phụ thuộc vào các yếu tố như là sở thích, thị hiếu của người tiêu thụ, tính chất thay thế của sản phẩm.",
+              "Đối với sản phẩm có cầu hoàn toàn không co giãn thì người tiêu dùng sẽ gánh chịu toàn bộ tiền thuế đánh vào sản phẩm.",
+              "Trong phần đường cầu co giãn nhiều, giá cả và doanh thu đồng biến"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 9] Câu phát biểu nào sau đây đúng trong các câu sau đây:",
+            "options": [
+              "Hệ số co giãn cầu theo thu nhập đối với hàng xa xỉ lớn hơn 1.",
+              "Hệ số co giãn chéo của 2 sản phẩm thay thế là âm.",
+              "Hệ số co giãn tại 1 điểm trên đường cầu luôn luôn lớn hơn 1.",
+              "Hệ số co giãn cầu theo thu nhập của hàng thông thường là âm."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 10] Hàm số cầu cà phê vùng Tây nguyên hằng năm được xác định là: Qd = 480.000 - 0,1P. [đvt: P($/tấn), Q(tấn)]. Sản lượng cà phê năm trước Qs 1 = 270 000 tấn. Sản lượng cà phê năm nay Qs 2 = 280 000 tấn. Giá cà phê năm trước (P 1) & năm nay (P 2) trên thị trường là:",
+            "options": [
+              "P 1 = 2 000 000 & P 2 = 2 100 000",
+              "P 1 = 2 100 000 & P 2 = 2 000 000",
+              "P 1 = 2 100 000 & P 2 = 1 950 000",
+              "Các câu kia đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 11] Nếu tivi SONY giảm giá 10%, các yếu tố khác không đổi. lượng cầu ti vi JVC giảm 20% thì độ co giãn chéo của cầu theo giá là:",
+            "options": [
+              "- 1,5",
+              "2",
+              "3",
+              "0,75"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 12] Một sản phẩm có hàm số cầu thị trường và hàm số cung thị trường lần lượt là QD = -2P + 200 và QS = 2P - 40. Bạn dự báo giá của sản phẩm này trên thị trường là:",
+            "options": [
+              "P = 60 $",
+              "P = 40 $",
+              "P = 80 $",
+              "P = 100 $"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 13] Một xí nghiệp đang sử dụng kết hợp 100 giờ công lao động, đơn giá 1 USD/giờ và 50 giờ máy, đơn giá 2,4USD/giờ để sản xuất sản phẩm X. Hiện nay năng suất biên của lao động MP_L = 3đvsp và năng suất biên của vốn MP_K = 6đvsp. Để tăng sản lượng mà không cần tăng chi phí thì xí nghiệp nên:",
+            "options": [
+              "Giảm bớt số lượng lao động để tăng thêm số lượng vốn",
+              "Giảm bớt số giờ máy để tăng thêm số giờ công lao động",
+              "Cần có thêm thông tin để có thể trả lời",
+              "Giữ nguyên số lượng lao động và số lượng vốn nhưng phải cải tiến kỹ thuật"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 14] Độ dốc của đường đẳng phí là:",
+            "options": [
+              "Tỷ số giá cả của 2 yếu tố sản xuất.",
+              "Tỷ lệ thay thế kỹ thuật biên của 2 yếu tố sản xuất.",
+              "Tỷ số năng suất biên của 2 yếu tố sản xuất.",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 15] Một xí nghiệp sử dụng hai yếu tố sản xuất vốn (K), lao động (L), để sản xuất một loại sản phẩm X, phối hợp tối ưu của hai yếu tố sản xuất phải thỏa mãn:",
+            "options": [
+              "K=L",
+              "MPK / PK = MPL / PL",
+              "MPK = MPL",
+              "MPK /PL = MPL / PK"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 16] Phát biểu nào sau đây không đúng:",
+            "options": [
+              "Khi sản lượng tăng thì chi phí cố định trung bình giảm dần",
+              "Khi chi phí biên giảm dần thì chi phí trung bình cũng giảm dần",
+              "Khi chi phí trung bình giảm dần thì chi phí biên cũng giảm dần",
+              "Khi chi phí trung bình tăng dần thì chi phí biên cũng tăng dần"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 17] Qui luật năng suất biên giảm dần là cách giải thích tốt nhất cho hình dạng của đường:",
+            "options": [
+              "Chi phí biên ngắn hạn và dài hạn",
+              "Chi phí trung bình dài hạn",
+              "Chi phí trung bình ngắn hạn",
+              "Tất cả các câu trên đều sai"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 18] Phát biểu nào sau đây đúng với khái niệm ngắn hạn trong messages.downloaded_by kinh tế học:",
+            "options": [
+              "Tất cả các yếu tố sản xuất đều thay đổi.",
+              "Thời gian ngắn hơn 1 năm.",
+              "Doanh nghiệp có thể thay đổi quy mô sản xuất.",
+              "Doanh nghiệp có thể thay đổi sản lượng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 19] Hai đường chi phí trung bình ngắn hạn (SAC) và chi phí trung bình dài hạn tiếp xúc với nhau tại sản lượng Q. Vậy tại Q:",
+            "options": [
+              "SMC= LMC = SAC = LAC",
+              "SMC= LMC > SAC = LAC",
+              "SMC= LMC < SAC = LAC",
+              "Các trường hợp trên đều có thể"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 20] Hàm tổng chi phí sản xuất của một doanh nghiệp như sau: TC = Q^2 + 20Q + 40.000, mức sản lượng tối ưu của doanh nghiệp tại đó có chi phí trung bình:",
+            "options": [
+              "420",
+              "120",
+              "220",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 21] Đối với doanh nghiệp, khi tăng sản lượng tổng lợi nhuận tăng, cho biết:",
+            "options": [
+              "Doanh thu biên lớn hơn chi phí biên.",
+              "Doanh thu biên nhỏ hơn chi phí biên.",
+              "Doanh thu biên bằng chi phí biên.",
+              "Các câu trên đều sai."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 22] Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn: LTC = Q^2 + 64, mức giá cân bằng dài hạn:",
+            "options": [
+              "64",
+              "32",
+              "16",
+              "8"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 23] Điều nào sau đây không phải là điều kiện cho tình trạng cân bằng dài hạn của doanh nghiệp cạnh tranh hoàn toàn:",
+            "options": [
+              "Thặng dư sản xuất bằng 0",
+              "Lượng cung và lượng cầu thị trường bằng nhau.",
+              "Lợi nhuận kinh tế bằng 0.",
+              "Các doanh nghiệp ở trạng thái tối đa hóa lợi nhuận."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 24] Tìm câu không đúng trong các câu sau đây:",
+            "options": [
+              "Trong dài hạn của thị trường cạnh tranh hoàn toàn các xí nghiệp không có lợi nhuận kinh tế.",
+              "Mức sản lượng tối đa hóa lợi nhuận của xí nghiệp cạnh tranh hoàn toàn tại đó MC = P.",
+              "Trong thị trường cạnh tranh hoàn toàn, xí nghiệp có thể thay đổi giá cả.",
+              "Tổng doanh thu của xí nghiệp cạnh tranh hoàn toàn là một đường thẳng xuất phát từ gốc tọa độ."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 25] Đối với doanh nghiệp, khi tăng sản lượng tổng lợi nhuận bị giảm, cho biết:",
+            "options": [
+              "Doanh thu biên lớn hơn chi phí biên.",
+              "Doanh thu biên bằng chi phí biên.",
+              "Doanh thu biên nhỏ hơn chi phí biên.",
+              "Các câu trên đều sai."
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 26] Cho biết số liệu về chi phí sản xuất của một doanh nghiệp cạnh tranh hoàn toàn như sau. Điểm hòa vốn và điểm đóng cửa sản xuất của doanh nghiệp là những điểm tương ứng với các mức sản lượng: Q: (0 10 12 14 16 18 20) TC: (80 115 130 146 168 200 250)",
+            "options": [
+              "Q = 10 và Q = 14",
+              "Q = 12 và Q = 14",
+              "Q = 10 và Q = 12",
+              "Không có câu nào đúng"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 27] Trên thị trường của sản phẩm X có 100 người mua và 50 người bán, hàm số cầu của mỗi người mua là như nhau có dạng: P = - q/2 + 20, những người bán có hàm tổng chi phí như nhau: TC = q^2 + 2q + 40. Gía cả cân bằng trên thị trường:",
+            "options": [
+              "18",
+              "7,2",
+              "16,4",
+              "Các câu trên đều sai."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 28] Một doanh nghiệp cạnh tranh hoàn toàn có hàm tổng chi phí TC = 10Q^2 +10Q +450, nếu giá trên thị trường là 210đ/sp. tổng lợi nhuân tối đa là",
+            "options": [
+              "550",
+              "1000",
+              "1550",
+              "Các câu trên đều sai."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 29] Một người tiêu dùng có thu nhập là I = 300$ để mua hai sản phẩm X và Y, với giá tương ứng là Px = 10$/SP; Py = 30$/SP. Sở thích của người này được thể hiện qua hàm tổng hữu dụng: TU = X(Y-2). Phương án tiêu dùng tối ưu là:",
+            "options": [
+              "X =6; Y = 8",
+              "X = 9; Y = 7",
+              "X = 12; Y = 6",
+              "X = 3; Y= 9"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 30] Một người tiêu dùng dành một khoản tiền là 2000 $ để mua hai sản phẩm X và Y, với P X = 200 $/sp và P Y = 500 $/sp.Phương trình đường ngân sách có dạng:",
+            "options": [
+              "Y = 4 - 2,5X.",
+              "Y = 10 - 2,5X",
+              "Y = 10 - (2/5)X",
+              "Y = 4 - (2/5)X"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 31] Đối với sản phẩm cấp thấp, tác động thay thế và tác động thu nhập:",
+            "options": [
+              "Cùng chiều với nhau",
+              "Ngược chiều nhau",
+              "Có thể cùng chiều hay ngược chiều",
+              "Các câu trên đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 32] Chọn câu sai trong các câu sau đây:",
+            "options": [
+              "Các đường đẳng ích luôn có độ dốc bằng tỷ số giá cả của 2 loại hàng hoá",
+              "Tỷ lệ thay thế biên thể hiện sự đánh đổi giữa 2 loại hàng hoá sao cho tổng lợi ích không thay đổi",
+              "Các đường đẳng ích không cắt nhau",
+              "Đường đẳng ích thể hiện tất cả các phối hợp về 2 loại hàng hoá cho người tiêu dùng cùng một mức thoả mãn."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 33] Tại phối hợp tối ưu của người tiêu dùng, ta có thể kết luận là",
+            "options": [
+              "Tỷ lệ thay thế biên bằng tỷ lệ giá cả của hai sản phẩm",
+              "Người tiêu dùng đạt được lợi ích tối đa trong giới hạn của ngân sách",
+              "Độ dốc của đường ngân sách bằng với độ dốc của đường đẳng ích",
+              "Các câu trên đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 34] Đường Engel của người tiêu dùng đối với một mặt hàng có thể được suy ra từ đường:",
+            "options": [
+              "Đường ngân sách",
+              "Đường thu nhập-tiêu dùng",
+              "Đường đẳng ích",
+              "Đường giá cả-tiêu dùng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 35] Trên hệ trục 2 chiều thông thường, số lượng mặt hàng X biểu diễn ở trục hoành, số lượng mặt hàng Y biểu diễn ở trục tung. Khi giá mặt hàng X thay đổi, các yếu tố khác không đổi, đường giá cả-tiêu dùng là một đường dốc lên thì ta có thể kết luận độ co giãn của cầu theo giá của mặt hàng X là:",
+            "options": [
+              "Co giãn ít",
+              "Co giãn một đơn vị",
+              "Co giãn nhiều",
+              "Chưa kết luận được"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 36] Một người tiêu thụ có thu nhập là 1.000.000 chi tiêu cho 2 sản phẩm X và Y với giá tương ứng là 25.000 và 20.000., tỷ lệ thay thế biên của 2 sản phẩm X và Y luôn luôn bằng 1. Vậy phương án tiêu dùng tối ưu là",
+            "options": [
+              "20 X và 25 Y",
+              "0 X và 50 Y",
+              "50 X và 0 Y",
+              "Các câu trên đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 37] Trong thị trường độc quyền hoàn toàn, chính phủ quy định giá trần sẽ có lợi cho",
+            "options": [
+              "Chính phủ",
+              "Người tiêu dùng và doanh nghiệp",
+              "Người tiêu dùng",
+              "Người tiêu dùng và chính phủ"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 38] Chính phủ ấn định giá trần (giá tối đa) đối với doanh nghiệp độc quyền hoàn toàn sẽ làm cho:",
+            "options": [
+              "Giá giảm",
+              "Sản lượng tăng.",
+              "Có lợi cho chính phủ",
+              "Giá giảm và sản lượng tăng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 39] Trong dài hạn của thị trường độc quyền hoàn toàn, xí nghiệp có thể thiết lập quy mô sản xuất:",
+            "options": [
+              "Quy mô sản xuất tối ưu",
+              "Nhỏ hơn quy mô sản xuất tối ưu",
+              "Lớn hơn quy mô sản xuất tối ưu",
+              "Các trường hợp trên đều có thể xảy ra."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 40] Trong thị trường độc quyền hoàn toàn: MR = - Q /10 + 1000; MC = Q /10 + 400. Nếu chính phủ quy định mức giá, buộc doanh nghiệp phải gia tăng sản lượng cao nhất, vậy mức giá đó là:",
+            "options": [
+              "P = 800",
+              "P = 600",
+              "P = 400",
+              "tất cả đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 41] Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q^2 /10 +400Q +3.000.000, hàm số cầu thị trường có dạng:P = - Q /20 +2200. Nếu chính phủ đánh thuế là 150đ/sp thì lợi nhuận tối đa của doanh nghiệp này đạt được là:",
+            "options": [
+              "2.400.000",
+              "1.537.500",
+              "2.362.500",
+              "Các câu trên đều sai."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 42] Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: messages.downloaded_by TC = (Q^2) /6 + 30Q + 15.000, hàm số cầu thị trường có dạng:P = - Q/4 + 280, nếu chính phủ đánh thuế lợi tức 10.000đ, lợi nhuận còn lại của xí nghiệp là:",
+            "options": [
+              "12.500",
+              "32.500",
+              "22.500",
+              "Các câu trên đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 43] Trong thị trường độc quyền hoàn toàn, chính phủ đánh thuế không theo sản lựơng sẽ ảnh hưởng:",
+            "options": [
+              "Q giảm",
+              "P tang",
+              "Người tiêu dùng và người sản xuất cùng gánh",
+              "Tất cả các câu trên đều sai."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 44] Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = (Q^2)/6 +30Q +15.000, hàm số cầu thị trường có dạng:P = - Q/4 + 280, nếu chính phủ quy định mức giá là 180đ /sp, thì doanh nghiệp sẽ ấn định mức sản lượng:",
+            "options": [
+              "400",
+              "300",
+              "450",
+              "Các câu trên đều sai."
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 45] Trong mô hình doanh nghiệp độc quyền nhóm có ưu thế về quy mô sản xuất, doanh nghiệp có ưu thế có thể quyết định sản lượng theo cách:",
+            "options": [
+              "Độc quyền hoàn toàn",
+              "Cạnh tranh hoàn toàn",
+              "Cả a và b đều đúng",
+              "Cả a và b đều sai"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 46] Trong thị trường cạnh tranh độc quyền, tại điểm cân bằng dài hạn có:",
+            "options": [
+              "Sẽ không có thêm sự nhập ngành hoặc xuất ngành nào nữa",
+              "Mỗi doanh nghiệp đều tối đa hóa lợi nhuận nhưng chỉ hòa vốn.",
+              "Đường cầu mỗi doanh nghiệp là tiếp tuyến đường AC của nó ở mức sản lượng mà tại đó có MR=MC.",
+              "Cả ba câu đều đúng."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 47] Các doanh nghiệp độc quyền nhóm hợp tác công khai hình thành nên một tổ chức hoạt động theo phương thức của một doanh nghiệp:",
+            "options": [
+              "Cạnh tranh độc quyền",
+              "Độc quyền hoàn toàn",
+              "Cạnh tranh hoàn toàn",
+              "Cả 3 câu trên đều đúng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 48] Đường cầu của doanh nghiệp trong ngành cạnh tranh độc quyền:",
+            "options": [
+              "Là đường cầu thẳng đứng song song trục giá",
+              "Là đường cầu dốc xuống từ trái sang phải",
+              "Là đường cầu nằm ngang song song trục sản lượng",
+              "Là đường cầu của toàn bộ thị trường"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 49] Doanh nghiệp trong ngành cạnh tranh độc quyền, cạnh tranh với nhau bằng việc:",
+            "options": [
+              "Bán ra các sản phẩm có thể thay thế nhau một cách hoàn toàn",
+              "Bán ra các sản phẩm riêng biệt, nhưng có thể thay thế nhau",
+              "Bán ra sản phẩm hoàn toàn không có sản phẩm khác thay thế được",
+              "Cả ba câu đều sai"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0104 - Câu 50] Trong “mô hình đường cầu gãy” (The kinked demand curve model) khi một doanh nghiệp giảm giá thì các doanh nghiệp còn lại sẽ:",
+            "options": [
+              "Tăng giá",
+              "Không biết được",
+              "Giảm giá",
+              "Không thay đổi giá ĐÁP ÁN ĐỀ 104 1C 2B 3B 4C 5B 6D 7B 8D 9A 10B 11B 12A 13B 14A 15A 16C 17C 18D 19D 20A 21A 22C 23A 24C 25C 26A 27A 28A 29C 30D 31B 32A 33D 34B 35A 36B 37C 38D 39D 40A 41B 42A 43D 44A 45C 46D 47B 48B 49B 50C BỘ GIÁO DỤC VÀ ĐÀO TẠO ĐỀ THI KẾT THÚC HỌC TRƯỜNG ĐẠI HỌC KINH TẾ PHẦN NĂM 2025 TP.HCM ⸻⸻KHOA KINH TẾ⸻⸻ HỌC PHẦN: KINH TẾ VI MÔ LỚP: ĐHCQ_K51 ĐỀ CHUNG KHÓA 50 THỜI GIAN LÀM BÀI: 75 PHÚT MÃ ĐỀ: 0105"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 1] Một giả định đơn giản hoá",
+            "options": [
+              "Loại bỏ những chi tiết không cần thiết khỏi một mô hình kinh tế",
+              "Làm tăng mức độ chi tiết của một mô hình kinh tế",
+              "Giới hạn hiệu lực của kết luận của một mô hình kinh tế",
+              "Ảnh hưởng đến các kết luận quan trọng của một mô hình kinh tế"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 2] Điểm khác biệt căn bản giữa mô hình kinh tế hỗn hợp và mô hình kinh tế thị trường là:",
+            "options": [
+              "Nhà nước quản lí ngân sách.",
+              "Nhà nước tham gia quản lí kinh tế.",
+              "Nhà nước quản lí các quỹ phúc lợi",
+              "Các câu trên đều sai."
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 3] Khái niệm nào sau đây không thể lý giải bằng đường giới hạn khả năng sản xuất (PPF)",
+            "options": [
+              "Chi phí cơ hội",
+              "Sự khan hiếm.",
+              "Quy luật chi phí cơ hội tăng dần.",
+              "Cung cầu."
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 4] Các hệ thống kinh tế giải quyết các vấn đề cơ bản :sản xuất cái gì? số lượng bao nhiêu? sản xuất như thế nào? sản xuất cho ai? xuất phát từ đặc điểm:",
+            "options": [
+              "Nguồn cung của nền kinh tế.",
+              "Tài nguyên có giới hạn.",
+              "Nhu cầu của xã hội",
+              "Đặc điểm tự nhiên"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 5] Doanh nghiệp trong ngành cạnh tranh độc quyền, cạnh tranh với nhau bằng việc:",
+            "options": [
+              "Bán ra các sản phẩm riêng biệt, nhưng có thể thay thế nhau",
+              "Bán ra các sản phẩm có thể thay thế nhau một cách hoàn toàn",
+              "Bán ra sản phẩm hoàn toàn không có sản phẩm khác thay thế được",
+              "Cả ba câu đều sai"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 6] Các doanh nghiệp độc quyền nhóm hợp tác công khai hình thành nên một tổ chức hoạt động theo phương thức của một doanh nghiệp",
+            "options": [
+              "Cạnh tranh hoàn toàn",
+              "Độc quyền hoàn toàn",
+              "Cạnh tranh độc quyền",
+              "Cả 3 câu trên đều đúng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 7] Trong thị trường cạnh tranh độc quyền, tại điểm cân bằng dài hạn có: a Mỗi doanh nghiệp đều tối đa hóa lợi nhuận nhưng chỉ hòa vốn.",
+            "options": [
+              "Mỗi doanh nghiệp đều tối đa hóa lợi nhuận nhưng chỉ hòa vốn.",
+              "Sẽ không có thêm sự nhập ngành hoặc xuất ngành nào nữa",
+              "Đường cầu mỗi doanh nghiệp là tiếp tuyến đường AC của nó ở mức sản lượng mà tại đó có MR=MC",
+              "Cả ba câu đều đúng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 8] Trong lý thuyết trò chơi, khi một trong các doanh nghiệp độc quyền nhóm tham gia thị trường, âm thầm gia tăng sản lượng để đạt lợi nhuận cao hơn sẽ dẫn đến",
+            "options": [
+              "Gía sản phẩm sẽ giảm Có nhiều doanh nghiệp sản xuất ra những sản phẩm có thể dễ thay thế cho nhau Là đường cầu nằm ngang song song trục sản lượng PX=PY Không thay đổi Gía của sản phẩm này và lượng của sản phẩm bổ sung cho nó. Chưa kết luận được 2425,50 Hữu dụng biên trên mỗi đơn vị tiền của các sản phẩm phải bằng nhau. Y = 4 - (2/5)X 50 X và 0 Y Khi chi phí biên giảm dần thì chi phí trung bình cũng giảm dần Tổng thặng dư và hiệu quả trên thị trường sẽ tăng lên MPK /PL = MPL / PK SMC= LMC = SAC = LAC Năng suất tăng dần theo qui mô, sau đó giảm dần theo qui mô Giải thích thực tế càng đầy đủ càng tốt Cách thức mà người sản xuất hoặc người tiêu dùng trong các thị trường không được kiểm soát áp đặt chi phí cho những người ngoài cuộc vô tội -50 triệu 2.400.000 Mức sản lượng tối đa hóa lợi nhuận của doanh nghiệp độc quyền hoàn toàn tại đó P = MC Giá thấp hơn so với mức giá cạnh tranh hoàn hảo Co giãn đơn vị Theo sản lượng..........không đổi 20 Nhu cầu thị trường của người tiêu thụ. Quy mô sản xuất tối ưu 8 Doanh thu biên nhỏ hơn chi phí biên. P = (Q/10) + 10 Trong thị trường cạnh tranh hoàn toàn, xí nghiệp có thể thay đổi giá cả 1000 Là nhánh bên phải của đường SMC. 16,4 Giá cả sản phẩm trên thị trường thay đổi - 1,5 Thay đổi tổng chi tiêu của người tiêu thụ theo hướng ngược chiều Thay thế nhau có Exy = 0,45 Bằng với Es tại điểm cân bằng củ. Độ co giãn cầu theo giá cả thay đổi, còn độ dốc thì không đổi tại các điểm khác nhau trên đường cầu. Py = - 10 + 2Qy Hệ số co giãn cầu theo giá ở các điểm khác nhau trên đường cầu thì khác nhau. Tổng 10 thuê mà nhờ sản xuất phải trả cho hàng hóa đó. Cầu giảm Chi phí biến đổi $1750 Giá tăng, cầu tăng, lượng cung tăng Sự khan hiếm Chi phí cố định bình quân Giữ nguyên lượng X giảm lượng Y Giá đấu vào để sản xuất hàng hóa X giảm",
+              "Lợi nhuận của các doanh nghiệp sẽ giảm Mỗi doanh nghiệp chỉ có khả năng hạn chế ảnh hưởng tới giá cả sản phẩm của mình Là đường cầu của toàn bộ thị trường PX>PY Nhiều hơn Thu nhập và số lượng sản phẩm được mua. Co giãn một đơn vị 2540,25 Số tiền chi tiêu cho các sản phẩm phải bằng nhau. Y = 10 - (2/5)X 0 X và 50 Y Khi sản lượng tăng thì chi phí cố định trung bình giảm dần Tổng thặng dư của người tiêu dùng sẽ tăng lên nhưng thặng dư của người sản xuất sẽ giảm đi cùng một lượng MPK / PK = MPL / PL SMC= LMC < SAC = LAC Lợi thế kinh tế của sản xuất qui mô lớn Hướng dẫn các quyết định chính sách của chính phủ Khả năng quy định của chính phủ mang lợi ích cho người tiêu dùng ngay cả khi người tiêu dùng không biết về các quy định 50 triệu 1.537.500 Hệ số góc của đường doanh thu biên gấp đôi hệ số góc của đường cầu Lợi ích bên ngoài được tạo ra bởi công ty có sức mạnh thị trường làm tăng tổng thặng dư Co giãn ít Khoán ................cao hơn. 40 Điều kiện sản xuất của doanh nghiệp. Nhỏ hơn quy mô sản xuất tối ưu 16 Doanh thu biên lớn hơn chi phí biên. P = 2000 + 4.000 Q Trong dài hạn của thị trường cạnh tranh hoàn toàn các xí nghiệp không có lợi nhuận kinh tế 550 Phần đường SMC từ AVC min trở lên. 18 Chi phí sản xuất của xí nghiệp sẽ thay đổi 0,75 Thay đổi tổng doanh thu của doanh nghiệp theo hướng cùng chiều. Bổ sung nhau có Exy = 0,25 Lớn hơn Es tại điểm cân bằng củ Độ co giãn cầu theo giá cả không thay đổi còn độ dốc thì thay đổi tại các điểm khác nhau trên đường cầu. Py = 10 + 2Qy Độ co giãn cầu theo giá phụ thuộc vào các yếu tố như là sở thích , thị hiếu của người tiêu thụ, tính chất thay thế của sản phẩm. Tổng số thuế mà người tiêu dùng phải trả cho hàng hải đó Cầu tăng Tổng chi phí $2250 Giá cầu và cung cùng tăng đồng thời Hiệu quả sản xuất Chi phí Biên Giữ nguyên số lượng hai sản phẩm Điều kiện tự nhiên để sản xuất hàng hóa X gặp bất lợi",
+              "Các doanh nghiệp khác sẽ gia tăng sản lượng d Cả 3 câu trên đều đúng. 9/ Đặc điểm cơ bản của ngành cạnh tranh độc quyền là: Cả hai câu đều sai Là đường cầu thẳng đứng song song trục giá PX<PY Ít hơn Giá sản phẩm và thu nhập của người tiêu thụ. Co giãn ít 2450,25 Hữu dụng biên của các sản phẩm phải bằng nhau. Y = 10 - 2,5X 20 X và 25 Y Khi chi phí trung bình tăng dần thì chi phí biên cũng tăng dần Tổng thặng dư sẽ giảm và hiệu suất giảm K=L SMC= LMC > SAC = LAC Ảnh hưởng của qui luật năng suất biên giảm dần Giúp chúng ta hiểu được các hành vi kinh tế Các phương pháp tinh vi và thường bị che giấu mặt các doanh nghiệp sử dụng để thu lợi với chi phí của người tiêu dùng 100 triệu 2.362.500 Đường tổng doanh thu của độc quyền hoàn toàn là một hàm bậc 2 Sản phẩm trong một ngành không còn được tiêu chuẩn hoá Không co giãn Theo sản lượng..........thấp hơn 10 Cả a và b đều sai. Lớn hơn quy mô sản xuất tối ưu 64 Doanh thu biên bằng chi phí biên. Q = 100 P - 10 Tổng doanh thu của xí nghiệp cạnh tranh hoàn toàn là một đường thẳng xuất phát từ gốc tọa độ 1550 Phần đường SMC từ AC min trở lên. 7,2 Cả a và b đều sai 2 Không làm thay đổi tổng doanh thu của doanh nghiệp & tổng chi tiêu của người tiêu thụ. Bổ sung nhau có Exy = 0,45 Nhỏ hơn Es tại điểm cân bằng củ. Độ co giãn cầu theo giá cả & độ dốc là thay đổi tại các điểm khác nhau trên đường cầu. Py = 2Qy Trong phần đường cầu co giãn nhiều, giá cả và doanh thu đồng biến Thuê trên một đơn vị hàng hóa, được biểu thị bằng phần trăm gia của hàng hóa đó d Tổng số thuê mà cả người sản xuất và người tiêu dùng phải trả cho hàng hóa đó ĐÁP ÁN ĐỀ 105 1A 2B 3D 4B 5A 6B 7D 8D 9D 10D 11D 12D 13D 14C 15C 16A 17A 18B 19D 20C 21C 22D 23C 24C 25D 26A 27B 28A 29C 30D 31D 32C 33D 34D 35B 36A 37A 38A 39B 40B 41B 42D 43C 44A 45A 46C 47A 48B 49C 50B BỘ GIÁO DỤC VÀ ĐÀO TẠO ĐỀ THI KẾT THÚC HỌC TRƯỜNG ĐẠI HỌC KINH TẾ PHẦN NĂM 2024 TP.HCM ⸻⸻KHOA KINH TẾ⸻⸻ HỌC PHẦN: KINH TẾ VI MÔ LỚP: ĐHCQ_K50 ĐỀ CHUNG KHÓA 49 THỜI GIAN LÀM BÀI: 75 PHÚT MÃ ĐỀ: 0101 *Note:( Đề Thi Trắc Nghiệm No Key ) 1/Sự dịch chuyển sang trái của đường cầu gọi là Lượng cầu giảm Chi phí cố định $3000 Lượng cung tăng, giá tăng, cầu tăng Chi phí cơ hội Tổng chi phí Tăng lượng X giảm lượng Y Dự báo giá hàng hóa X trong tương lai sẽ thay đổi mạnh",
+              "Cả hai câu đều đúng 10/ Đường cầu của doanh nghiệp trong ngành cạnh tranh độc quyền: Là đường cầu dốc xuống từ trái sang phải 11/ X và Y là hai mặt hàng thay thế (nhưng không phải thay thế hoàn toàn). Người tiêu dùng chắc chắn sẽ mua hàng X khi: Các câu trên đều sai 12/ Nếu một người tiêu dùng dành toàn bộ thu nhập của mình để mua hai sản phẩm X và Y thì khi giá của X giảm, số lượng hàng Y được mua sẽ : Một trong 3 trường hợp kia, tùy thuộc vào độ co giãn của cầu theo giá của mặt hàng X. 13/ Đường tiêu thụ giá cả là đường biểu thị mối quan hệ giữa: Gía sản phẩm và số lượng sản phẩm được mua. 14/ Trên hệ trục 2 chiều thông thường, số lượng mặt hàng X biểu diễn ở trục hoành, số lượng mặt hàng Y biểu diễn ở trục tung. Khi giá mặt hàng X thay đổi, các yếu tố khác không đổi, đường giá cả-tiêu dùng là một đường dốc lên thì ta có thể kết luận độ co giãn của cầu theo giá của mặt hàng X là: Co giãn nhiều 15/ Hàm hữu dụng của một người tiêu thụ đối với 2 sản phẩm X và Y được cho như sau; TU = X (Y - 1) .Thu nhập của người tiêu thụ là 1.000.đ dùng để mua 2 sản phẩm này với đơn giá của X 10đ /sp, của Y là 10 đ /sp , tổng số hữu dụng tối đa là: Không có câu nào đúng. 16/ Trong giới hạn ngân sách và sở thích, để tối đa hóa hữu dụng người tiêu thụ mua số lượng sản phẩm theo nguyên tắc: Ưu tiên mua các sản phẩm có mức giá rẽ hơn. 17/ Một người tiêu dùng dành một khoản tiền là 2000 $ để mua hai sản phẩm X và Y, với P X = 200 $/sp và P Y = 500 $/sp. Phương trình đường ngân sách có dạng: Y = 4 - 2,5 X. 18/ Một người tiêu thụ có thu nhập là 1.000.000 chi tiêu cho 2 sản phẩm X và Y với giá tương ứng là 25.000 và 20.000., tỷ lệ thay thế biên của 2 sản phẩm X và Y luôn luôn bằng 1.Vậy phương án tiêu dùng tối ưu là Các câu trên đều sai 19/ Phát biểu nào sau đây không đúng: Khi chi phí trung bình giảm dần thì chi phí biên cũng giảm dần 20/ Thị trường cá kiếm ở trạng thái cân bằng ở mức $20/pound. Nếu chính phủ áp đặt mức trần giá $10.00 để bảo vệ người mua trên thị trường này Tổng thặng dư giảm nhưng hiệu suất tăng 21/ Một xí nghiệp sử dụng hai yếu tố sản xuất vốn (K) , lao động (L) , để sản xuất một loại sản phẩm X, phối hợp tối ưu của hai yếu tố sản xuất phải thỏa mãn : MPK = MPL 22/ Hai đường chi phí trung bình ngắn hạn (SAC) và chi phí trung bình dài hạn tiếp xúc với nhau tại sản lượng Q. Vậy tại Q: Các trường hợp trên đều có thể 23/ Đường chi phí trung bình ngắn hạn SAC có dạng chữ U do: Năng suất trung bình tăng dần 24/ Mục đích cuối cùng của mô hình kinh tế là: Thiết lập các giả định gần giống với thực tế 25/ \"Bàn tay vô hình\" của Adams Smith ám chỉ Khả năng của thị trường tự do đạt được những kết quả mong muốn bất chấp lợi ích của những người tham gia thị trường 26/ Cùng một số vốn đầu tư, nhà đầu tư dự kiến lợi nhuận kế toán của 3 phương án A,B,C, lần lượt là 100 triệu, 50 triệu , 20 triệu, nếu phương án B được lựa chọn thì lợi nhuận kinh tế đạt được là: Các câu trên đều sai. 27/ Một doanh nghiệp độc quyền hoàn toàn có hàm chi phí: TC = Q2 /10 +400Q +3.000.000, hàm số cầu thị trường có dạng:P = - Q /20 +2200. Mếu chính phủ đánh thuế là 150đ/sp thì lợi nhuận tối đa của doanh nghiệp này đạt được là : Các câu trên đều sai. 28/ Phát biểu nào sau đây không đúng: Chính phủ đánh thuế lợi tức đối với doanh nghiệp độc quyền hoàn toàn sẽ làm cho giá và sản lượng không đổi 29/ Thông thường khi các công ty có sức mạnh thị trường Chỉ có 2 người bán hàng hóa hoặc dịch vụ 30/ Trong thị trường độc quyền hoàn toàn, mức sản lượng tối đa hóa lợi nhuận nằm ở phần đường cầu Co giãn nhiều 31/ Khi chính phủ đánh thuế..........vào doanh nghiệp độc quyền thì người tiêu dùng sẽ trả một mức giá................. Các câu trên đều sai. 32/ Một xí nghiệp độc quyền hoàn toàn tối đa hóa lợi nhuận ở mức giá là 20, có hệ số co giãn cầu theo giá là -2, vậy mức sản lượng tối đa hóa lợi nhuận tại đó có MC : Các câu trên đều sai 33/ Trong dài hạn của thị trường độc quyền hoàn toàn ,sản lượng và quy mô sản xuất của doanh nghiệp phụ thuộc vào: Cả a và b đều đúng 34/ Trong dài hạn của thị trường độc quyền hoàn toàn, xí nghiệp có thể thiết lập quy mô sản xuất: Các trường hợp trên đều có thể xảy ra . 35/ Một doanh nghiệp trong thị trường cạnh tranh hoàn toàn có hàm tổng chi phí dài hạn:LTC = Q 2 + 64, mức giá cân bằng dài hạn: 32 36/ Đối với doanh nghiệp, khi tăng sản lượng tổng lợi nhuận bị giảm, cho biết: Các câu trên đều sai. 37/ Thị trường cạnh tranh hoàn toàn có 200 doanh nghiệp, mỗi doanh nghiệp có hàm chi phí sản xuất ngắn hạn:TC = 10q 2 + 10 q + 450 .Vậy hàm cung ngắn hạn của thị trường: Không có câu nào dúng 38/ Tìm câu không đúng trong các câu sau đây: Mức sản lượng tối đa hóa lợi nhuận của xí nghiệp cạnh tranh hoàn toàn tại đó MC = P 39/ Một doanh nghiệp cạnh tranh hoàn toàn có hàm tổng chi phí TC = 10Q2 +10Q +450, nếu giá trên thị trường là 210đ/sp. tổng lợi nhuận tối đa là Các câu trên đều sai. 40/ Đường cung ngắn hạn của doanh nghiệp cạnh tranh hoàn toàn là: Các câu trên đều sai. 41/ Trên thị trường của sản phẩm X có 100 người mua và 50 người bán, hàm số cầu của mỗi người mua là như nhau có dạng: P = - q / 2 + 20, những người bán có hàm tổng chi phí như nhau: TC = q^2 + 2q + 40 .Gía cả cân bằng trên thị trường: Các câu trên đều sai. 42/ Trong dài hạn của thị trường cạnh tranh hoàn toàn, khi các xí nghiệp gia nhập hoặc rời bỏ ngành sẽ dẫn đến tác động Cả a và b đều đúng 43/ Nếu tivi SONY giảm giá 10%, các yếu tố khác không đổi. lượng cầu ti vi JVC giảm 20% thì độ co giãn chéo của cầu theo giá là : 3 44/ Nếu cầu của hàng hóa X là co giãn nhiều ( Ed > 1) , thì một sự thay đổi trong giá cả (Px) sẽ làm Các câu kia đều sai. 45/ Khi giá của Y là 400đ/sp thì lượng cầu của X là 5000 sp, khi giá của Y tăng lên là 600 đ/sp thì lượng cầu của X tăng lên là 6000 sp, với các yếu tố khác không đổi, có thể kết luận X và Y là 2 sản phẩm: Thay thế nhau có Exy = 2,5 46/ Cầu của sản phẩm X là hoàn toàn không co giãn.Khi áp dụng tiến bộ khoa học kỹ thuật làm cho đường cung dịch chuyển.Vậy tại điểm cân bằng mới có Es Bằng với Ed 47/ Đối với một đường cầu sản phẩm X dạng tuyến tính thì : Độ co giãn cầu theo giá cả & độ dốc là không đổi tại các điểm khác nhau trên đường cầu. 48/ Hàm số cung sản phẩm Y dạng tuyến tính nào dưới đây theo bạn là thích hợp nhất : Các hàm số kia đều không thích hợp. 49/ Câu phát biểu nào sau đây không đúng: Đối với sản phẩm có cầu hoàn toàn không co giãn thì người tiêu dùng sẽ gánh chịu toàn bộ tiền thuế đánh vào sản phẩm. 50/ Thuế suất đối với hàng hóa là lượng cầu tăng 2/ Nếu một doanh nghiệp không sản xuất chi phí nào sau đây biến bằng 0 Chi phí cơ hội 3/ Đối với cửa hàng ít đường cung là một đường thẳng dốc lên và đường cầu là một đường thẳng dốc xuống một mức thuế là $15 cho một đơn vị hàng hóa được áp đặt lên hàng hóa X thuế làm giảm sản lượng cân bằng trên thị trường 300 đơn vị tổn thất vô ích từ thế là $5000 4/ Khi thu nhập người dân tăng chuỗi sự kiện diễn ra trên thị trường máy tính sẽ theo thứ tự nào Cầu tăng, giá tăng, lượng cung tăng 5/ Mô hình đường giới hạn khả năng sản xuất không thể hiện Quan hệ cung cầu 6/ Trong ngắn hạn đường chi phí nào sau đây chỉ luôn luôn giảm trong khi sản lượng lại tăng Chi phí biến đổi bình quân 7/ Lộc mua 10 sản phẩm X và 20 sản phẩm Y với giá trị Px = 100$/sp, Py = 200$/sp. Hữu dụng biến của chúng là MUx = 20 đvhd MUy= 40dvhd. Để đạt tổng hữu dụng tối đa Lộc nên Tăng lượng Y giảm lượng X 8/ Cung hàng hóa X tăng là do Chi phí nguyên,nhiên, vật liệu dùng để sản xuất hàng hóa X có xu hướng tăng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 9] Nếu giỏ hàng hóa mà người tiêu dùng chọn nằm trên đường ngân sách người tiêu dùng sẽ",
+            "options": [
+              "Tối đa hóa lợi ích",
+              "Có thể mua thêm hàng hóa để tăng mức thỏa mãn",
+              "Không đủ tiền để thực hiện sự lựa chọn của mình",
+              "Đối diện với sự đánh đổi giữa hai mặt hàng"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 10] Cầu hàng hóa X tăng là do",
+            "options": [
+              "Giới hạn hóa thay thế của hàng hóa x giảm",
+              "Thu nhập người tiêu dùng giảm và X là hàng hóa thông thường",
+              "Thu nhập người tiêu dùng tăng và X là hàng hóa cấp thấp",
+              "Thu nhập người tiêu dùng tăng và X là hàng hóa thông thường"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 11] Khi P<AVCmin doanh nghiệp cạnh tranh nên",
+            "options": [
+              "Sản xuất ở mức sản lượng có AVC tối thiểu",
+              "Ngưng sản xuất",
+              "Sản xuất ở mức sản lượng có MR=MC",
+              "Sản xuất ở mức sản lượng có P= MC"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 12] Cầu được gọi là co giãn nếu",
+            "options": [
+              "Cầu dịch chuyển đáng kể khi giá hàng hóa thay đổi",
+              "Người mua không phản ứng nhiều khi giá thay đổi",
+              "Giá của hàng hóa phản ứng đáng kể khi cầu thay đổi",
+              "Lượng cầu phản ứng đáng kể khi giá hàng hóa thay đổi"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 13] Trong ngắn hạn một quan sát cho thấy khi sản lượng tăng chi phí biên tăng nhưng chi phí trung bình giảm, với quan sát trên chúng ta có thể nhận ra chi phí biên ......................",
+            "options": [
+              "Thấp hơn chi phí cố định trung bình",
+              "Thấp hơn chi phí trung bình",
+              "Thấp hơn chi phí trung bình nhưng cao hơn chi phí biến đổi trung bình",
+              "Cao hơn chi phí trung bình"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 14] Yếu tố nào sau đây KHÔNG được xem là yếu tố sản xuất",
+            "options": [
+              "Đất đai",
+              "Vốn",
+              "Tiền",
+              "Lao động"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 15] Khi một quốc gia cho phép giao thương và trở thành một quốc gia nhập khẩu một loại hàng hóa nào đó",
+            "options": [
+              "Cá nhân sản xuất nội địa và người tiêu dùng nội địa đều chịu thiệt",
+              "Cá nhân sản xuất nội địa và người tiêu dùng nội địa đều có lợi",
+              "Nhà sản xuất nội địa chịu thiệt người tiêu dùng nội địa có lợi",
+              "Nhà sản xuất nội địa có lợi người tiêu dùng nội địa chịu thiệt"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 16] Trong dài hạn lợi nhuận kinh tế của các doanh nghiệp cạnh tranh hoàn hảo có xu hướng giảm dần bởi vì",
+            "options": [
+              "Lợi nhuận kinh tế tạo động cơ cho các doanh nghiệp mới tham gia vào ngành",
+              "Lợi thế kinh tế theo quy mô",
+              "Chính phủ có sự điều tiết chặt chẽ hơn",
+              "Cầu giảm do người tiêu dùng thay thế bằng hàng hóa khác"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 17] Kiểm soát giá thuê nhà",
+            "options": [
+              "Dẫn đến giá thuê thấp hơn và trong dài hạn dẫn đến chất lượng căn hộ thấp hơn",
+              "Dẫn đến thiếu hụt nhiều hơn về căn hộ trong dài hạn hơn là trong ngắn hạn",
+              "Là một ví dụ về giá trần",
+              "Các câu trên đều đúng"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 18] Ví rằng con người rất nhạy cảm với hệ thống khuyến khích chúng ta hi vọng rằng nếu mức học phí trung bình của ngành kinh tế học giảm 50% trong khi mức học phí trung bình của ngành kinh doanh quốc tế tăng lên 20% sau đó",
+            "options": [
+              "Sinh viên học ngành kinh doanh quốc tế nhiều hơn và kinh tế học ít hơn",
+              "Sinh viên ngành kinh doanh sẽ giảm và sinh viên ngành kinh tế học sẽ tăng",
+              "Sinh viên đại học sẽ giảm đi",
+              "Không ảnh hưởng đến việc lựa chọn của sinh viên"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 19] Tăng thuế và sử dụng sổ thu thuế để tăng chi phí phúc lợi xã hội sẽ",
+            "options": [
+              "Làm giảm sức mạnh thị trường",
+              "Chứng minh rằng có bữa ăn chưa miễn phí",
+              "Cải thiện hiệu quả với chi phí cơ hội làm mất công bằng",
+              "Cải thiện công bằng với chi phí cơ hội là giảm hiệu quả"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 20] S là một loại chocolate do Thụy Sĩ sản xuất và B là một loại chocolate do Bỉ sản xuất có hàm lượng dinh dưỡng và hương vị như nhau mỗi người tiêu dùng EU coi hai loại chocolate này là thay thế hoàn hảo vì tỉ lệ thay thế thể hiện của B đối với S",
+            "options": [
+              "Thay đổi dọc theo đường bằng quang",
+              "Luôn luôn là hằng số",
+              "Giảm dần khi di chuyển dọc theo đường bàng quang từ dưới lên",
+              "Tăng dần khi di chuyển dọc theo đường bằng quang từ dưới lên"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 21] Để tăng được sản lượng bán doanh nghiệp độc quyền cần",
+            "options": [
+              "Giữ nguyên giá vì là sản phẩm độc quyền",
+              "Tăng giá",
+              "Tăng cường vận động hành lang để duy trì các rào cản gia nhập thị trường",
+              "Giảm giá"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 22] Nếu cầu tăng khi cung co giãn hoàn toàn thì",
+            "options": [
+              "Thặng dư của người tiêu dùng sẽ giảm khi giá cả tăng lên",
+              "Không thể dự đoán được sự thay đổi của thận chưa tiêu dùng",
+              "Thặng dư của người tiêu dùng sẽ tăng lên",
+              "Thặng dư của người tiêu dùng sẽ không đổi"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 23] Một công ty phụ tùng sản xuất 100 vật dụng chi phí cố định trung bình của nó là 6 đô la và tổng chi phí biến đổi là 400 đô la tổng chi phí sản xuất 100 vật dụng là",
+            "options": [
+              "400 đô la",
+              "306 đô la",
+              "600 đô la",
+              "1.000 đô la"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 24] Khi doanh nghiệp tối đa hóa lợi nhuận trong thị trường cạnh tranh có lợi nhuận kinh tế bằng không thì phát biểu nào sau đây đúng nhất",
+            "options": [
+              "Doanh nghiệp lợi nhuận kế toán âm doanh nghiệp bị lỗ",
+              "Doanh nghiệp không có lời dừng sản xuất",
+              "Doanh nghiệp lợi nhuận kế toán dương mở rộng sản xuất",
+              "Doanh nghiệp hòa vốn nhưng vẫn sản xuất"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 25] Khi một doanh nghiệp độc quyền nhóm tham gia thị trường âm thầm tăng sản lượng để đạt lợi nhuận cao hơn thì kết cục nào sau đây KHÔNG xảy ra",
+            "options": [
+              "Lợi nhuận của các doanh nghiệp sẽ giảm",
+              "Lợi nhuận của các doanh nghiệp vẫn không đổi",
+              "Các doanh nghiệp khác sẽ tăng sản lượng",
+              "Giá sản phẩm sẽ giảm"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 26] Với một mức giá sàn có hiệu lực giá thị trường",
+            "options": [
+              "Phải thấp hơn giá sàn",
+              "Phải cao hơn giá sàn",
+              "Bằng giá sàn",
+              "Không thể so sánh với giá trần"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 27] Lợi nhuận kinh tế khá lớn có thể tồn tại theo thời gian trong điều kiện độc quyền nếu nhà doanh nghiệp",
+            "options": [
+              "Hoạt động với tư cách là người chấp nhận giá hơn là người định giá",
+              "Được bảo vệ bởi các rào cản gia nhập",
+              "Thực hiện doanh thu vượt quá chi phí biến đổi",
+              "Sản xuất sản lượng đó khi tổng chi phí trung bình ở mức tối đa"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 28] Theo Hoa, giá trị của một khay rửa chén bằng thép không gỉ cho ngôi nhà mới của cô là $500 giá thực tế của máy rửa chén là $650, Hoa",
+            "options": [
+              "Mua máy rửa chén và riêng việc mua máy rửa chén cô nhận được thặng dư tiêu dùng là -$150",
+              "Mua máy rửa chén và riêng việc mua máy rửa chén cô nhận được thặng dư tiêu dùng là $150",
+              "Không mua máy rửa chén và riêng việc mua máy rửa chén cô nhận được thặng dư tiêu dùng là $150",
+              "Không mua máy rửa chén và nghiêng việc mua máy rửa chén cô nhận được thặng dư tiêu dùng là $0"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 29] Cạnh tranh hoàn hảo và cạnh tranh độc quyền giống nhau ở chỗ cả hai cấu trúc thị trường đều bao gồm",
+            "options": [
+              "Sản phẩm đồng nhất",
+              "Không có rào cản gia nhập",
+              "Rất ít hàng",
+              "Hành vi định giá của các công ty"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 30] Câu hỏi nào sau đây là một câu hỏi cơ bản được giải quyết bởi kinh tế học Vi mô",
+            "options": [
+              "Tỷ lệ thất nghiệp trong nước sau đại dịch như thế nào?",
+              "Mạng lưới an ninh xã hội hoạt động như thế nào trong thời kỳ covid-19",
+              "Tại sao có sự thiếu hụt thực phẩm trong lúc dịch bùng phát covid-19",
+              "Tại sao tỉ lệ lạm phát cao sau đại dịch covid-19"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 31] Do thời tiết tốt nên vụ lúa năm nay bội thu làm giá lúa trên thị trường giảm biết rằng lúa có cầu không co giãn doanh thu của nông dân trồng lúa năm nay sẽ",
+            "options": [
+              "Không xác định được",
+              "Tăng",
+              "Không đổi",
+              "Giảm"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 32] Một sự hiếu hợp tác của các doanh nghiệp độc quyền nhóm để cố gắng duy trì lợi nhuận độc quyền",
+            "options": [
+              "Không phải là một mối quan tâm do lực chống độc quyền",
+              "Không phải là một mong muốn của toàn xã hội",
+              "Là mong muốn của toàn xã hội",
+              "Có thể có hoặc có thể không là mong muốn của toàn xã hội"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 33] Khi một hàng hóa bị đánh thuế gánh nặng thuế",
+            "options": [
+              "Ít hơn ở phía thị trường kém co giãn hơn",
+              "Ít hơn ở phía thị trường co giãn hơn",
+              "Ít hơn ở phía thị trường gần với độ co giãn đơn vị hơn",
+              "Được phân phối độc lập với độ co giãn tương đối của cung và cầu"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 34] Nếu một nhà độc quyền tối đa hóa lợi nhuận không phải phân biệt giá cho tất cả người tiêu dùng thì mối quan hệ của giá doanh thu biên MR và chi phí Biên MC lúc này sẽ như thế nào",
+            "options": [
+              "P = MR và MR = MC",
+              "P > MR và MR = MC",
+              "P = MR và MR > MC",
+              "P > MR và MR > MC"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 35] Sự chênh lệch giữa giá mà người tiêu dùng sẵn sàng trả cho một đơn vị hàng hóa và giá thực sự người tiêu dùng phải trả khi mua đơn vị hàng hóa được gọi là",
+            "options": [
+              "Độ co giãn của cầu",
+              "Thặng dư sản xuất",
+              "Thặng dư tiêu dùng",
+              "Tổng giá trị nhận được khi tiêu dùng hàng hóa đó"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 36] Người mua sẽ trả phần lớn thuế đánh trên sản phẩm khi",
+            "options": [
+              "Cung co giãn nhiều hơn so với cầu",
+              "Thuế đánh lên người mua sản phẩm",
+              "Cầu co giãn nhiều hơn so với cung",
+              "Thuế đánh lên người bán sản phẩm"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 37] Điều nào sau đây đúng với một thị trường cạnh tranh độc quyền ở trạng thái cân bằng trong dài hạn",
+            "options": [
+              "Giá bán với doanh thu biên",
+              "Doanh nghiệp sẽ tạo ra bởi lợi ích kinh tế dương",
+              "Giá lớn hơn chi phí biên",
+              "Doanh nghiệp sẽ sản xuất ở mức tối thiểu của tổng chi phí trung bình"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 38] Nếu Samsung tăng sản lượng cung một loại chip IC cho thị trường toàn cầu lên 10 tỷ đơn vị sản phẩm chi phí trung bình mỗi IC giảm mạnh xuống dưới 1 USD rẻ hơn hai công ty đa quốc gia Qualcomm và Intel ta có thể kết luận Samsung",
+            "options": [
+              "Đang có hình vi bán phá giá",
+              "Đang sở hữu độc quyền tự nhiên",
+              "Đang có độc quyền tự do chính phủ tạo ra",
+              "Đang có độc quyền về nguồn lực"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 39] Nếu cầu về sách giáo khoa co giãn ít khi giá sách giáo khoa tăng sẽ",
+            "options": [
+              "Không làm thay đổi tổng doanh thu của người bán sách giáo khoa",
+              "Giảm tổng doanh thu của người bán sách giáo khoa",
+              "Không có đủ thông tin để trả lời câu hỏi này",
+              "Tăng tổng doanh thu của người bán sách giáo khoa"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 40] Nếu hai công nhân làm được 200 đơn vị sản phẩm/giờ và ba công nhân làm được 275 đơn vị sản phẩm/giờ thì sản lượng biên của công nhân thứ ba là bao nhiêu",
+            "options": [
+              "75",
+              "85",
+              "95",
+              "105"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 41] Khi mua nhiều giờ truy cập internet hơn mọi thứ khác đều như nhau mức độ hài lòng biên độ dùng thêm do truy cập sẽ có xu hướng",
+            "options": [
+              "Tăng với tỉ lệ như nhau đối với tất cả người tiêu dùng",
+              "Tăng nhân với tốc độ giảm đối với mọi người tiêu dùng",
+              "Giảm nhưng với mức độ khác nhau đối với những người khác nhau",
+              "Giảm với mức độ như nhau đối với tất cả người tiêu dùng"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 42] Đường giới hạn khả năng sản xuất của một nền kinh tế cũng chính là đường giới hạn khả năng tiêu dùng của nó",
+            "options": [
+              "Trong mọi trường hợp",
+              "Trong nền kinh tế tự cung tự cấp",
+              "Không có trường hợp như vậy",
+              "Khi tỉ lệ đánh đổi giữa hai mặt hàng không đổi"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 43] Nếu có sự gia tăng cầu thị trường trong một thị trường cạnh tranh hoàn hảo thì trong ngắn hạn",
+            "options": [
+              "Đường cầu của công ty sẽ dịch chuyển xuống dưới",
+              "Đường cầu của công ty sẽ co giãn hơn",
+              "Sẽ không có sự thay đổi trong đường cầu của các công ty riêng lẻ trên thị trường",
+              "Lợi nhuận sẽ tăng lên"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 44] Một hàng hóa được gọi là không thiết yếu khi",
+            "options": [
+              "Co dãn của cầu theo giá nhỏ hơn 1 và co giãn của cầu theo giá thu nhập nhỏ hơn 1",
+              "Co dãn của cầu theo giá lớn hơn 1 và có dạng của cầu theo thu nhập lớn hơn 1",
+              "Co dãn của cầu theo giá nhỏ hơn 1 và co giãn của cầu theo thu nhập lớn hơn 1",
+              "Co dãn của cầu theo giá lớn hơn 1 và co giãn của cầu theo thu nhập nhỏ hơn 1"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 45] Điều kiện nào sau đây là đặc điểm của doanh nghiệp cạnh tranh độc quyền và cả trong ngắn hạn và dài hạn",
+            "options": [
+              "P > MC",
+              "MC = ATC",
+              "P < MR",
+              "Tất cả điều kiện trên là đúng"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 46] Khi một quốc gia chuyển từ xuất khẩu sang áp dụng chính sách phi thương mại đối với một loại hàng hóa thì",
+            "options": [
+              "Thặng dư tiêu dùng tăng và tổng thặng dư thị trường giảm đối với lại hàng hóa đó",
+              "Thặng dư tiêu dùng tăng và tổng thặng dư thị trường tăng đối với loại hàng hóa đó",
+              "Thặng dư tiêu dùng giảm và tổng thặng dư thị trường tăng đối với lại hàng hóa đó",
+              "Thặng dư tiêu dùng giảm và tổng thặng dư thị trường giảm đối với lại hàng hóa đó"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 47] Các yếu tố khác không đổi khi cầu hàng hóa X tăng thì giá cân bằng Pe và lượng cân bằng Qe của hàng hóa X trên thị trường sẽ:",
+            "options": [
+              "Giá Pe sẽ tăng lượng Qe sẽ giảm",
+              "Giá Pe sẽ giảm lượng Qe không đổi",
+              "Giá Pe sẽ giảm lượng Qe sẽ giảm",
+              "Giá Pe sẽ tăng lượng Qe sẽ tăng"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 48] Trong nghịch lí người tù, nếu cả 2 tin tưởng và có sự cấu kết thì",
+            "options": [
+              "Cả 2 để thủ tôi",
+              "Người thứ nhất thủ tội và người thứ 2 chối tội",
+              "Cả 2 đều chối tội",
+              "Người thứ 2 thủ tội và người thứ nhất chối tội"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 49] Khi doanh thu cận biên tại một mức sản lượng nào đó dương thì:",
+            "options": [
+              "Hãng độc quyền phải tăng sản lượng",
+              "Cầu tại mức sản lượng đó là co giãn",
+              "Hãng độc quyển phải đóng cửa sản xuất",
+              "Cầu tại mức sản lượng đó là không co giãn"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "[Mã đề 0105 - Câu 50] Một nhà độc quyền có đường cầu Q = 12 - P và có hàm chi phi biến đổi binh quân là AVC = Q. Để tối đa hóa doanh thu nhà độc quyền sản xuất và bản hàng tại mức",
+            "options": [
+              "Q = 6 ,P=6",
+              "Q = 7, P = 5",
+              "Q = 8, P=4",
+              "Q = 9, P = 3 ---HẾT---"
+            ],
+            "answer": 1
+          }
         ]
       }
     ];
@@ -1395,7 +4503,7 @@
       if (mode === 'practice') {
         practiceCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-ueh-teal bg-ueh-tealLight/50 dark:bg-ueh-teal/15 transition-all relative';
         practiceCheck.className = 'w-6 h-6 rounded-full bg-ueh-teal text-white flex items-center justify-center text-xs font-bold';
-        
+
         examCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 hover:border-ueh-orange/60 bg-white dark:bg-slate-900 transition-all relative';
         examCheck.className = 'w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-transparent';
       } else {
@@ -2002,4 +5110,5 @@
     });
   </script>
 </body>
+
 </html>
