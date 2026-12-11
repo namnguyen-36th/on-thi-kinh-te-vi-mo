@@ -5686,32 +5686,29 @@
     async function callGeminiAPI(promptText) {
       if (!state.aiApiKey) return null;
 
-      // Bước 1: Tự động lấy danh sách model đang kích hoạt trên chính API Key của bạn
-      const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.aiApiKey)}`;
-      const listRes = await fetch(listUrl);
+      // Bước 1: Lấy danh sách model khả dụng trực tiếp từ API Key
+      const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.aiApiKey)}`);
       const listData = await listRes.json();
-
       if (!listRes.ok) {
         throw new Error(listData?.error?.message || `Lỗi kiểm tra Key (HTTP ${listRes.status})`);
       }
 
-      const availableModels = (listData.models || [])
+      const models = (listData.models || [])
         .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-        .map(m => m.name); // Trả về dạng 'models/gemini-...'
+        .map(m => m.name);
 
-      if (availableModels.length === 0) {
-        throw new Error('API Key hợp lệ nhưng chưa có model nào hỗ trợ generateContent.');
+      // Ưu tiên model flash ổn định (không dùng bản preview đã ngừng hỗ trợ)
+      const targetModel =
+        models.find(n => n.includes('gemini-2.5-flash') && !n.includes('preview') && !n.includes('lite')) ||
+        models.find(n => n.includes('flash') && !n.includes('preview')) ||
+        models[0];
+
+      if (!targetModel) {
+        throw new Error('API Key này chưa kích hoạt model nào hỗ trợ generateContent.');
       }
 
-      // Ưu tiên chọn model dòng flash nhanh nhất có trong danh sách
-      const chosenModel =
-        availableModels.find(name => name.includes('flash') && !name.includes('thinking') && !name.includes('8b')) ||
-        availableModels.find(name => name.includes('flash')) ||
-        availableModels[0];
-
-      // Bước 2: Gọi generateContent với đúng tên model vừa lấy được
-      const genUrl = `https://generativelanguage.googleapis.com/v1beta/${chosenModel}:generateContent?key=${encodeURIComponent(state.aiApiKey)}`;
-      const res = await fetch(genUrl, {
+      // Bước 2: Gọi generateContent với đúng model vừa chọn
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${targetModel}:generateContent?key=${encodeURIComponent(state.aiApiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -5721,9 +5718,8 @@
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data?.error?.message || `Lỗi gọi ${chosenModel} (HTTP ${res.status})`);
+        throw new Error(data?.error?.message || `HTTP ${res.status}`);
       }
-
       return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
     }
     async function askAIForQuestion(qIdx) {
