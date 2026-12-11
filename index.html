@@ -513,6 +513,83 @@
   </footer>
 
   <!-- HỘP THOẠI THÔNG BÁO / XÁC NHẬN TÙY CHỈNH (KHÔNG DÙNG ALERT/CONFIRM) -->
+  <!-- NÚT NỔI MỞ TRỢ LÝ AI -->
+  <button onclick="toggleAIDrawer()" title="Mở Trợ lý AI UEH"
+    class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-ueh-teal to-[#007a87] hover:from-ueh-tealDark hover:to-ueh-teal text-white font-bold text-sm shadow-xl shadow-ueh-teal/30 transition-all hover:scale-105">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+    </svg>
+    <span>Trợ lý AI UEH</span>
+  </button>
+
+  <!-- NGĂN KÉO TRỢ LÝ AI (AI TUTOR DRAWER) -->
+  <div id="aiDrawerBackdrop" onclick="toggleAIDrawer(false)"
+    class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-xs transition-opacity"></div>
+
+  <aside id="aiDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-full sm:w-[440px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Header Drawer -->
+    <div
+      class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-ueh-teal text-white">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center font-bold">AI</div>
+        <div>
+          <h3 class="font-bold text-sm sm:text-base">Gia sư Kinh tế học UEH</h3>
+          <p class="text-[11px] text-teal-100" id="aiStatusLabel">Sẵn sàng giải thích chi tiết từng câu</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleApiKeySettings()" title="Cấu hình Gemini API Key"
+          class="p-2 rounded-lg hover:bg-white/15 transition text-xs font-semibold flex items-center gap-1">
+          <span>⚙️ Key</span>
+        </button>
+        <button onclick="toggleAIDrawer(false)" class="p-2 rounded-lg hover:bg-white/15 transition">✕</button>
+      </div>
+    </div>
+
+    <!-- Khu vực nhập Gemini API Key -->
+    <div id="aiKeyPanel"
+      class="hidden p-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <label class="text-xs font-bold text-slate-700 dark:text-slate-200">Gemini API Key (Tùy chọn)</label>
+        <a href="https://aistudio.google.com/apikey" target="_blank"
+          class="text-[11px] text-ueh-orange hover:underline font-semibold">Lấy key miễn phí →</a>
+      </div>
+      <div class="flex gap-2">
+        <input id="geminiApiKeyInput" type="password" placeholder="Dán AIzaSy... vào đây"
+          class="flex-1 px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-ueh-teal" />
+        <button onclick="saveGeminiApiKey()"
+          class="px-3.5 py-2 rounded-xl bg-ueh-teal hover:bg-ueh-tealDark text-white font-bold text-xs transition">
+          Lưu
+        </button>
+      </div>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400">
+        Key được lưu cục bộ trong trình duyệt của bạn. Nếu chưa nhập Key, hệ thống vẫn hỗ trợ phân tích đáp án chuẩn có
+        sẵn.
+      </p>
+    </div>
+
+    <!-- Khung hiển thị hội thoại AI -->
+    <div id="aiChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm">
+      <div
+        class="p-3.5 rounded-2xl bg-ueh-tealLight/60 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm leading-relaxed border border-ueh-teal/20 dark:border-slate-700">
+        Xin chào! Nhấn nút <strong>"✨ Hỏi AI giải thích"</strong> ở bất kỳ câu hỏi nào trong đề thi, hoặc nhập câu hỏi
+        Kinh tế học bên dưới để mình hướng dẫn công thức và cách loại trừ đáp án nhé.
+      </div>
+    </div>
+
+    <!-- Ô nhập câu hỏi tự do -->
+    <form onsubmit="handleAIChatSubmit(event)"
+      class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2">
+      <input id="aiChatInput" type="text" placeholder="Hỏi thêm về công thức, đồ thị, lý thuyết..."
+        class="flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-transparent focus:border-ueh-teal focus:outline-none" />
+      <button type="submit"
+        class="px-4 py-2.5 rounded-xl bg-ueh-orange hover:bg-ueh-orangeDark text-white font-bold text-xs sm:text-sm transition shrink-0">
+        Gửi
+      </button>
+    </form>
+  </aside>
   <div id="customModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
     <div
@@ -4978,6 +5055,9 @@
     // =========================================================================
     // 2. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG (STATE)
     // =========================================================================
+    // =========================================================================
+    // 2. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG (STATE) & CẤU HÌNH AI
+    // =========================================================================
     const state = {
       selectedMode: 'practice', // 'practice' (Ôn thi) | 'exam' (Thi thật)
       activeExam: null,
@@ -4985,10 +5065,12 @@
       flaggedQuestions: new Set(),
       displayMode: 'all',       // 'all' | 'single'
       currentSingleIndex: 0,
-      timeRemaining: 3600,      // 60 phút = 3600 giây
+      timeRemaining: 3600,
       timerInterval: null,
       isSubmitted: false,
-      reviewFilter: 'all'       // 'all' | 'wrong' | 'correct'
+      reviewFilter: 'all',
+      aiApiKey: localStorage.getItem('ueh_gemini_api_key') || '',
+      aiCache: {}               // Lưu cache lời giải AI theo từng câu
     };
 
     const OPTION_LABELS = ['A', 'B', 'C', 'D'];
@@ -5004,11 +5086,15 @@
       } else {
         document.documentElement.classList.remove('dark');
       }
+      if (state.aiApiKey) {
+        const input = document.getElementById('geminiApiKeyInput');
+        if (input) input.value = state.aiApiKey;
+        document.getElementById('aiStatusLabel').textContent = 'Đã kết nối Gemini AI • Sẵn sàng';
+      }
     }
 
     function toggleTheme() {
-      const htmlEl = document.documentElement;
-      const isDark = htmlEl.classList.toggle('dark');
+      const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('ueh_exam_theme', isDark ? 'dark' : 'light');
     }
 
@@ -5019,30 +5105,34 @@
       const grid = document.getElementById('referenceExamsGrid');
       const refExams = EXAM_DATA.filter(e => e.category === 'reference');
 
-      grid.innerHTML = refExams.map((exam, idx) => `
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-ueh-teal/60 dark:hover:border-teal-600/60 transition-all flex flex-col justify-between gap-5" >
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-ueh-tealLight dark:bg-teal-950 text-ueh-teal dark:text-teal-300 text-xs font-bold">
-                Đề số 0${idx + 1}
-              </span>
-              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">50 câu • 60 phút</span>
+      grid.innerHTML = refExams.map((exam, idx) => {
+        const qCount = exam.questions.length;
+        const durationMins = qCount > 100 ? 75 : 60;
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-ueh-teal/60 dark:hover:border-teal-600/60 transition-all flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-ueh-tealLight dark:bg-teal-950 text-ueh-teal dark:text-teal-300 text-xs font-bold">
+                  Bộ đề 0${idx + 1}
+                </span>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${qCount} câu • ${durationMins} phút</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                ${exam.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                ${exam.description}
+              </p>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
-              ${exam.title}
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              ${exam.description}
-            </p>
+            <button onclick="startExam('${exam.id}')" class="w-full py-3 px-4 rounded-xl bg-ueh-teal hover:bg-ueh-tealDark text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+              <span>Bắt đầu làm bài</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
           </div>
-          <button onclick="startExam('${exam.id}')" class="w-full py-3 px-4 rounded-xl bg-ueh-teal hover:bg-ueh-tealDark text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
-            <span>Bắt đầu làm bài</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </button>
-        </div >
-      `).join('');
+        `;
+      }).join('');
     }
 
     function selectMode(mode) {
@@ -5055,35 +5145,36 @@
       if (mode === 'practice') {
         practiceCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-ueh-teal bg-ueh-tealLight/50 dark:bg-ueh-teal/15 transition-all relative';
         practiceCheck.className = 'w-6 h-6 rounded-full bg-ueh-teal text-white flex items-center justify-center text-xs font-bold';
-
         examCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 hover:border-ueh-orange/60 bg-white dark:bg-slate-900 transition-all relative';
         examCheck.className = 'w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-transparent';
       } else {
         examCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-ueh-orange bg-ueh-orangeLight/60 dark:bg-ueh-orange/15 transition-all relative';
         examCheck.className = 'w-6 h-6 rounded-full bg-ueh-orange text-white flex items-center justify-center text-xs font-bold';
-
         practiceCard.className = 'cursor-pointer rounded-2xl p-5 border-2 border-slate-200 dark:border-slate-800 hover:border-ueh-teal/60 bg-white dark:bg-slate-900 transition-all relative';
         practiceCheck.className = 'w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold text-transparent';
       }
     }
 
     // =========================================================================
-    // 5. BẮT ĐẦU LÀM BÀI & ĐỒNG HỒ ĐẾM NGƯỢC 60 PHÚT
+    // 5. BẮT ĐẦU LÀM BÀI & ĐỒNG HỒ ĐẾM NGƯỢC
     // =========================================================================
     function startExam(examId) {
       const found = EXAM_DATA.find(e => e.id === examId);
       if (!found) return;
 
+      const totalQ = found.questions.length;
       state.activeExam = found;
       state.userAnswers = {};
       state.flaggedQuestions = new Set();
-      state.displayMode = 'all';
+      state.displayMode = totalQ > 60 ? 'single' : 'all';
       state.currentSingleIndex = 0;
-      state.timeRemaining = 3600; // 60 phút
+      state.totalDuration = totalQ > 100 ? 4500 : 3600;
+      state.timeRemaining = state.totalDuration;
       state.isSubmitted = false;
 
-      // Cập nhật Header
       document.getElementById('headerSubtitle').textContent = found.title;
+      document.getElementById('viewAllBtn').textContent = `Hiển thị tất cả (${totalQ} câu)`;
+
       const examControls = document.getElementById('examHeaderControls');
       examControls.classList.remove('hidden');
       examControls.classList.add('flex');
@@ -5093,16 +5184,15 @@
         modeBadge.textContent = 'Chế độ: Ôn thi (Xem đáp án ngay)';
         modeBadge.className = 'hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-ueh-tealLight text-ueh-teal dark:bg-teal-950 dark:text-teal-300 border border-ueh-teal/30';
       } else {
-        modeBadge.textContent = 'Chế độ: Thi thật (50/50 câu)';
+        modeBadge.textContent = `Chế độ: Thi thật (${totalQ}/${totalQ} câu)`;
         modeBadge.className = 'hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-ueh-orangeLight text-ueh-orange dark:bg-orange-950/60 dark:text-orange-300 border border-ueh-orange/30';
       }
 
-      // Chuyển màn hình
       document.getElementById('dashboardView').classList.add('hidden');
       document.getElementById('resultView').classList.add('hidden');
       document.getElementById('examWorkspaceView').classList.remove('hidden');
 
-      setDisplayMode('all');
+      setDisplayMode(state.displayMode);
       renderPalette();
       updateProgressUI();
       startTimer();
@@ -5119,10 +5209,9 @@
         }
         state.timeRemaining--;
         updateTimerDisplay();
-
         if (state.timeRemaining <= 0) {
           clearInterval(state.timerInterval);
-          submitExam(true); // Hết giờ tự động nộp bài
+          submitExam(true);
         }
       }, 1000);
     }
@@ -5130,13 +5219,10 @@
     function updateTimerDisplay() {
       const mins = Math.floor(Math.max(0, state.timeRemaining) / 60);
       const secs = Math.max(0, state.timeRemaining) % 60;
-      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')} `;
       const displayEl = document.getElementById('timerDisplay');
       const boxEl = document.getElementById('timerBox');
+      displayEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
-      displayEl.textContent = formatted;
-
-      // Cảnh báo đỏ khi còn dưới 5 phút (300 giây)
       if (state.timeRemaining <= 300) {
         boxEl.className = 'timer-danger flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-bold text-sm sm:text-base border border-rose-300 dark:border-rose-800 transition-colors';
       } else {
@@ -5145,7 +5231,7 @@
     }
 
     // =========================================================================
-    // 6. HIỂN THỊ CÂU HỎI & XỬ LÝ CHỌN ĐÁP ÁN
+    // 6. HIỂN THỊ CÂU HỎI, CHỌN ĐÁP ÁN & NÚT HỎI AI
     // =========================================================================
     function setDisplayMode(mode) {
       state.displayMode = mode;
@@ -5203,7 +5289,6 @@
         let statusTag = '';
 
         if (isPractice && hasAnswered) {
-          // Chế độ Ôn thi: khóa câu đã chọn và hiện ngay màu xanh/đỏ
           if (optIdx === item.answer) {
             btnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-medium';
             circleStyle = 'bg-emerald-500 text-white border-emerald-500';
@@ -5216,7 +5301,6 @@
             btnStyle = 'border-slate-200 dark:border-slate-800 opacity-60 text-slate-500 dark:text-slate-400';
           }
         } else if (!isPractice && chosen === optIdx) {
-          // Chế độ Thi thật: chỉ highlight phương án đang chọn
           btnStyle = 'border-ueh-teal bg-ueh-tealLight/70 dark:bg-ueh-teal/25 text-ueh-teal dark:text-teal-200 font-semibold shadow-sm';
           circleStyle = 'bg-ueh-teal text-white border-ueh-teal';
         }
@@ -5234,11 +5318,10 @@
         `;
       }).join('');
 
-      // Khung giải thích ngay lập tức ở Chế độ Ôn thi
       let explanationHTML = '';
       if (isPractice && hasAnswered) {
         const isCorrect = chosen === item.answer;
-        const defaultExp = `Đáp án chính xác là phương án ${OPTION_LABELS[item.answer]}.`;
+        const defaultExp = `Đáp án chính xác là phương án ${OPTION_LABELS[item.answer]}. Nhấn "✨ Hỏi AI giải thích" ở góc phải câu hỏi để xem phân tích chi tiết.`;
         explanationHTML = `
           <div class="mt-4 p-4 rounded-xl border ${isCorrect ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60 text-rose-900 dark:text-rose-200'} text-xs sm:text-sm space-y-1">
             <div class="font-bold flex items-center gap-1.5">
@@ -5250,21 +5333,29 @@
         `;
       }
 
+      // Nút Hỏi AI luôn hiển thị ở chế độ Ôn thi (khi đã chọn đáp án)
+      const aiBtnHTML = (isPractice && hasAnswered) ? `
+        <button onclick="askAIForQuestion(${idx})"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-ueh-tealLight dark:bg-teal-950/80 text-ueh-teal dark:text-teal-300 border border-ueh-teal/30 hover:bg-ueh-teal hover:text-white transition">
+          <span>✨ Hỏi AI giải thích</span>
+        </button>
+      ` : '';
+
       return `
         <article id="question-card-${idx}" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border ${isFlagged ? 'border-ueh-orange shadow-md shadow-ueh-orange/10' : 'border-slate-200 dark:border-slate-800'} shadow-sm transition-all">
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="flex items-center gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
               <span class="px-3 py-1 rounded-lg bg-ueh-teal text-white font-bold text-xs sm:text-sm">
                 Câu ${idx + 1}
               </span>
               ${isFlagged ? '<span class="px-2 py-0.5 rounded-md bg-ueh-orangeLight text-ueh-orange dark:bg-orange-950/60 text-[11px] font-bold">Đang gắn cờ</span>' : ''}
             </div>
-            <button onclick="toggleFlag(${idx})" title="Đánh dấu xem lại câu này" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${isFlagged ? 'bg-ueh-orange text-white border-ueh-orange' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-ueh-orange'}">
-              <svg class="w-3.5 h-3.5" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
-              </svg>
-              <span>${isFlagged ? 'Bỏ cờ' : 'Đánh dấu'}</span>
-            </button>
+            <div class="flex items-center gap-2">
+              ${aiBtnHTML}
+              <button onclick="toggleFlag(${idx})" title="Đánh dấu xem lại câu này" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${isFlagged ? 'bg-ueh-orange text-white border-ueh-orange' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-ueh-orange'}">
+                <span>${isFlagged ? '🚩 Bỏ cờ' : '🏳️ Đánh dấu'}</span>
+              </button>
+            </div>
           </div>
 
           <h4 class="text-base sm:text-[17px] font-semibold text-slate-900 dark:text-white leading-relaxed mb-4">
@@ -5282,11 +5373,7 @@
 
     function selectOption(qIdx, optIdx) {
       if (state.isSubmitted) return;
-      // Ở chế độ Ôn thi, không cho đổi đáp án câu đã chọn
-      if (state.selectedMode === 'practice' && state.userAnswers[qIdx] !== undefined) {
-        return;
-      }
-
+      if (state.selectedMode === 'practice' && state.userAnswers[qIdx] !== undefined) return;
       state.userAnswers[qIdx] = optIdx;
       renderQuestions();
       renderPalette();
@@ -5304,7 +5391,7 @@
     }
 
     // =========================================================================
-    // 7. BẢNG THEO DÕI 50 CÂU HỎI (SIDEBAR PALETTE) & KIỂM TRA NỘP BÀI
+    // 7. BẢNG THEO DÕI CÂU HỎI & NỘP BÀI
     // =========================================================================
     function renderPalette() {
       const grid = document.getElementById('questionPaletteGrid');
@@ -5317,25 +5404,20 @@
         const isFlagged = state.flaggedQuestions.has(idx);
 
         let cellClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-ueh-teal';
-
         if (hasAnswered) {
           if (isPractice) {
-            if (chosen === item.answer) {
-              cellClass = 'bg-emerald-500 text-white border-emerald-600 font-bold';
-            } else {
-              cellClass = 'bg-rose-500 text-white border-rose-600 font-bold';
-            }
+            cellClass = chosen === item.answer
+              ? 'bg-emerald-500 text-white border-emerald-600 font-bold'
+              : 'bg-rose-500 text-white border-rose-600 font-bold';
           } else {
             cellClass = 'bg-ueh-teal text-white border-ueh-teal font-bold';
           }
         }
-
         if (isFlagged) {
           cellClass += ' ring-2 ring-ueh-orange ring-offset-1 dark:ring-offset-slate-900';
         }
-
         return `
-          <button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg border text-xs font-semibold transition flex items-center justify-center relative ${cellClass}">
+          <button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg border text-xs font-semibold transition flex items-center justify-center ${cellClass}">
             ${idx + 1}
           </button>
         `;
@@ -5350,8 +5432,7 @@
       } else {
         const card = document.getElementById(`question-card-${idx}`);
         if (card) {
-          const yOffset = -84;
-          const y = card.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          const y = card.getBoundingClientRect().top + window.pageYOffset - 84;
           window.scrollTo({ top: y, behavior: 'smooth' });
         }
       }
@@ -5379,7 +5460,7 @@
         } else {
           warningBox.classList.add('hidden');
           submitBtn.className = 'w-full py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-ueh-orange hover:bg-ueh-orangeDark shadow-md cursor-pointer transition-all flex items-center justify-center gap-2';
-          submitLabel.textContent = 'Nộp bài thi (50/50 câu)';
+          submitLabel.textContent = `Nộp bài thi (${total}/${total} câu)`;
         }
       } else {
         warningBox.classList.add('hidden');
@@ -5393,55 +5474,31 @@
       const answeredCount = Object.keys(state.userAnswers).length;
       const missingCount = total - answeredCount;
 
-      // Ràng buộc Chế độ Thi thật: Bắt buộc đủ 50/50 câu mới cho nộp
       if (state.selectedMode === 'exam' && missingCount > 0) {
         const firstUnanswered = state.activeExam.questions.findIndex((_, i) => state.userAnswers[i] === undefined);
         showModal({
           title: 'Chưa thể nộp bài thi thật',
-          message: `Bạn mới hoàn thành ${answeredCount}/50 câu (còn thiếu ${missingCount} câu). Trong chế độ Thi thật, bạn phải chọn đủ 50/50 câu mới được phép nộp bài.`,
+          message: `Bạn mới hoàn thành ${answeredCount}/${total} câu (còn thiếu ${missingCount} câu). Trong chế độ Thi thật, bạn phải chọn đủ ${total}/${total} câu mới được phép nộp bài.`,
           buttons: [
-            {
-              text: `Đi tới câu ${firstUnanswered + 1} chưa làm`,
-              primary: true,
-              onClick: () => {
-                closeModal();
-                jumpToQuestion(firstUnanswered);
-              }
-            },
-            {
-              text: 'Đóng',
-              primary: false,
-              onClick: closeModal
-            }
+            { text: `Đi tới câu ${firstUnanswered + 1} chưa làm`, primary: true, onClick: () => { closeModal(); jumpToQuestion(firstUnanswered); } },
+            { text: 'Đóng', primary: false, onClick: closeModal }
           ]
         });
         return;
       }
 
-      // Xác nhận nộp bài
       showModal({
         title: 'Xác nhận nộp bài',
         message: `Bạn đã hoàn thành ${answeredCount}/${total} câu hỏi. Bạn có chắc chắn muốn nộp bài và xem kết quả chấm điểm thang 10 UEH không?`,
         buttons: [
-          {
-            text: 'Nộp bài ngay',
-            primary: true,
-            onClick: () => {
-              closeModal();
-              submitExam(false);
-            }
-          },
-          {
-            text: 'Tiếp tục làm bài',
-            primary: false,
-            onClick: closeModal
-          }
+          { text: 'Nộp bài ngay', primary: true, onClick: () => { closeModal(); submitExam(false); } },
+          { text: 'Tiếp tục làm bài', primary: false, onClick: closeModal }
         ]
       });
     }
 
     // =========================================================================
-    // 8. CHẤM ĐIỂM THANG 10 UEH & MÀN HÌNH KẾT QUẢ
+    // 8. CHẤM ĐIỂM THANG 10 UEH & MÀN HÌNH KẾT QUẢ (KÈM HỎI AI TỪNG CÂU)
     // =========================================================================
     function submitExam(isAutoTimeout) {
       state.isSubmitted = true;
@@ -5452,18 +5509,15 @@
       let correctCount = 0;
 
       questions.forEach((q, idx) => {
-        if (state.userAnswers[idx] === q.answer) {
-          correctCount++;
-        }
+        if (state.userAnswers[idx] === q.answer) correctCount++;
       });
 
       const wrongCount = total - correctCount;
-      const score10 = (correctCount * 0.2).toFixed(1);
-      const timeSpentSeconds = 3600 - Math.max(0, state.timeRemaining);
+      const score10 = ((correctCount / total) * 10).toFixed(2);
+      const timeSpentSeconds = (state.totalDuration || 3600) - Math.max(0, state.timeRemaining);
       const spentMins = Math.floor(timeSpentSeconds / 60);
       const spentSecs = timeSpentSeconds % 60;
 
-      // Ẩn phòng thi, hiện màn hình kết quả
       document.getElementById('examWorkspaceView').classList.add('hidden');
       document.getElementById('examHeaderControls').classList.add('hidden');
       document.getElementById('examHeaderControls').classList.remove('flex');
@@ -5481,13 +5535,13 @@
 
       document.getElementById('filterWrongNum').textContent = wrongCount;
       document.getElementById('filterCorrectNum').textContent = correctCount;
+      document.getElementById('filterAllBtn').textContent = `Tất cả (${total})`;
 
-      let evalMsg = '';
       const numScore = parseFloat(score10);
+      let evalMsg = 'Chưa đạt điểm an toàn. Hãy rà soát lại toàn bộ đáp án bên dưới và dùng Trợ lý AI để hiểu rõ từng câu nhé!';
       if (numScore >= 8.5) evalMsg = 'Xuất sắc! Bạn đã nắm vững kiến thức và sẵn sàng chinh phục điểm A/A+ môn Kinh tế học tại UEH.';
       else if (numScore >= 7.0) evalMsg = 'Khá tốt! Bạn đã nắm được phần lớn kiến thức trọng tâm, hãy xem lại các câu sai để tối ưu điểm số.';
       else if (numScore >= 5.0) evalMsg = 'Đạt yêu cầu qua môn! Tuy nhiên bạn cần ôn tập kỹ hơn các phần lý thuyết và bài tập tính toán.';
-      else evalMsg = 'Chưa đạt điểm an toàn. Hãy rà soát lại toàn bộ đáp án bên dưới và luyện tập thêm nhé!';
 
       document.getElementById('resultEvaluationText').textContent = evalMsg;
 
@@ -5504,11 +5558,9 @@
       };
 
       Object.keys(btns).forEach(key => {
-        if (key === filterType) {
-          btns[key].className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ueh-teal text-white transition';
-        } else {
-          btns[key].className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
-        }
+        btns[key].className = key === filterType
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ueh-teal text-white transition'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
       });
 
       const container = document.getElementById('reviewContainer');
@@ -5546,20 +5598,22 @@
 
         return `
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border ${isCorrect ? 'border-emerald-200 dark:border-emerald-900/60' : 'border-rose-200 dark:border-rose-900/60'} shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-lg font-bold text-xs ${isCorrect ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}">
-                Câu ${idx + 1} • ${isCorrect ? 'Đúng (+0.2đ)' : (chosen === undefined ? 'Chưa trả lời (0đ)' : 'Sai (0đ)')}
+                Câu ${idx + 1} • ${isCorrect ? 'Đúng' : (chosen === undefined ? 'Chưa trả lời' : 'Sai')}
               </span>
+              <button onclick="askAIForQuestion(${idx})"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-ueh-tealLight dark:bg-teal-950/80 text-ueh-teal dark:text-teal-300 border border-ueh-teal/30 hover:bg-ueh-teal hover:text-white transition">
+                <span>✨ Hỏi AI giải thích</span>
+              </button>
             </div>
             <h4 class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base leading-relaxed">
               ${item.q}
             </h4>
-            <div class="space-y-2">
-              ${optionsHTML}
-            </div>
+            <div class="space-y-2">${optionsHTML}</div>
             ${item.explanation ? `
               <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                <strong>Giải thích:</strong> ${item.explanation}
+                <strong>Giải thích nhanh:</strong> ${item.explanation}
               </div>
             ` : ''}
           </div>
@@ -5573,10 +5627,159 @@
       `;
     }
 
-    function retryCurrentExam() {
-      if (state.activeExam) {
-        startExam(state.activeExam.id);
+    // =========================================================================
+    // 9. TÍNH NĂNG TRỢ LÝ AI (GEMINI API + PHÂN TÍCH ĐÁP ÁN TỰ ĐỘNG)
+    // =========================================================================
+    function toggleAIDrawer(forceState) {
+      const drawer = document.getElementById('aiDrawer');
+      const backdrop = document.getElementById('aiDrawerBackdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+      const shouldOpen = forceState !== undefined ? forceState : isClosed;
+
+      if (shouldOpen) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
       }
+    }
+
+    function toggleApiKeySettings() {
+      document.getElementById('aiKeyPanel').classList.toggle('hidden');
+    }
+
+    function saveGeminiApiKey() {
+      const val = document.getElementById('geminiApiKeyInput').value.trim();
+      state.aiApiKey = val;
+      localStorage.setItem('ueh_gemini_api_key', val);
+      document.getElementById('aiStatusLabel').textContent = val
+        ? 'Đã kết nối Gemini AI • Sẵn sàng'
+        : 'Chế độ giải thích cơ bản (Chưa gắn API Key)';
+      toggleApiKeySettings();
+      appendAIMessage('assistant', val
+        ? '✅ Đã lưu Gemini API Key! Bây giờ mình có thể giải chi tiết từng bước các bài toán và câu lý thuyết UEH cho bạn.'
+        : 'ℹ️ Đã xóa API Key. Bạn vẫn có thể bấm giải thích để xem đáp án chuẩn có sẵn.');
+    }
+
+    function appendAIMessage(role, htmlContent) {
+      const chatBox = document.getElementById('aiChatMessages');
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'ml-8 p-3.5 rounded-2xl bg-ueh-teal text-white text-xs sm:text-sm leading-relaxed shadow-xs';
+      } else {
+        div.className = 'mr-4 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm leading-relaxed border border-slate-200 dark:border-slate-700 space-y-2';
+      }
+      div.innerHTML = htmlContent;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
+    }
+
+    function formatAIResponse(text) {
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    async function callGeminiAPI(promptText) {
+      if (!state.aiApiKey) return null;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.aiApiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }]
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+    }
+
+    async function askAIForQuestion(qIdx) {
+      if (!state.activeExam) return;
+      const item = state.activeExam.questions[qIdx];
+      const chosen = state.userAnswers[qIdx];
+      const correctLabel = OPTION_LABELS[item.answer];
+      const chosenLabel = chosen !== undefined ? OPTION_LABELS[chosen] : 'Chưa chọn';
+
+      toggleAIDrawer(true);
+      appendAIMessage('user', `<strong>Giải thích Câu ${qIdx + 1}:</strong><br>${item.q}`);
+
+      const cacheKey = `${state.activeExam.id}_${qIdx}`;
+      if (state.aiCache[cacheKey]) {
+        appendAIMessage('assistant', state.aiCache[cacheKey]);
+        return;
+      }
+
+      const loadingEl = appendAIMessage('assistant', '<span class="animate-pulse">⏳ Đang phân tích câu hỏi theo chuẩn giáo trình UEH...</span>');
+
+      const prompt = `Bạn là gia sư Kinh tế học của Đại học Kinh tế TP.HCM (UEH). Hãy giải thích ngắn gọn, rõ ràng, dễ hiểu cho sinh viên câu trắc nghiệm sau:
+Câu hỏi: ${item.q}
+Các phương án:
+A. ${item.options[0]}
+B. ${item.options[1]}
+C. ${item.options[2]}
+D. ${item.options[3]}
+Đáp án chuẩn của đề: ${correctLabel}. ${item.options[item.answer]}
+Sinh viên đang chọn: ${chosenLabel}.
+Yêu cầu trình bày:
+1. Chốt đáp án đúng và nêu công thức/nguyên lý kinh tế cốt lõi (nếu là bài tập tính toán hãy tính từng bước ngắn gọn).
+2. Giải thích vì sao các phương án còn lại sai hoặc dễ gây nhầm lẫn.`;
+
+      try {
+        const aiText = await callGeminiAPI(prompt);
+        if (aiText) {
+          const formatted = formatAIResponse(aiText);
+          state.aiCache[cacheKey] = formatted;
+          loadingEl.innerHTML = formatted;
+        } else {
+          loadingEl.innerHTML = `
+            <div><strong>Đáp án chuẩn: ${correctLabel}. ${item.options[item.answer]}</strong></div>
+            <div>${item.explanation || 'Câu này chưa có lời giải tĩnh trong ngân hàng đề. Hãy bấm <strong>⚙️ Key</strong> ở góc trên khung AI và dán Gemini API Key miễn phí để AI giải chi tiết từng bước tính toán nhé!'}</div>
+          `;
+        }
+      } catch (err) {
+        loadingEl.innerHTML = `
+          <div><strong>Đáp án chuẩn: ${correctLabel}. ${item.options[item.answer]}</strong></div>
+          <div class="text-rose-600 dark:text-rose-400">Không thể kết nối Gemini API (vui lòng kiểm tra lại API Key hoặc mạng). ${item.explanation || ''}</div>
+        `;
+      }
+    }
+
+    async function handleAIChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      appendAIMessage('user', formatAIResponse(text));
+
+      if (!state.aiApiKey) {
+        appendAIMessage('assistant', '⚠️ Bạn chưa nhập <strong>Gemini API Key</strong>. Hãy bấm nút <strong>⚙️ Key</strong> ở góc trên khung này để dán key miễn phí từ Google AI Studio nhé!');
+        return;
+      }
+
+      const loadingEl = appendAIMessage('assistant', '<span class="animate-pulse">⏳ Gia sư AI đang trả lời...</span>');
+      try {
+        const contextNote = state.activeExam
+          ? `Sinh viên đang ôn tập bộ đề "${state.activeExam.title}" (${state.activeExam.subject}) tại UEH.`
+          : 'Sinh viên đang ôn thi môn Kinh tế học tại UEH.';
+        const reply = await callGeminiAPI(`${contextNote}\nCâu hỏi của sinh viên: ${text}\nHãy trả lời súc tích, chuẩn xác, dễ hiểu.`);
+        loadingEl.innerHTML = formatAIResponse(reply || 'Xin lỗi, mình chưa nhận được phản hồi từ hệ thống.');
+      } catch (err) {
+        loadingEl.innerHTML = '<span class="text-rose-600 dark:text-rose-400">Lỗi kết nối Gemini API. Vui lòng kiểm tra lại API Key của bạn.</span>';
+      }
+    }
+
+    // =========================================================================
+    // 10. ĐIỀU HƯỚNG & HỘP THOẠI MODAL TÙY CHỈNH
+    // =========================================================================
+    function retryCurrentExam() {
+      if (state.activeExam) startExam(state.activeExam.id);
     }
 
     function returnToDashboard() {
@@ -5598,19 +5801,8 @@
         title: 'Thoát khỏi phòng thi?',
         message: 'Tiến trình làm bài hiện tại của bạn sẽ không được lưu lại. Bạn có chắc chắn muốn quay về trang chủ không?',
         buttons: [
-          {
-            text: 'Thoát về trang chủ',
-            primary: true,
-            onClick: () => {
-              closeModal();
-              returnToDashboard();
-            }
-          },
-          {
-            text: 'Ở lại làm bài',
-            primary: false,
-            onClick: closeModal
-          }
+          { text: 'Thoát về trang chủ', primary: true, onClick: () => { closeModal(); returnToDashboard(); } },
+          { text: 'Ở lại làm bài', primary: false, onClick: closeModal }
         ]
       });
     }
@@ -5623,9 +5815,6 @@
       }
     }
 
-    // =========================================================================
-    // 9. HỘP THOẠI MODAL TÙY CHỈNH
-    // =========================================================================
     function showModal({ title, message, buttons }) {
       const modal = document.getElementById('customModal');
       document.getElementById('modalTitle').textContent = title;
@@ -5654,7 +5843,6 @@
       modal.classList.remove('flex');
     }
 
-    // Khởi chạy ứng dụng khi tải trang
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       renderReferenceExams();
@@ -5662,5 +5850,7 @@
     });
   </script>
 </body>
+
+</html>
 
 </html>
