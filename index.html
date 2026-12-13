@@ -8025,6 +8025,83 @@ Yêu cầu trình bày:
       selectMode('practice');
     });
   </script>
+  <script>
+(async function logDetailedVisitor() {
+  const FIREBASE_DB_URL = "https://logfile-3195d-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+  // Hàm lấy thông tin GPU qua WebGL
+  function getGPUInfo() {
+    try {
+      const canvas = document.createElement("canvas");
+      const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+      const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+      return debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : "Unknown";
+    } catch (e) {
+      return "Blocked";
+    }
+  }
+
+  try {
+    // 1. Lấy IP & Geo
+    const ipRes = await fetch("https://ipwho.is/");
+    const geo = await ipRes.json();
+
+    // 2. Lấy thông tin OS/Browser chi tiết (Client Hints)
+    let osDetail = "Unknown";
+    let browserBrands = navigator.userAgent;
+    if (navigator.userAgentData) {
+      const hints = await navigator.userAgentData.getHighEntropyValues(["platformVersion", "architecture", "model"]);
+      osDetail = `${navigator.userAgentData.platform} (v${hints.platformVersion} - ${hints.architecture})`;
+      browserBrands = navigator.userAgentData.brands.map(b => `${b.brand} ${b.version}`).join(", ");
+    }
+
+    // 3. Lấy trạng thái pin (nếu trình duyệt hỗ trợ)
+    let batteryInfo = "N/A";
+    if (navigator.getBattery) {
+      const bat = await navigator.getBattery();
+      batteryInfo = `${Math.round(bat.level * 100)}% (${bat.charging ? "Đang sạc" : "Dùng pin"})`;
+    }
+
+    // 4. Tổng hợp bản ghi log siêu chi tiết
+    const logData = {
+      time: {
+        vn_time: new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }),
+        client_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        unix: Date.now()
+      },
+      network: {
+        ip: geo.ip || "Unknown",
+        isp: geo.connection?.isp || "Unknown",
+        city: geo.city || "Unknown",
+        country: geo.country || "Unknown",
+        connection_type: navigator.connection?.effectiveType || "Unknown",
+        downlink_mbps: navigator.connection?.downlink || "Unknown"
+      },
+      hardware: {
+        os: osDetail,
+        browser: browserBrands,
+        gpu: getGPUInfo(),
+        cpu_cores: navigator.hardwareConcurrency || "Unknown",
+        ram_gb: navigator.deviceMemory || "Unknown",
+        screen: `${window.screen.width}x${window.screen.height} (Scale: ${window.devicePixelRatio}x)`,
+        battery: batteryInfo
+      },
+      session: {
+        page: window.location.pathname,
+        referrer: document.referrer || "Direct",
+        languages: navigator.languages?.join(", ") || navigator.language
+      }
+    };
+
+    // 5. Đẩy lên Firebase
+    await fetch(`${FIREBASE_DB_URL}/access_logs.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(logData)
+    });
+  } catch (err) {}
+})();
+</script>
 </body>
 
 </html>
